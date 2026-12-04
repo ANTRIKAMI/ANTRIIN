@@ -54,31 +54,35 @@ Mulai Antre
 </button>
 </div>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script type="module">
+import { createClient } from
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
-<script>
 const SUPABASE_URL = "https://ngycofcioezxujoqljoj.supabase.co";
 const SUPABASE_KEY = "sb_publishable_FOufwYBktX8a9okGV7W1AQ_Mf1uZSGi";
 
-const supabase = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 async function cekKoneksi() {
-  alert("TES JAVASCRIPT BERJALAN");
-  const { data, error } = await supabase
-    .from("businesses")
-    .select("id, name")
-    .eq("is_active", true)
-    .limit(5);
+  try {
+    const { data, error } = await supabase
+      .from("businesses")
+      .select("id, name")
+      .eq("is_active", true)
+      .limit(5);
 
-  const pesan = document.createElement("p");
-  pesan.textContent = error
-    ? "Koneksi gagal: " + error.message
-    : "ANTRIIN berhasil terhubung ke Supabase!";
+    const pesan = document.createElement("p");
 
-  document.body.appendChild(pesan);
+    if (error) {
+      pesan.textContent = "Koneksi gagal: " + error.message;
+    } else {
+      pesan.textContent = "ANTRIIN berhasil terhubung ke Supabase!";
+    }
+
+    document.body.appendChild(pesan);
+  } catch (err) {
+    document.body.append("Koneksi gagal: " + err.message);
+  }
 }
 
 cekKoneksi();
