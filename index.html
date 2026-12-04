@@ -54,6 +54,33 @@ Mulai Antre
 </button>
 </div>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+<script>
+const SUPABASE_URL = "https://ngycofcioezxujoqljoj.supabase.co";
+const SUPABASE_KEY = "sb_publishable_FOufwYBktX8a9okGV7W1AQ_Mf1uZSGi";
+
+const supabase = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+async function cekKoneksi() {
+  const { data, error } = await supabase
+    .from("businesses")
+    .select("id, name")
+    .eq("is_active", true)
+    .limit(5);
+
+  const pesan = document.createElement("p");
+  pesan.textContent = error
+    ? "Koneksi gagal: " + error.message
+    : "ANTRIIN berhasil terhubung ke Supabase!";
+
+  document.body.appendChild(pesan);
+}
+
+cekKoneksi();
+</script>
 </body>
 </html>
