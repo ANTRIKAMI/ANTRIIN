@@ -66,6 +66,7 @@ const supabase = window.supabase.createClient(
 );
 
 async function cekKoneksi() {
+  alert("TES JAVASCRIPT BERJALAN");
   const { data, error } = await supabase
     .from("businesses")
     .select("id, name")
