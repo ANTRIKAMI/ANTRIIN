@@ -49,7 +49,7 @@ button {
 <div class="card">
 <h2>Selamat Datang</h2>
 <p>Ambil antreanmu dengan mudah.</p>
-<button onclick="lihatUsaha()">
+<button id="btn-antre">
 Mulai Antre
 </button>
 
@@ -123,7 +123,7 @@ cekKoneksi();
   });
 }
 
-window.lihatUsaha = lihatUsaha;
+document.getElementById("btn-antre").addEventListener("click", lihatUsaha);
 </script>
 </body>
 </html>
