@@ -49,13 +49,11 @@ button {
 <div class="card">
 <h2>Selamat Datang</h2>
 <p>Ambil antreanmu dengan mudah.</p>
-<button id="btn-antre">
-Mulai Antre
-</button>
-
+<button id="btn-antre">Mulai Antre</button>
 <div id="daftar-usaha"></div>
 </div>
 </main>
+
 <script type="module">
 import { createClient } from
 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
@@ -66,30 +64,22 @@ const SUPABASE_KEY = "sb_publishable_FOufwYBktX8a9okGV7W1AQ_Mf1uZSGi";
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 async function cekKoneksi() {
-  try {
-    const { data, error } = await supabase
-      .from("businesses")
-      .select("id, name")
-      .eq("is_active", true)
-      .limit(5);
+  const { error } = await supabase
+    .from("businesses")
+    .select("id")
+    .eq("is_active", true)
+    .limit(1);
 
-    const pesan = document.createElement("p");
+  const pesan = document.createElement("p");
 
-    if (error) {
-      pesan.textContent = "Koneksi gagal: " + error.message;
-    } else {
-      pesan.textContent = "ANTRIIN berhasil terhubung ke Supabase!";
-    }
+  pesan.textContent = error
+    ? "Koneksi gagal: " + error.message
+    : "ANTRIIN berhasil terhubung ke Supabase!";
 
-    document.body.appendChild(pesan);
-  } catch (err) {
-    document.body.append("Koneksi gagal: " + err.message);
-  }
+  document.body.appendChild(pesan);
 }
 
-cekKoneksi();
-
-  async function lihatUsaha() {
+async function lihatUsaha() {
   const area = document.getElementById("daftar-usaha");
   area.innerHTML = "Memuat daftar usaha...";
 
@@ -114,19 +104,20 @@ cekKoneksi();
       <h2>${usaha.name}</h2>
       <p>${usaha.address || ""}</p>
       <p>${usaha.description || ""}</p>
-      <button class="btn-pilih">
-  Pilih Usaha
-</button>
+      <button class="btn-pilih">Pilih Usaha</button>
     `;
 
-    kartu.querySelector(".btn-pilih").addEventListener("click", () => {
-  lihatLayanan(usaha.id, usaha.name);
-});
+    area.appendChild(kartu);
 
-document.getElementById("btn-antre").addEventListener("click", lihatUsaha);
+    kartu.querySelector(".btn-pilih")
+      .addEventListener("click", () => {
+        lihatLayanan(usaha.id, usaha.name);
+      });
+  });
+}
 
 async function lihatLayanan(businessId, businessName) {
-  const area = document.getElementById("area-usaha");
+  const area = document.getElementById("daftar-usaha");
 
   area.innerHTML = `<h2>Layanan ${businessName}</h2>`;
 
@@ -137,7 +128,8 @@ async function lihatLayanan(businessId, businessName) {
     .eq("is_active", true);
 
   if (error) {
-    area.innerHTML += "<p>Gagal memuat layanan.</p>";
+    area.innerHTML +=
+      "<p>Gagal memuat layanan: " + error.message + "</p>";
     return;
   }
 
@@ -148,13 +140,19 @@ async function lihatLayanan(businessId, businessName) {
 
   data.forEach(layanan => {
     area.innerHTML += `
-      <div class="kartu">
+      <div class="card" style="margin-top:20px">
         <h3>${layanan.name}</h3>
         <p>Durasi: ${layanan.duration_minutes} menit</p>
       </div>
     `;
   });
 }
+
+document.getElementById("btn-antre")
+  .addEventListener("click", lihatUsaha);
+
+cekKoneksi();
 </script>
+
 </body>
 </html>
