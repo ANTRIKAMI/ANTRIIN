@@ -427,8 +427,65 @@ document.getElementById("btn-login-owner")
     hasil.textContent = "Akun ini bukan Owner.";
     return;
   }
-
   hasil.textContent = "Login berhasil! Selamat datang, Owner ANTRIIN!";
+
+const dashboard = document.createElement("section");
+dashboard.style.padding = "20px";
+dashboard.style.margin = "20px";
+dashboard.style.border = "1px solid #ddd";
+dashboard.style.borderRadius = "12px";
+
+dashboard.innerHTML = `
+  <h2>Dashboard Owner</h2>
+  <h3>Daftar Antrean Masuk</h3>
+  <p id="status-antrean">Memuat antrean...</p>
+  <div id="daftar-antrean"></div>
+`;
+
+document.body.appendChild(dashboard);
+
+const { data: usaha, error: errorUsaha } = await supabase
+  .from("businesses")
+  .select("id, name")
+  .eq("owner_id", data.user.id)
+  .single();
+
+if (errorUsaha) {
+  document.getElementById("status-antrean").textContent =
+    "Gagal mengambil data usaha.";
+  return;
+}
+
+const { data: antrean, error: errorAntrean } = await supabase
+  .from("queues")
+  .select("queue_number, customer_name, status, queue_date")
+  .eq("business_id", usaha.id)
+  .order("created_at", { ascending: false });
+
+const statusAntrean = document.getElementById("status-antrean");
+const daftarAntrean = document.getElementById("daftar-antrean");
+
+if (errorAntrean) {
+  statusAntrean.textContent = "Gagal memuat antrean.";
+} else {
+  statusAntrean.textContent = "Usaha: " + usaha.name;
+
+  if (antrean.length === 0) {
+    daftarAntrean.textContent = "Belum ada antrean.";
+  } else {
+    antrean.forEach(item => {
+      const baris = document.createElement("p");
+
+      baris.textContent =
+        "Nomor " + item.queue_number +
+        " | " + item.customer_name +
+        " | " + item.status;
+
+      daftarAntrean.appendChild(baris);
+    });
+  }
+}
+
 });
   
 </script>
