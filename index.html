@@ -114,16 +114,47 @@ cekKoneksi();
       <h2>${usaha.name}</h2>
       <p>${usaha.address || ""}</p>
       <p>${usaha.description || ""}</p>
-      <button onclick="alert('Usaha dipilih: ${usaha.name}')">
-        Pilih Usaha
-      </button>
+      <button class="btn-pilih">
+  Pilih Usaha
+</button>
     `;
 
-    area.appendChild(kartu);
-  });
-}
+    kartu.querySelector(".btn-pilih").addEventListener("click", () => {
+  lihatLayanan(usaha.id, usaha.name);
+});
 
 document.getElementById("btn-antre").addEventListener("click", lihatUsaha);
+
+async function lihatLayanan(businessId, businessName) {
+  const area = document.getElementById("area-usaha");
+
+  area.innerHTML = `<h2>Layanan ${businessName}</h2>`;
+
+  const { data, error } = await supabase
+    .from("services")
+    .select("id, name, duration_minutes")
+    .eq("business_id", businessId)
+    .eq("is_active", true);
+
+  if (error) {
+    area.innerHTML += "<p>Gagal memuat layanan.</p>";
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    area.innerHTML += "<p>Belum ada layanan tersedia.</p>";
+    return;
+  }
+
+  data.forEach(layanan => {
+    area.innerHTML += `
+      <div class="kartu">
+        <h3>${layanan.name}</h3>
+        <p>Durasi: ${layanan.duration_minutes} menit</p>
+      </div>
+    `;
+  });
+}
 </script>
 </body>
 </html>
