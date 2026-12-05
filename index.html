@@ -3,37 +3,93 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ANTRIIN</title>
+<title>ANTRIIN - Sistem Antrean Digital</title>
 
 <style>
+* {
+  box-sizing: border-box;
+}
+
 body {
   font-family: Arial, sans-serif;
   background: #f1f5f9;
   margin: 0;
-  text-align: center;
+  color: #1e293b;
 }
+
 header {
   background: #2563eb;
   color: white;
   padding: 25px;
+  text-align: center;
 }
+
+header h1 {
+  margin: 0;
+  font-size: 32px;
+}
+
+header p {
+  margin-bottom: 0;
+}
+
 main {
-  padding: 30px 20px;
-}
-.card {
-  background: white;
-  padding: 25px;
-  border-radius: 15px;
-  max-width: 350px;
+  padding: 25px 15px;
+  max-width: 600px;
   margin: auto;
 }
+
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 15px;
+  margin: 15px 0;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
 button {
   background: #2563eb;
   color: white;
-  padding: 15px 25px;
+  padding: 14px 20px;
   border: none;
   border-radius: 10px;
-  font-size: 18px;
+  font-size: 16px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 10px;
+}
+
+button:disabled {
+  background: #94a3b8;
+}
+
+input {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin: 12px 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+#status-koneksi {
+  text-align: center;
+  font-size: 13px;
+  color: #64748b;
+  margin-top: 20px;
+}
+
+.nomor-antrean {
+  color: #2563eb;
+  font-size: 60px;
+  margin: 15px 0;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #64748b;
 }
 </style>
 </head>
@@ -41,47 +97,69 @@ button {
 <body>
 
 <header>
-<h1>ANTRIIN</h1>
-<p>Antrean lebih mudah, tanpa ribet!</p>
+  <h1>ANTRIIN</h1>
+  <p>Antrean lebih mudah, tanpa ribet!</p>
 </header>
 
 <main>
-<div class="card">
-<h2>Selamat Datang</h2>
-<p>Ambil antreanmu dengan mudah.</p>
-<button id="btn-antre">Mulai Antre</button>
-<div id="daftar-usaha"></div>
-</div>
+
+  <div class="card" id="halaman-awal">
+    <h2>Selamat Datang</h2>
+    <p>Ambil antreanmu dengan mudah.</p>
+    <button id="btn-antre">Mulai Antre</button>
+  </div>
+
+  <div id="daftar-usaha"></div>
+
+  <p id="status-koneksi">Menghubungkan ke Supabase...</p>
+
 </main>
 
+<footer>
+  ANTRIIN © 2026
+</footer>
+
 <script type="module">
+
 import { createClient } from
 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
-const SUPABASE_URL = "https://ngycofcioezxujoqljoj.supabase.co";
-const SUPABASE_KEY = "sb_publishable_FOufwYBktX8a9okGV7W1AQ_Mf1uZSGi";
+const SUPABASE_URL =
+"https://ngycofcioezxujoqljoj.supabase.co";
 
-const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+const SUPABASE_KEY =
+"sb_publishable_FOufwYBktX8a9okGV7W1AQ_Mf1uZSGi";
+
+const supabase = createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const area = document.getElementById("daftar-usaha");
 
 async function cekKoneksi() {
-  const { error } = await supabase
-    .from("businesses")
-    .select("id")
-    .eq("is_active", true)
-    .limit(1);
+  const status = document.getElementById("status-koneksi");
 
-  const pesan = document.createElement("p");
+  try {
+    const { error } = await supabase
+      .from("businesses")
+      .select("id")
+      .eq("is_active", true)
+      .limit(1);
 
-  pesan.textContent = error
-    ? "Koneksi gagal: " + error.message
-    : "ANTRIIN berhasil terhubung ke Supabase!";
-
-  document.body.appendChild(pesan);
+    if (error) {
+      status.textContent = "Koneksi gagal: " + error.message;
+    } else {
+      status.textContent =
+        "ANTRIIN berhasil terhubung ke Supabase!";
+    }
+  } catch (err) {
+    status.textContent = "Koneksi gagal.";
+  }
 }
 
 async function lihatUsaha() {
-  const area = document.getElementById("daftar-usaha");
-  area.innerHTML = "Memuat daftar usaha...";
+  area.innerHTML = "<p>Memuat daftar usaha...</p>";
 
   const { data, error } = await supabase
     .from("businesses")
@@ -89,16 +167,21 @@ async function lihatUsaha() {
     .eq("is_active", true);
 
   if (error) {
-    area.innerHTML = "Gagal memuat usaha: " + error.message;
+    area.innerHTML =
+      "<p>Gagal memuat usaha: " + error.message + "</p>";
     return;
   }
 
-  area.innerHTML = "";
+  area.innerHTML = "<h2>Pilih Usaha</h2>";
+
+  if (!data || data.length === 0) {
+    area.innerHTML += "<p>Belum ada usaha tersedia.</p>";
+    return;
+  }
 
   data.forEach(usaha => {
     const kartu = document.createElement("div");
     kartu.className = "card";
-    kartu.style.marginTop = "20px";
 
     kartu.innerHTML = `
       <h2>${usaha.name}</h2>
@@ -117,10 +200,7 @@ async function lihatUsaha() {
 }
 
 async function lihatLayanan(businessId, businessName) {
-  const area = document.getElementById("daftar-usaha");
-
-  area.innerHTML = `<h2>Layanan ${businessName}</h2>
-    <p>Silakan pilih layanan:</p>`;
+  area.innerHTML = "<p>Memuat layanan...</p>";
 
   const { data, error } = await supabase
     .from("services")
@@ -129,9 +209,12 @@ async function lihatLayanan(businessId, businessName) {
     .eq("is_active", true);
 
   if (error) {
-    area.innerHTML += "<p>Gagal memuat layanan.</p>";
+    area.innerHTML =
+      "<p>Gagal memuat layanan: " + error.message + "</p>";
     return;
   }
+
+  area.innerHTML = `<h2>Layanan ${businessName}</h2>`;
 
   if (!data || data.length === 0) {
     area.innerHTML += "<p>Belum ada layanan tersedia.</p>";
@@ -141,7 +224,6 @@ async function lihatLayanan(businessId, businessName) {
   data.forEach(layanan => {
     const kartu = document.createElement("div");
     kartu.className = "card";
-    kartu.style.marginTop = "20px";
 
     kartu.innerHTML = `
       <h3>${layanan.name}</h3>
@@ -163,107 +245,131 @@ async function lihatLayanan(businessId, businessName) {
   });
 }
 
-function formAntrean(businessId, serviceId, businessName, serviceName) {
-  const area = document.getElementById("daftar-usaha");
-
+function formAntrean(
+  businessId,
+  serviceId,
+  businessName,
+  serviceName
+) {
   area.innerHTML = `
-    <h2>Formulir Antrean</h2>
-    <p>Usaha: ${businessName}</p>
-    <p>Layanan: ${serviceName}</p>
+    <div class="card">
+      <h2>Formulir Antrean</h2>
 
-    <input id="nama-pelanggan"
-      placeholder="Nama kamu"
-      style="padding:12px;width:80%;margin:10px">
+      <p>Usaha: ${businessName}</p>
+      <p>Layanan: ${serviceName}</p>
 
-    <input id="hp-pelanggan"
-      placeholder="Nomor HP"
-      type="tel"
-      style="padding:12px;width:80%;margin:10px">
+      <input
+        id="nama-pelanggan"
+        placeholder="Nama pelanggan"
+        maxlength="100"
+      >
 
-    <button id="btn-ambil">Ambil Nomor Antrean</button>
+      <input
+        id="hp-pelanggan"
+        placeholder="Nomor HP"
+        type="tel"
+        maxlength="20"
+      >
 
-    <div id="hasil-antrean"></div>
+      <button id="btn-ambil">
+        Ambil Nomor Antrean
+      </button>
+
+      <div id="hasil-antrean"></div>
+    </div>
   `;
 
   document.getElementById("btn-ambil")
     .addEventListener("click", async () => {
-      const nama = document.getElementById("nama-pelanggan").value.trim();
-      const hp = document.getElementById("hp-pelanggan").value.trim();
+
+      const nama = document
+        .getElementById("nama-pelanggan")
+        .value.trim();
+
+      const hp = document
+        .getElementById("hp-pelanggan")
+        .value.trim();
+
+      const tombol = document.getElementById("btn-ambil");
       const hasil = document.getElementById("hasil-antrean");
 
       if (!nama || !hp) {
-        hasil.innerHTML = "<p>Nama dan nomor HP wajib diisi.</p>";
+        hasil.textContent =
+          "Nama dan nomor HP wajib diisi.";
         return;
       }
 
-      hasil.innerHTML = "<p>Sedang mengambil antrean...</p>";
+      tombol.disabled = true;
+      tombol.textContent = "Memproses...";
+      hasil.textContent = "Sedang mengambil antrean...";
 
-      const { data, error } = await supabase.rpc("take_queue", {
-        p_business_id: businessId,
-        p_service_id: serviceId,
-        p_customer_name: nama,
-        p_customer_phone: hp
-      });
+      try {
+        const { data, error } = await supabase.rpc(
+          "take_queue",
+          {
+            p_business_id: businessId,
+            p_service_id: serviceId,
+            p_customer_name: nama,
+            p_customer_phone: hp
+          }
+        );
 
-      if (error) {
-        hasil.innerHTML = "<p>Gagal mengambil antrean: " + error.message + "</p>";
-        return;
+        if (error) {
+          hasil.textContent =
+            "Gagal mengambil antrean: " + error.message;
+
+          tombol.disabled = false;
+          tombol.textContent = "Ambil Nomor Antrean";
+          return;
+        }
+
+        const tiket = Array.isArray(data)
+          ? data[0]
+          : data;
+
+        if (!tiket || tiket.queue_number == null) {
+          hasil.textContent =
+            "Nomor antrean belum berhasil dibuat.";
+
+          tombol.disabled = false;
+          tombol.textContent = "Ambil Nomor Antrean";
+          return;
+        }
+
+        area.innerHTML = `
+          <div class="card">
+            <h2>Antrean Berhasil!</h2>
+
+            <p>Nomor antrean kamu:</p>
+
+            <div class="nomor-antrean">
+              ${tiket.queue_number}
+            </div>
+
+            <p>Usaha: ${businessName}</p>
+            <p>Layanan: ${serviceName}</p>
+            <p>Nama: ${nama}</p>
+            <p>Tanggal: ${tiket.queue_date}</p>
+
+            <p>Silakan tunggu giliranmu.</p>
+          </div>
+        `;
+
+      } catch (err) {
+        hasil.textContent =
+          "Terjadi kesalahan. Silakan coba lagi.";
+
+        tombol.disabled = false;
+        tombol.textContent = "Ambil Nomor Antrean";
       }
-
-      const tiket = Array.isArray(data) ? data[0] : data;
-
-      if (!tiket || tiket.queue_number == null) {
-        hasil.innerHTML = "<p>Antrean belum berhasil dibuat. Coba lagi.</p>";
-        return;
-      }
-
-      hasil.innerHTML = `
-        <div class="card" style="margin-top:20px">
-          <h2>Antrean Berhasil!</h2>
-          <h1>Nomor ${tiket.queue_number}</h1>
-          <p>Tanggal: ${tiket.queue_date}</p>
-          <p>Usaha: ${businessName}</p>
-          <p>Layanan: ${serviceName}</p>
-          <p>Nama: ${nama}</p>
-        </div>
-      `;
     });
-} {
-  const area = document.getElementById("daftar-usaha");
-
-  area.innerHTML = `<h2>Layanan ${businessName}</h2>`;
-
-  const { data, error } = await supabase
-    .from("services")
-    .select("id, name, duration_minutes")
-    .eq("business_id", businessId)
-    .eq("is_active", true);
-
-  if (error) {
-    area.innerHTML +=
-      "<p>Gagal memuat layanan: " + error.message + "</p>";
-    return;
-  }
-
-  if (!data || data.length === 0) {
-    area.innerHTML += "<p>Belum ada layanan tersedia.</p>";
-    return;
-  }
-
-  data.forEach(layanan => {
-    area.innerHTML += `
-      <div class="card" style="margin-top:20px">
-        <h3>${layanan.name}</h3>
-        <p>Durasi: ${layanan.duration_minutes} menit</p>
-      </div>
-    `;
-  });
 }
 
 document.getElementById("btn-antre")
   .addEventListener("click", lihatUsaha);
 
 cekKoneksi();
+
 </script>
 
 </body>
