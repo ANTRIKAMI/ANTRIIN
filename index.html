@@ -370,6 +370,67 @@ document.getElementById("btn-antre")
 
 cekKoneksi();
 
+// LOGIN OWNER ANTRIIN
+document.body.insertAdjacentHTML("beforeend", `
+  <section id="login-owner" style="
+    padding:20px;
+    margin:20px;
+    border:1px solid #ddd;
+    border-radius:12px;
+  ">
+    <h2>Login Owner</h2>
+    <input id="owner-email"
+      type="email"
+      placeholder="Email Owner"
+      style="padding:12px;width:90%;margin:5px">
+
+    <input id="owner-password"
+      type="password"
+      placeholder="Password"
+      style="padding:12px;width:90%;margin:5px">
+
+    <button id="btn-login-owner"
+      style="padding:12px;margin:5px">
+      Masuk sebagai Owner
+    </button>
+
+    <p id="hasil-login"></p>
+  </section>
+`);
+
+document.getElementById("btn-login-owner")
+.addEventListener("click", async () => {
+  const email = document.getElementById("owner-email").value;
+  const password = document.getElementById("owner-password").value;
+  const hasil = document.getElementById("hasil-login");
+
+  hasil.textContent = "Sedang login...";
+
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    hasil.textContent = "Login gagal: " + error.message;
+    return;
+  }
+
+  const { data: profil, error: errorProfil } = await supabase
+    .from("profiles")
+    .select("role")
+    .eq("id", data.user.id)
+    .single();
+
+  if (errorProfil || profil.role !== "owner") {
+    await supabase.auth.signOut();
+    hasil.textContent = "Akun ini bukan Owner.";
+    return;
+  }
+
+  hasil.textContent = "Login berhasil! Selamat datang, Owner ANTRIIN!";
+});
+  
 </script>
 
 </body>
