@@ -456,11 +456,34 @@ if (errorUsaha) {
   return;
 }
 
-const { data: antrean, error: errorAntrean } = await supabase
+const { data: tanggalTerbaru, error: errorTanggal } = await supabase
   .from("queues")
-  .select("queue_number, customer_name, status, queue_date")
+  .select("queue_date")
   .eq("business_id", usaha.id)
-  .order("created_at", { ascending: false });
+  .order("queue_date", { ascending: false })
+  .limit(1)
+  .maybeSingle();
+
+if (errorTanggal) {
+  document.getElementById("status-antrean").textContent =
+    "Gagal mengambil tanggal antrean.";
+  return;
+}
+
+let antrean = [];
+let errorAntrean = null;
+
+if (tanggalTerbaru) {
+  const hasilAntrean = await supabase
+    .from("queues")
+    .select("queue_number, customer_name, status, queue_date")
+    .eq("business_id", usaha.id)
+    .eq("queue_date", tanggalTerbaru.queue_date)
+    .order("created_at", { ascending: false });
+
+  antrean = hasilAntrean.data || [];
+  errorAntrean = hasilAntrean.error;
+}
 
 const statusAntrean = document.getElementById("status-antrean");
 const daftarAntrean = document.getElementById("daftar-antrean");
