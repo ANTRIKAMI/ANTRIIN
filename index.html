@@ -486,6 +486,7 @@ async function bukaDashboard(usaha, user) {
 // MUAT ANTREAN TANGGAL TERBARU
 // =================================
 
+
 async function muatAntrean(usaha) {
   const status = document.getElementById("status-antrean");
   const daftar = document.getElementById("daftar-antrean");
@@ -514,7 +515,7 @@ async function muatAntrean(usaha) {
 
   const { data: antrean, error } = await supabase
     .from("queues")
-    .select("queue_number, customer_name, status, queue_date")
+    .select("id, queue_number, customer_name, status, queue_date")
     .eq("business_id", usaha.id)
     .eq("queue_date", tanggalTerbaru.queue_date)
     .order("queue_number", { ascending: true });
@@ -536,14 +537,52 @@ async function muatAntrean(usaha) {
     const baris = document.createElement("div");
     baris.className = "antrean-item";
 
-    baris.textContent =
+    const info = document.createElement("p");
+    info.textContent =
       "Nomor " + item.queue_number +
       " | " + item.customer_name +
       " | " + item.status;
 
+    baris.appendChild(info);
+
+    if (item.status === "called" || item.status === "serving") {
+      const tombol = document.createElement("button");
+      tombol.textContent = "SELESAIKAN";
+
+      tombol.addEventListener("click", async () => {
+        tombol.disabled = true;
+        tombol.textContent = "Memproses...";
+
+        const { data, error } = await supabase.rpc(
+          "complete_queue",
+          { p_queue_id: item.id }
+        );
+
+        if (error) {
+          alert("Gagal menyelesaikan antrean: " + error.message);
+          tombol.disabled = false;
+          tombol.textContent = "SELESAIKAN";
+          return;
+        }
+
+        if (!data || data.length === 0) {
+          alert("Antrean tidak berhasil diperbarui. Periksa status dan akses Owner.");
+          tombol.disabled = false;
+          tombol.textContent = "SELESAIKAN";
+          return;
+        }
+
+        alert("Antrean nomor " + item.queue_number + " selesai!");
+        await muatAntrean(usaha);
+      });
+
+      baris.appendChild(tombol);
+    }
+
     daftar.appendChild(baris);
   });
 }
+  
 
 
 // =================================
