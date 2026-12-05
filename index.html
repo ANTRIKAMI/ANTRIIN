@@ -437,7 +437,24 @@ dashboard.style.borderRadius = "12px";
 
 dashboard.innerHTML = `
   <h2>Dashboard Owner</h2>
+
+  <button id="btn-panggil" style="
+    padding:15px;
+    width:100%;
+    background:#16a34a;
+    color:white;
+    border:0;
+    border-radius:10px;
+    font-size:16px;
+    margin-bottom:15px;
+  ">
+    PANGGIL BERIKUTNYA
+  </button>
+
   <h3>Daftar Antrean Masuk</h3>
+  <p id="status-antrean">Memuat antrean...</p>
+  <div id="daftar-antrean"></div>
+`;
   <p id="status-antrean">Memuat antrean...</p>
   <div id="daftar-antrean"></div>
 `;
@@ -455,6 +472,33 @@ if (errorUsaha) {
     "Gagal mengambil data usaha.";
   return;
 }
+
+document.getElementById("btn-panggil")
+.addEventListener("click", async () => {
+
+  const tombol = document.getElementById("btn-panggil");
+
+  tombol.disabled = true;
+  tombol.textContent = "Memanggil...";
+
+  const { data, error } = await supabase.rpc(
+    "call_next_queue",
+    {
+      p_business_id: usaha.id
+    }
+  );
+
+  if (error) {
+    alert("Gagal memanggil: " + error.message);
+    tombol.disabled = false;
+    tombol.textContent = "PANGGIL BERIKUTNYA";
+    return;
+  }
+
+  alert("Nomor antrean " + data[0].queue_number + " sedang dipanggil!");
+
+  location.reload();
+});
 
 const { data: tanggalTerbaru, error: errorTanggal } = await supabase
   .from("queues")
