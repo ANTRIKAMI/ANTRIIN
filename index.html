@@ -578,7 +578,7 @@ async function muatAntrean(usaha) {
 
     baris.appendChild(info);
 
-    if (item.status === "called" || item.status === "serving") {
+        if (item.status === "called" || item.status === "serving") {
       const tombol = document.createElement("button");
       tombol.textContent = "SELESAIKAN";
 
@@ -610,6 +610,43 @@ async function muatAntrean(usaha) {
       });
 
       baris.appendChild(tombol);
+
+      // TOMBOL LEWATI
+      const tombolLewati = document.createElement("button");
+      tombolLewati.textContent = "LEWATI";
+
+      tombolLewati.addEventListener("click", async () => {
+        if (!confirm("Lewati antrean nomor " + item.queue_number + "?")) {
+          return;
+        }
+
+        tombolLewati.disabled = true;
+        tombolLewati.textContent = "Memproses...";
+
+        const { data, error } = await supabase.rpc(
+          "skip_queue",
+          { p_queue_id: item.id }
+        );
+
+        if (error) {
+          alert("Gagal melewati antrean: " + error.message);
+          tombolLewati.disabled = false;
+          tombolLewati.textContent = "LEWATI";
+          return;
+        }
+
+        if (!data || data.length === 0) {
+          alert("Antrean tidak berhasil dilewati.");
+          tombolLewati.disabled = false;
+          tombolLewati.textContent = "LEWATI";
+          return;
+        }
+
+        alert("Antrean nomor " + item.queue_number + " berhasil dilewati!");
+        await muatAntrean(usaha);
+      });
+
+      baris.appendChild(tombolLewati);
     }
 
     daftar.appendChild(baris);
