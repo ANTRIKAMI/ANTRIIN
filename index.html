@@ -397,7 +397,7 @@ const channelTiket = supabase
       event: "UPDATE",
       schema: "public",
       table: "queues",
-      filter: "id=eq." + tiket.id
+      filter: "id=eq." + tiket.queue_id
     },
     (payload) => {
       statusTiket.textContent =
