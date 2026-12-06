@@ -374,7 +374,9 @@ function formAntrean(
           <div class="nomor-antrean" id="nomor-tiket"></div>
           <p id="detail-tiket"></p>
           <p>Silakan tunggu giliranmu.</p>
-        </div>
+          <p>Status antrean:</p>
+          <h3 id="status-tiket">WAITING</h3>
+          </div>
       `;
 
       document.getElementById("nomor-tiket").textContent =
@@ -383,6 +385,37 @@ function formAntrean(
       document.getElementById("detail-tiket").textContent =
         businessName + " | " + serviceName +
         " | " + nama + " | " + tiket.queue_date;
+
+      
+const statusTiket = document.getElementById("status-tiket");
+
+const channelTiket = supabase
+  .channel("status-antrean-" + tiket.id)
+  .on(
+    "postgres_changes",
+    {
+      event: "UPDATE",
+      schema: "public",
+      table: "queues",
+      filter: "id=eq." + tiket.id
+    },
+    (payload) => {
+      statusTiket.textContent =
+        payload.new.status.toUpperCase();
+
+      if (payload.new.status === "called") {
+        statusTiket.textContent = "GILIRAN KAMU!";
+      }
+
+      if (payload.new.status === "completed") {
+        statusTiket.textContent = "PELAYANAN SELESAI";
+      }
+    }
+  )
+  .subscribe((status) => {
+  console.log("Status Realtime:", status);
+});
+      
     });
 }
 
