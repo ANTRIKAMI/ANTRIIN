@@ -99,6 +99,31 @@ footer {
 <header>
   <h1>ANTRIIN</h1>
   <p>Antrean lebih mudah, tanpa ribet!</p>
+
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.btn-hijau {
+  background: #16a34a;
+}
+
+.btn-merah {
+  background: #dc2626;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #64748b;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>ANTRIIN</h1>
+  <p>Antrean lebih mudah, tanpa ribet!</p>
 </header>
 
 <main>
@@ -116,157 +141,66 @@ footer {
   <section class="owner-box">
     <h2>Login Owner</h2>
 
-    <input id="owner-email" type="email"
-      placeholder="Email Owner">
+    <input
+      id="owner-email"
+      type="email"
+      placeholder="Email Owner"
+    >
 
-    <input id="owner-password" type="password"
-      placeholder="Password Owner">
+    <input
+      id="owner-password"
+      type="password"
+      placeholder="Password Owner"
+    >
 
     <button id="btn-login-owner">
-<!DOCTYPE html>  <html lang="id">  
-<head>  
-<meta charset="UTF-8">  
-<meta name="viewport" content="width=device-width, initial-scale=1.0">  
-<title>ANTRIIN - Sistem Antrean Digital</title>  <style>  
-* { box-sizing: border-box; }  
-  
-body {  
-  font-family: Arial, sans-serif;  
-  background: #f1f5f9;  
-  margin: 0;  
-  color: #1e293b;  
-}  
-  
-header {  
-  background: #2563eb;  
-  color: white;  
-  padding: 25px;  
-  text-align: center;  
-}  
-  
-header h1 { margin: 0; font-size: 32px; }  
-  
-main {  
-  padding: 20px 15px;  
-  max-width: 600px;  
-  margin: auto;  
-}  
-  
-.card, .owner-box {  
-  background: white;  
-  padding: 22px;  
-  border-radius: 15px;  
-  margin: 15px 0;  
-  box-shadow: 0 3px 10px rgba(0,0,0,0.05);  
-}  
-  
-button {  
-  background: #2563eb;  
-  color: white;  
-  padding: 14px 20px;  
-  border: none;  
-  border-radius: 10px;  
-  font-size: 16px;  
-  cursor: pointer;  
-  width: 100%;  
-  margin-top: 10px;  
-}  
-  
-button:disabled { background: #94a3b8; }  
-  
-input {  
-  display: block;  
-  width: 100%;  
-  padding: 14px;  
-  margin: 12px 0;  
-  border: 1px solid #cbd5e1;  
-  border-radius: 10px;  
-  font-size: 16px;  
-}  
-  
-#status-koneksi {  
-  text-align: center;  
-  font-size: 13px;  
-  color: #64748b;  
-  margin-top: 20px;  
-}  
-  
-.nomor-antrean {  
-  color: #2563eb;  
-  font-size: 60px;  
-  margin: 15px 0;  
-  font-weight: bold;  
-  text-align: center;  
-}  
-  
-.antrean-item {  
-  padding: 12px;  
-  border-bottom: 1px solid #e2e8f0;  
-}  
-  
-.btn-hijau { background: #16a34a; }  
-.btn-merah { background: #dc2626; }  
-  
-footer {  
-  text-align: center;  
-  padding: 20px;  
-  color: #64748b;  
-}  
-</style>  </head>  <body>  <header>  
-  <h1>ANTRIIN</h1>  
-  <p>Antrean lebih mudah, tanpa ribet!</p>  
-</header>  <main>    <div class="card" id="halaman-awal">  
-    <h2>Selamat Datang</h2>  
-    <p>Ambil antreanmu dengan mudah.</p>  
-    <button id="btn-antre">Mulai Antre</button>  
-  </div>    <div id="daftar-usaha"></div>    <p id="status-koneksi">Menghubungkan ke Supabase...</p>    <section class="owner-box">  
-    <h2>Login Owner</h2>  
-    <input id="owner-email" type="email"  
-      placeholder="Email Owner">  <input id="owner-password" type="password"  
-  placeholder="Password Owner">  
+      Masuk sebagai Owner
+    </button>
 
-<button id="btn-login-owner">  
-  Masuk sebagai Owner  
-</button>  
+    <p id="hasil-login"></p>
+  </section>
 
-<p id="hasil-login"></p>
+  <div id="area-dashboard"></div>
 
-  </section>    <div id="area-dashboard"></div>  </main>  <footer>ANTRIIN © 2026</footer>  <script type="module">  
-  
-import { createClient } from  
-'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';  
-  
-const SUPABASE_URL =  
-"https://ngycofcioezxujoqljoj.supabase.co";  
-  
-const SUPABASE_KEY =  
-"sb_publishable_FOufwYBktX8a9okGV7W1AQ_Mf1uZSGi";  
-  
-const supabase = createClient(  
-  SUPABASE_URL,  
-  SUPABASE_KEY  
-);  
-  
-const area = document.getElementById("daftar-usaha");  
-  
-  
-// =================================  
-// CEK KONEKSI  
-// =================================  
-  
-async function cekKoneksi() {  
-  const status = document.getElementById("status-koneksi");  
-  
-  const { error } = await supabase  
-    .from("businesses")  
-    .select("id")  
-    .eq("is_active", true)  
-    .limit(1);  
-  
-  status.textContent = error  
-    ? "Koneksi gagal: " + error.message  
-    : "ANTRIIN berhasil terhubung ke Supabase!";  
-}  
+</main>
+
+<footer>ANTRIIN © 2026</footer>
+
+<script type="module">
+
+import { createClient } from
+  'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL =
+  "https://ngycofcioezxujoqljoj.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_FOufwYBktX8a9okGV7W1AQ_Mf1uZSGi";
+
+const supabase = createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const area = document.getElementById("daftar-usaha");
+
+// =================================
+// CEK KONEKSI
+// =================================
+
+async function cekKoneksi() {
+  const status = document.getElementById("status-koneksi");
+
+  const { error } = await supabase
+    .from("businesses")
+    .select("id")
+    .eq("is_active", true)
+    .limit(1);
+
+  status.textContent = error
+    ? "Koneksi gagal: " + error.message
+    : "ANTRIIN berhasil terhubung ke Supabase!";
+}
 
 
 // =================================
