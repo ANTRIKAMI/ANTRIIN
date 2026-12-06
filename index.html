@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -84,6 +85,7 @@ input {
 
 .btn-hijau { background: #16a34a; }
 .btn-merah { background: #dc2626; }
+.btn-lewati { background: #f59e0b; }
 
 footer {
   text-align: center;
@@ -114,6 +116,7 @@ footer {
 
   <section class="owner-box">
     <h2>Login Owner</h2>
+
     <input id="owner-email" type="email"
       placeholder="Email Owner">
 
@@ -142,7 +145,7 @@ const SUPABASE_URL =
 "https://ngycofcioezxujoqljoj.supabase.co";
 
 const SUPABASE_KEY =
-"sb_publishable_FOufwYBktX8a9okGV7W1AQ_Mf1uZSGi";
+"sb_publishable_FOufYBktX8a9okGV7W1AQ_Mf1uZSGi";
 
 const supabase = createClient(
   SUPABASE_URL,
@@ -360,8 +363,8 @@ function formAntrean(
 
       const tiket = Array.isArray(data) ? data[0] : data;
 
-      if (!tiket || tiket.queue_number == null) {
-        hasil.textContent = "Nomor antrean belum berhasil dibuat.";
+      if (!tiket || tiket.queue_number == null || !tiket.queue_id) {
+        hasil.textContent = "Nomor antrean atau ID tiket belum berhasil dibuat.";
         tombol.disabled = false;
         tombol.textContent = "Ambil Nomor Antrean";
         return;
@@ -376,7 +379,7 @@ function formAntrean(
           <p>Silakan tunggu giliranmu.</p>
           <p>Status antrean:</p>
           <h3 id="status-tiket">WAITING</h3>
-          </div>
+        </div>
       `;
 
       document.getElementById("nomor-tiket").textContent =
@@ -386,36 +389,50 @@ function formAntrean(
         businessName + " | " + serviceName +
         " | " + nama + " | " + tiket.queue_date;
 
-      
-const statusTiket = document.getElementById("status-tiket");
+      const statusTiket = document.getElementById("status-tiket");
 
-const channelTiket = supabase
-  .channel("status-antrean-" + tiket.id)
-  .on(
-    "postgres_changes",
-    {
-      event: "UPDATE",
-      schema: "public",
-      table: "queues",
-      filter: "id=eq." + tiket.queue_id
-    },
-    (payload) => {
-      statusTiket.textContent =
-        payload.new.status.toUpperCase();
+      const channelTiket = supabase
+        .channel("status-antrean-" + tiket.queue_id)
+        .on(
+          "postgres_changes",
+          {
+            event: "UPDATE",
+            schema: "public",
+            table: "queues",
+            filter: "id=eq." + tiket.queue_id
+          },
+          (payload) => {
+            const statusBaru = payload.new.status;
 
-      if (payload.new.status === "called") {
-        statusTiket.textContent = "GILIRAN KAMU!";
-      }
+            if (statusBaru === "waiting") {
+              statusTiket.textContent = "WAITING";
+            }
 
-      if (payload.new.status === "completed") {
-        statusTiket.textContent = "PELAYANAN SELESAI";
-      }
-    }
-  )
-  .subscribe((status) => {
-  console.log("Status Realtime:", status);
-});
-      
+            if (statusBaru === "called") {
+              statusTiket.textContent = "GILIRAN KAMU!";
+            }
+
+            if (statusBaru === "serving") {
+              statusTiket.textContent = "SEDANG DILAYANI";
+            }
+
+            if (statusBaru === "completed") {
+              statusTiket.textContent = "PELAYANAN SELESAI";
+            }
+
+            if (statusBaru === "skipped") {
+              statusTiket.textContent = "ANTREAN DILEWATI";
+            }
+
+            if (statusBaru === "cancelled") {
+              statusTiket.textContent = "ANTREAN DIBATALKAN";
+            }
+          }
+        )
+        .subscribe((status) => {
+          console.log("Status Realtime:", status);
+        });
+
     });
 }
 
@@ -451,7 +468,8 @@ async function bukaDashboard(usaha, user) {
   document.getElementById("nama-usaha-owner").textContent =
     "Usaha: " + usaha.name;
 
-  // Tombol panggil berikutnya
+  // PANGGIL BERIKUTNYA
+
   document.getElementById("btn-panggil")
     .addEventListener("click", async () => {
 
@@ -492,7 +510,8 @@ async function bukaDashboard(usaha, user) {
       await muatAntrean(usaha);
     });
 
-  // Tombol logout
+  // LOGOUT
+
   document.getElementById("btn-logout")
     .addEventListener("click", async () => {
 
@@ -504,6 +523,7 @@ async function bukaDashboard(usaha, user) {
       }
 
       dashboard.innerHTML = "";
+
       document.getElementById("hasil-login").textContent =
         "Kamu sudah logout.";
 
@@ -518,7 +538,6 @@ async function bukaDashboard(usaha, user) {
 // =================================
 // MUAT ANTREAN TANGGAL TERBARU
 // =================================
-
 
 async function muatAntrean(usaha) {
   const status = document.getElementById("status-antrean");
@@ -537,7 +556,7 @@ async function muatAntrean(usaha) {
       .maybeSingle();
 
   if (errorTanggal) {
-    status.textContent = "Gagal mengambil tanggal antrean.";
+    status.textContent = "Gagal mengambil tanggal antrean: " + errorTanggal.message;
     return;
   }
 
@@ -574,13 +593,15 @@ async function muatAntrean(usaha) {
     info.textContent =
       "Nomor " + item.queue_number +
       " | " + item.customer_name +
-      " | " + item.status;
+      " | " + item.status.toUpperCase();
 
     baris.appendChild(info);
 
-        if (item.status === "called" || item.status === "serving") {
+    // TOMBOL SELESAIKAN
+    if (item.status === "called" || item.status === "serving") {
       const tombol = document.createElement("button");
       tombol.textContent = "SELESAIKAN";
+      tombol.className = "btn-hijau";
 
       tombol.addEventListener("click", async () => {
         tombol.disabled = true;
@@ -610,10 +631,15 @@ async function muatAntrean(usaha) {
       });
 
       baris.appendChild(tombol);
+    }
 
-      // TOMBOL LEWATI
+    // TOMBOL LEWATI
+    // Hanya untuk status called
+
+    if (item.status === "called") {
       const tombolLewati = document.createElement("button");
       tombolLewati.textContent = "LEWATI";
+      tombolLewati.className = "btn-lewati";
 
       tombolLewati.addEventListener("click", async () => {
         if (!confirm("Lewati antrean nomor " + item.queue_number + "?")) {
@@ -652,7 +678,6 @@ async function muatAntrean(usaha) {
     daftar.appendChild(baris);
   });
 }
-  
 
 
 // =================================
@@ -732,6 +757,11 @@ document.getElementById("btn-login-owner")
 
 document.getElementById("btn-antre")
   .addEventListener("click", lihatUsaha);
+
+
+// =================================
+// MULAI APLIKASI
+// =================================
 
 cekKoneksi();
 
