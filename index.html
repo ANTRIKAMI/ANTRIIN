@@ -534,9 +534,10 @@ async function bukaDashboard(usaha, user) {
 }
 
 
-// =================================
-// MUAT ANTREAN TANGGAL TERBARU
-// =================================
+
+ // =================================
+ // MUAT ANTREAN TANGGAL TERBARU
+ // =================================
 
 async function muatAntrean(usaha) {
   const status = document.getElementById("status-antrean");
@@ -555,7 +556,8 @@ async function muatAntrean(usaha) {
       .maybeSingle();
 
   if (errorTanggal) {
-    status.textContent = "Gagal mengambil tanggal antrean: " + errorTanggal.message;
+    status.textContent =
+      "Gagal mengambil tanggal antrean: " + errorTanggal.message;
     return;
   }
 
@@ -572,7 +574,8 @@ async function muatAntrean(usaha) {
     .order("queue_number", { ascending: true });
 
   if (error) {
-    status.textContent = "Gagal memuat antrean: " + error.message;
+    status.textContent =
+      "Gagal memuat antrean: " + error.message;
     return;
   }
 
@@ -619,7 +622,7 @@ async function muatAntrean(usaha) {
         }
 
         if (!data || data.length === 0) {
-          alert("Antrean tidak berhasil diperbarui. Periksa status dan akses Owner.");
+          alert("Antrean tidak berhasil diperbarui.");
           tombol.disabled = false;
           tombol.textContent = "SELESAIKAN";
           return;
@@ -633,9 +636,46 @@ async function muatAntrean(usaha) {
     }
 
     // TOMBOL LEWATI
-    // Hanya untuk status called
+    if (item.status === "called") {
+      const tombolLewati = document.createElement("button");
+      tombolLewati.textContent = "LEWATI";
+      tombolLewati.className = "btn-lewati";
 
+      tombolLewati.addEventListener("click", async () => {
+        if (!confirm("Lewati antrean nomor " + item.queue_number + "?")) {
+          return;
+        }
 
+        tombolLewati.disabled = true;
+        tombolLewati.textContent = "Memproses...";
+
+        const { data, error } = await supabase.rpc(
+          "skip_queue",
+          { p_queue_id: item.id }
+        );
+
+        if (error) {
+          alert("Gagal melewati antrean: " + error.message);
+          tombolLewati.disabled = false;
+          tombolLewati.textContent = "LEWATI";
+          return;
+        }
+
+        if (!data || data.length === 0) {
+          alert("Antrean tidak berhasil dilewati.");
+          tombolLewati.disabled = false;
+          tombolLewati.textContent = "LEWATI";
+          return;
+        }
+
+        alert("Antrean nomor " + item.queue_number + " berhasil dilewati!");
+        await muatAntrean(usaha);
+      });
+
+      baris.appendChild(tombolLewati);
+    }
+
+    // TOMBOL PANGGIL KEMBALI
     if (item.status === "skipped") {
       const tombolRecall = document.createElement("button");
       tombolRecall.textContent = "PANGGIL KEMBALI";
@@ -674,9 +714,11 @@ async function muatAntrean(usaha) {
 
       baris.appendChild(tombolRecall);
     }
-    
 
-
+    daftar.appendChild(baris);
+  });
+  }
+  
 // =================================
 // LOGIN OWNER
 // =================================
