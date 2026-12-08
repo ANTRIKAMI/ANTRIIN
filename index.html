@@ -635,6 +635,32 @@ async function muatAntrean(usaha) {
       baris.appendChild(tombol);
     }
 
+    // TOMBOL BATALKAN
+if (["waiting", "called", "serving"].includes(item.status)) {
+  const tombolBatal = document.createElement("button");
+  tombolBatal.textContent = "BATALKAN";
+  tombolBatal.className = "btn-merah";
+
+  tombolBatal.onclick = async function () {
+    if (!confirm("Yakin ingin membatalkan antrean ini?")) return;
+
+    const { error } = await supabase.rpc("cancel_queue", {
+      p_queue_id: item.id
+    });
+
+    if (error) {
+      alert("Gagal membatalkan antrean!");
+      console.error(error);
+      return;
+    }
+
+    alert("Antrean berhasil dibatalkan!");
+    await muatAntrean(usaha);
+  };
+
+  baris.appendChild(tombolBatal);
+}
+    
     // TOMBOL LEWATI
     if (item.status === "called") {
       const tombolLewati = document.createElement("button");
