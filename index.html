@@ -137,40 +137,40 @@ footer {
 
 <script type="module">
 
-import { createClient } from
-'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-
-const SUPABASE_URL =
-"https://ngycofcioezxujoqljoj.supabase.co";
-
-const SUPABASE_KEY =
-"sb_publishable_FOufYBktX8a9okGV7W1AQ_Mf1uZSGi";
-
-const supabase = createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-const area = document.getElementById("daftar-usaha");
-
-
-// =================================
-// CEK KONEKSI
-// =================================
-
-async function cekKoneksi() {
-  const status = document.getElementById("status-koneksi");
-
-  const { error } = await supabase
-    .from("businesses")
-    .select("id")
-    .eq("is_active", true)
-    .limit(1);
-
-  status.textContent = error
-    ? "Koneksi gagal: " + error.message
-    : "ANTRIIN berhasil terhubung ke Supabase!";
-}
+import { createClient } from  
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';  
+  
+const SUPABASE_URL =  
+"https://ngycofcioezxujoqljoj.supabase.co";  
+  
+const SUPABASE_KEY =  
+"sb_publishable_FOufwYBktX8a9okGV7W1AQ_Mf1uZSGi";  
+  
+const supabase = createClient(  
+  SUPABASE_URL,  
+  SUPABASE_KEY  
+);  
+  
+const area = document.getElementById("daftar-usaha");  
+  
+  
+// =================================  
+// CEK KONEKSI  
+// =================================  
+  
+async function cekKoneksi() {  
+  const status = document.getElementById("status-koneksi");  
+  
+  const { error } = await supabase  
+    .from("businesses")  
+    .select("id")  
+    .eq("is_active", true)  
+    .limit(1);  
+  
+  status.textContent = error  
+    ? "Koneksi gagal: " + error.message  
+    : "ANTRIIN berhasil terhubung ke Supabase!";  
+}  
 
 
 // =================================
