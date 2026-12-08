@@ -509,6 +509,45 @@ async function bukaDashboard(usaha, user) {
       await muatAntrean(usaha);
     });
 
+  // TOMBOL RIWAYAT ANTREAN
+const tombolRiwayat = document.createElement("button");
+tombolRiwayat.textContent = "RIWAYAT ANTREAN";
+tombolRiwayat.className = "btn-hijau";
+
+const areaRiwayat = document.createElement("div");
+areaRiwayat.style.marginTop = "15px";
+
+document.getElementById("btn-panggil").parentElement.appendChild(tombolRiwayat);
+tombolRiwayat.insertAdjacentElement("afterend", areaRiwayat);
+
+tombolRiwayat.onclick = async function () {
+  areaRiwayat.innerHTML = "<h3>Riwayat Antrean</h3>";
+
+  const { data, error } = await supabase.rpc("queue_history", {
+    p_business_id: usaha.id
+  });
+
+  if (error) {
+    areaRiwayat.textContent = "Gagal memuat riwayat: " + error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    areaRiwayat.innerHTML += "<p>Belum ada riwayat antrean.</p>";
+    return;
+  }
+
+  data.forEach(item => {
+    const riwayat = document.createElement("p");
+    riwayat.textContent =
+      "Nomor " + item.queue_number +
+      " | " + item.customer_name +
+      " | " + item.status.toUpperCase();
+
+    areaRiwayat.appendChild(riwayat);
+  });
+};
+  
   // LOGOUT
 
   document.getElementById("btn-logout")
