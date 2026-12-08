@@ -520,32 +520,62 @@ areaRiwayat.style.marginTop = "15px";
 document.getElementById("btn-panggil").parentElement.appendChild(tombolRiwayat);
 tombolRiwayat.insertAdjacentElement("afterend", areaRiwayat);
 
-tombolRiwayat.onclick = async function () {
+tombolRiwayat.onclick = function () {
   areaRiwayat.innerHTML = "<h3>Riwayat Antrean</h3>";
 
-  const { data, error } = await supabase.rpc("queue_history", {
-    p_business_id: usaha.id
-  });
+  const inputCari = document.createElement("input");
+  inputCari.placeholder = "Cari nama atau nomor antrean";
+  inputCari.style.padding = "12px";
+  inputCari.style.width = "100%";
 
-  if (error) {
-    areaRiwayat.textContent = "Gagal memuat riwayat: " + error.message;
-    return;
-  }
+  const tombolCari = document.createElement("button");
+  tombolCari.textContent = "CARI";
+  tombolCari.className = "btn-hijau";
 
-  if (!data || data.length === 0) {
-    areaRiwayat.innerHTML += "<p>Belum ada riwayat antrean.</p>";
-    return;
-  }
+  const hasilCari = document.createElement("div");
+  hasilCari.style.marginTop = "15px";
 
-  data.forEach(item => {
-    const riwayat = document.createElement("p");
-    riwayat.textContent =
-      "Nomor " + item.queue_number +
-      " | " + item.customer_name +
-      " | " + item.status.toUpperCase();
+  areaRiwayat.appendChild(inputCari);
+  areaRiwayat.appendChild(tombolCari);
+  areaRiwayat.appendChild(hasilCari);
 
-    areaRiwayat.appendChild(riwayat);
-  });
+  tombolCari.onclick = async function () {
+    hasilCari.innerHTML = "Sedang mencari...";
+
+    const { data, error } = await supabase.rpc("queue_history", {
+      p_business_id: usaha.id
+    });
+
+    if (error) {
+      hasilCari.textContent = "Gagal mencari riwayat.";
+      return;
+    }
+
+    const kata = inputCari.value.toLowerCase().trim();
+
+    const hasil = data.filter(item =>
+      item.customer_name.toLowerCase().includes(kata) ||
+      String(item.queue_number).includes(kata)
+    );
+
+    hasilCari.innerHTML = "";
+
+    if (hasil.length === 0) {
+      hasilCari.textContent = "Riwayat tidak ditemukan.";
+      return;
+    }
+
+    hasil.forEach(item => {
+      const baris = document.createElement("p");
+
+      baris.textContent =
+        "Nomor " + item.queue_number +
+        " | " + item.customer_name +
+        " | " + item.status.toUpperCase();
+
+      hasilCari.appendChild(baris);
+    });
+  };
 };
   
   // LOGOUT
