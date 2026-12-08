@@ -635,48 +635,46 @@ async function muatAntrean(usaha) {
     // TOMBOL LEWATI
     // Hanya untuk status called
 
-    if (item.status === "called") {
-      const tombolLewati = document.createElement("button");
-      tombolLewati.textContent = "LEWATI";
-      tombolLewati.className = "btn-lewati";
 
-      tombolLewati.addEventListener("click", async () => {
-        if (!confirm("Lewati antrean nomor " + item.queue_number + "?")) {
+    if (item.status === "skipped") {
+      const tombolRecall = document.createElement("button");
+      tombolRecall.textContent = "PANGGIL KEMBALI";
+      tombolRecall.className = "btn-hijau";
+
+      tombolRecall.addEventListener("click", async () => {
+        if (!confirm("Panggil kembali antrean nomor " + item.queue_number + "?")) {
           return;
         }
 
-        tombolLewati.disabled = true;
-        tombolLewati.textContent = "Memproses...";
+        tombolRecall.disabled = true;
+        tombolRecall.textContent = "Memproses...";
 
         const { data, error } = await supabase.rpc(
-          "skip_queue",
+          "recall_queue",
           { p_queue_id: item.id }
         );
 
         if (error) {
-          alert("Gagal melewati antrean: " + error.message);
-          tombolLewati.disabled = false;
-          tombolLewati.textContent = "LEWATI";
+          alert("Gagal memanggil kembali: " + error.message);
+          tombolRecall.disabled = false;
+          tombolRecall.textContent = "PANGGIL KEMBALI";
           return;
         }
 
         if (!data || data.length === 0) {
-          alert("Antrean tidak berhasil dilewati.");
-          tombolLewati.disabled = false;
-          tombolLewati.textContent = "LEWATI";
+          alert("Antrean tidak berhasil dipanggil kembali.");
+          tombolRecall.disabled = false;
+          tombolRecall.textContent = "PANGGIL KEMBALI";
           return;
         }
 
-        alert("Antrean nomor " + item.queue_number + " berhasil dilewati!");
+        alert("Antrean nomor " + item.queue_number + " berhasil dipanggil kembali!");
         await muatAntrean(usaha);
       });
 
-      baris.appendChild(tombolLewati);
+      baris.appendChild(tombolRecall);
     }
-
-    daftar.appendChild(baris);
-  });
-}
+    
 
 
 // =================================
