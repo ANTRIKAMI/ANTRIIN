@@ -99,31 +99,6 @@ footer {
 <header>
   <h1>ANTRIIN</h1>
   <p>Antrean lebih mudah, tanpa ribet!</p>
-
-  border-bottom: 1px solid #e2e8f0;
-}
-
-.btn-hijau {
-  background: #16a34a;
-}
-
-.btn-merah {
-  background: #dc2626;
-}
-
-footer {
-  text-align: center;
-  padding: 20px;
-  color: #64748b;
-}
-</style>
-</head>
-
-<body>
-
-<header>
-  <h1>ANTRIIN</h1>
-  <p>Antrean lebih mudah, tanpa ribet!</p>
 </header>
 
 <main>
@@ -141,17 +116,11 @@ footer {
   <section class="owner-box">
     <h2>Login Owner</h2>
 
-    <input
-      id="owner-email"
-      type="email"
-      placeholder="Email Owner"
-    >
+    <input id="owner-email" type="email"
+      placeholder="Email Owner">
 
-    <input
-      id="owner-password"
-      type="password"
-      placeholder="Password Owner"
-    >
+    <input id="owner-password" type="password"
+      placeholder="Password Owner">
 
     <button id="btn-login-owner">
       Masuk sebagai Owner
@@ -169,13 +138,13 @@ footer {
 <script type="module">
 
 import { createClient } from
-  'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
 const SUPABASE_URL =
-  "https://ngycofcioezxujoqljoj.supabase.co";
+"https://ngycofcioezxujoqljoj.supabase.co";
 
 const SUPABASE_KEY =
-  "sb_publishable_FOufwYBktX8a9okGV7W1AQ_Mf1uZSGi";
+"sb_publishable_FOufYBktX8a9okGV7W1AQ_Mf1uZSGi";
 
 const supabase = createClient(
   SUPABASE_URL,
@@ -183,6 +152,7 @@ const supabase = createClient(
 );
 
 const area = document.getElementById("daftar-usaha");
+
 
 // =================================
 // CEK KONEKSI
