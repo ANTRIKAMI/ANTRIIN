@@ -910,8 +910,9 @@ document.getElementById("btn-antre")
 // MULAI APLIKASI
 // =================================
 
-pulihkanTiket();
-cekKoneksi();
+cekKoneksi().then(() => {
+  pulihkanTiket();
+});
 
 </script>
 
