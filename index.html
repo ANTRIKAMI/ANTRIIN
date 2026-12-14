@@ -369,6 +369,19 @@ function formAntrean(
         return;
       }
 
+      // SIMPAN TIKET AGAR TIDAK HILANG SAAT REFRESH
+localStorage.setItem("antriin_tiket", JSON.stringify({
+  queue_id: tiket.queue_id,
+  queue_number: tiket.queue_number,
+  queue_date: tiket.queue_date,
+  business_id: businessId,
+  service_id: serviceId,
+  business_name: businessName,
+  service_name: serviceName,
+  customer_name: nama,
+  customer_phone: hp
+}));
+
       area.innerHTML = `
         <div class="card">
           <h2>Antrean Berhasil!</h2>
@@ -897,6 +910,7 @@ document.getElementById("btn-antre")
 // MULAI APLIKASI
 // =================================
 
+pulihkanTiket();
 cekKoneksi();
 
 </script>
