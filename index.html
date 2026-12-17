@@ -24,6 +24,7 @@
 
 <main class="max-w-xl w-full mx-auto px-4 -mt-10 flex-1 space-y-5">
 
+  <!-- Beranda Pelanggan -->
   <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 text-center" id="halaman-awal">
     <h2 class="text-lg font-bold text-slate-900">Selamat Datang</h2>
     <p class="text-sm text-slate-500 mt-1 mb-5">Ambil antreanmu dengan mudah.</p>
@@ -32,12 +33,15 @@
     </button>
   </div>
 
+  <!-- Area Alur Pelanggan (Usaha, Layanan, Form, Tiket) -->
   <div id="daftar-usaha" class="space-y-4"></div>
 
-  <p id="status-koneksi" class="text-center text-xs text-slate-400 pt-1">Menghubungkan ke Supabase...</p>
-
-  <section class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 space-y-3">
-    <h2 class="text-lg font-bold text-slate-900">Login Owner</h2>
+  <!-- Login Owner -->
+  <section id="section-login-owner" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 space-y-3">
+    <div class="flex items-center justify-between gap-2">
+      <h2 class="text-lg font-bold text-slate-900">Login Owner</h2>
+      <span id="status-koneksi" class="text-[11px] font-medium text-slate-400">Menghubungkan...</span>
+    </div>
 
     <input id="owner-email" type="email" placeholder="Email Owner"
       class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
@@ -52,6 +56,7 @@
     <p id="hasil-login" class="text-sm text-slate-600 pt-1"></p>
   </section>
 
+  <!-- Area Dashboard Owner -->
   <div id="area-dashboard" class="space-y-4"></div>
 
 </main>
@@ -67,13 +72,21 @@ const SUPABASE_URL = "https://ngycofcioezxujoqljoj.supabase.co";
 const SUPABASE_KEY = "sb_publishable_FOufwYBktX8a9okGV7W1AQ_Mf1uZSGi";
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const halamanAwal = document.getElementById("halaman-awal");
 const area = document.getElementById("daftar-usaha");
+const sectionLogin = document.getElementById("section-login-owner");
+const dashboard = document.getElementById("area-dashboard");
 
 const btnPrimaryClass = "w-full bg-blue-600 hover:bg-blue-700 disabled:bg-slate-400 text-white font-semibold py-3 px-4 rounded-xl transition mt-3 cursor-pointer";
+const btnSecondaryClass = "w-full bg-slate-100 hover:bg-slate-200 disabled:bg-slate-200 text-slate-700 font-semibold py-3 px-4 rounded-xl transition mt-2.5 cursor-pointer";
 const btnGreenClass = "w-full bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-400 text-white font-semibold py-3 px-4 rounded-xl transition mt-2.5 cursor-pointer";
 const btnRedClass = "w-full bg-rose-600 hover:bg-rose-700 disabled:bg-slate-400 text-white font-semibold py-3 px-4 rounded-xl transition mt-2.5 cursor-pointer";
 const btnAmberClass = "w-full bg-amber-500 hover:bg-amber-600 disabled:bg-slate-400 text-white font-semibold py-3 px-4 rounded-xl transition mt-2.5 cursor-pointer";
 const cardClass = "bg-white rounded-2xl p-6 shadow-sm border border-slate-100";
+
+let activeCustomerChannel = null;
+let activeOwnerChannel = null;
 
 function formatBadgeStatus(status) {
   const map = {
@@ -85,6 +98,15 @@ function formatBadgeStatus(status) {
     cancelled: { label: "ANTREAN DIBATALKAN", cls: "bg-rose-50 text-rose-700 border-rose-200" }
   };
   return map[status] || { label: String(status || "").toUpperCase(), cls: "bg-slate-100 text-slate-700 border-slate-200" };
+}
+
+function tampilkanBeranda() {
+  if (activeCustomerChannel) {
+    supabase.removeChannel(activeCustomerChannel);
+    activeCustomerChannel = null;
+  }
+  area.innerHTML = "";
+  halamanAwal.classList.remove("hidden");
 }
 
 // =================================
@@ -101,8 +123,8 @@ async function cekKoneksi() {
     .limit(1);
 
   status.textContent = error
-    ? "Koneksi gagal: " + error.message
-    : "ANTRIIN berhasil terhubung ke Supabase!";
+    ? "Koneksi bermasalah"
+    : "Terhubung";
 }
 
 // =================================
@@ -110,6 +132,7 @@ async function cekKoneksi() {
 // =================================
 
 async function lihatUsaha() {
+  halamanAwal.classList.add("hidden");
   area.innerHTML = `<div class="${cardClass}"><p class="text-sm text-slate-500">Memuat daftar usaha...</p></div>`;
 
   const { data, error } = await supabase
@@ -118,14 +141,26 @@ async function lihatUsaha() {
     .eq("is_active", true);
 
   if (error) {
-    area.innerHTML = `<div class="${cardClass}"><p class="text-sm text-rose-600">Gagal memuat usaha: ${error.message}</p></div>`;
+    area.innerHTML = `
+      <div class="${cardClass}">
+        <p class="text-sm text-rose-600">Gagal memuat usaha: ${error.message}</p>
+        <button id="btn-kembali-usaha" class="${btnSecondaryClass}">Kembali ke Beranda</button>
+      </div>
+    `;
+    document.getElementById("btn-kembali-usaha").addEventListener("click", tampilkanBeranda);
     return;
   }
 
   area.innerHTML = `<h2 class="text-base font-bold text-slate-800 px-1">Pilih Usaha</h2>`;
 
   if (!data || data.length === 0) {
-    area.innerHTML += `<div class="${cardClass}"><p class="text-sm text-slate-500">Belum ada usaha tersedia.</p></div>`;
+    area.innerHTML += `
+      <div class="${cardClass}">
+        <p class="text-sm text-slate-500">Belum ada usaha tersedia.</p>
+        <button id="btn-kembali-usaha" class="${btnSecondaryClass}">Kembali ke Beranda</button>
+      </div>
+    `;
+    document.getElementById("btn-kembali-usaha").addEventListener("click", tampilkanBeranda);
     return;
   }
 
@@ -156,6 +191,12 @@ async function lihatUsaha() {
     kartu.append(judul, alamat, deskripsi, tombol);
     area.appendChild(kartu);
   });
+
+  const btnKembali = document.createElement("button");
+  btnKembali.className = btnSecondaryClass;
+  btnKembali.textContent = "Kembali ke Beranda";
+  btnKembali.addEventListener("click", tampilkanBeranda);
+  area.appendChild(btnKembali);
 }
 
 // =================================
@@ -163,6 +204,7 @@ async function lihatUsaha() {
 // =================================
 
 async function lihatLayanan(businessId, businessName) {
+  halamanAwal.classList.add("hidden");
   area.innerHTML = `<div class="${cardClass}"><p class="text-sm text-slate-500">Memuat layanan...</p></div>`;
 
   const { data, error } = await supabase
@@ -172,45 +214,127 @@ async function lihatLayanan(businessId, businessName) {
     .eq("is_active", true);
 
   if (error) {
-    area.innerHTML = `<div class="${cardClass}"><p class="text-sm text-rose-600">Gagal memuat layanan: ${error.message}</p></div>`;
+    area.innerHTML = `
+      <div class="${cardClass}">
+        <p class="text-sm text-rose-600">Gagal memuat layanan: ${error.message}</p>
+        <button id="btn-kembali-layanan" class="${btnSecondaryClass}">Kembali ke Daftar Usaha</button>
+      </div>
+    `;
+    document.getElementById("btn-kembali-layanan").addEventListener("click", lihatUsaha);
     return;
   }
 
-  area.innerHTML = "";
-
-  const judul = document.createElement("h2");
-  judul.className = "text-base font-bold text-slate-800 px-1";
-  judul.textContent = "Layanan " + businessName;
-  area.appendChild(judul);
+  area.innerHTML = `<h2 class="text-base font-bold text-slate-800 px-1">Layanan ${businessName}</h2>`;
 
   if (!data || data.length === 0) {
     area.innerHTML += `<div class="${cardClass}"><p class="text-sm text-slate-500">Belum ada layanan tersedia.</p></div>`;
-    return;
+  } else {
+    data.forEach(layanan => {
+      const kartu = document.createElement("div");
+      kartu.className = cardClass;
+
+      const nama = document.createElement("h3");
+      nama.className = "text-base font-bold text-slate-900";
+      nama.textContent = layanan.name;
+
+      const durasi = document.createElement("p");
+      durasi.className = "text-sm text-slate-500 mt-1";
+      durasi.textContent = "Durasi: " + layanan.duration_minutes + " menit";
+
+      const tombol = document.createElement("button");
+      tombol.className = btnPrimaryClass;
+      tombol.textContent = "Pilih Layanan";
+
+      tombol.addEventListener("click", () => {
+        formAntrean(businessId, layanan.id, businessName, layanan.name);
+      });
+
+      kartu.append(nama, durasi, tombol);
+      area.appendChild(kartu);
+    });
   }
 
-  data.forEach(layanan => {
-    const kartu = document.createElement("div");
-    kartu.className = cardClass;
+  const btnKembali = document.createElement("button");
+  btnKembali.className = btnSecondaryClass;
+  btnKembali.textContent = "Kembali ke Daftar Usaha";
+  btnKembali.addEventListener("click", lihatUsaha);
+  area.appendChild(btnKembali);
+}
 
-    const nama = document.createElement("h3");
-    nama.className = "text-base font-bold text-slate-900";
-    nama.textContent = layanan.name;
+// =================================
+// TAMPILAN TIKET AKTIF & REALTIME
+// =================================
 
-    const durasi = document.createElement("p");
-    durasi.className = "text-sm text-slate-500 mt-1";
-    durasi.textContent = "Durasi: " + layanan.duration_minutes + " menit";
+function renderKartuTiket({ queueId, queueNumber, queueDate, businessName, serviceName, customerName, status, isRestored = false }) {
+  halamanAwal.classList.add("hidden");
 
-    const tombol = document.createElement("button");
-    tombol.className = btnPrimaryClass;
-    tombol.textContent = "Pilih Layanan";
+  if (activeCustomerChannel) {
+    supabase.removeChannel(activeCustomerChannel);
+    activeCustomerChannel = null;
+  }
 
-    tombol.addEventListener("click", () => {
-      formAntrean(businessId, layanan.id, businessName, layanan.name);
+  const badge = formatBadgeStatus(status);
+
+  area.innerHTML = `
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+      <div class="p-6 text-center border-b-2 border-dashed border-slate-200">
+        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+          ${isRestored ? "Antrean Berhasil Dipulihkan" : "Antrean Berhasil!"}
+        </p>
+        <div class="text-6xl font-extrabold text-blue-600 my-2" id="nomor-tiket">
+          ${isRestored ? "Nomor " + queueNumber : queueNumber}
+        </div>
+        <p class="text-sm font-semibold text-slate-800">${businessName || ""}</p>
+        <p class="text-xs text-slate-500 mt-0.5">${serviceName || ""}</p>
+      </div>
+
+      <div class="p-6 space-y-2.5 text-sm">
+        <div class="flex justify-between">
+          <span class="text-slate-500">Nama</span>
+          <span class="font-semibold text-slate-800">${customerName || ""}</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-500">Tanggal</span>
+          <span class="font-semibold text-slate-800">${queueDate}</span>
+        </div>
+        <div class="pt-2 text-center space-y-1.5">
+          <p class="text-xs text-slate-500">Status antrean:</p>
+          <span id="status-tiket" class="inline-block text-xs font-bold px-3.5 py-1.5 rounded-full border ${badge.cls}">
+            ${badge.label}
+          </span>
+        </div>
+
+        <button id="btn-kembali-awal" class="${btnSecondaryClass}">
+          KEMBALI KE BERANDA
+        </button>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("btn-kembali-awal").addEventListener("click", tampilkanBeranda);
+
+  const statusTiket = document.getElementById("status-tiket");
+
+  activeCustomerChannel = supabase
+    .channel("status-antrean-" + queueId)
+    .on(
+      "postgres_changes",
+      {
+        event: "UPDATE",
+        schema: "public",
+        table: "queues",
+        filter: "id=eq." + queueId
+      },
+      (payload) => {
+        if (!statusTiket) return;
+        const infoStatus = formatBadgeStatus(payload.new.status);
+        statusTiket.textContent = infoStatus.label;
+        statusTiket.className = `inline-block text-xs font-bold px-3.5 py-1.5 rounded-full border ${infoStatus.cls}`;
+      }
+    )
+    .subscribe((subStatus) => {
+      console.log("Status Realtime Tiket:", subStatus);
     });
-
-    kartu.append(nama, durasi, tombol);
-    area.appendChild(kartu);
-  });
 }
 
 // =================================
@@ -218,6 +342,7 @@ async function lihatLayanan(businessId, businessName) {
 // =================================
 
 function formAntrean(businessId, serviceId, businessName, serviceName) {
+  halamanAwal.classList.add("hidden");
   area.innerHTML = `
     <div class="${cardClass} space-y-3">
       <h2 class="text-lg font-bold text-slate-900">Formulir Antrean</h2>
@@ -236,12 +361,19 @@ function formAntrean(businessId, serviceId, businessName, serviceName) {
         Ambil Nomor Antrean
       </button>
 
+      <button id="btn-batal-form" class="${btnSecondaryClass}">
+        Kembali Pilih Layanan
+      </button>
+
       <div id="hasil-antrean" class="text-sm text-slate-600 pt-1"></div>
     </div>
   `;
 
   document.getElementById("nama-usaha").textContent = "Usaha: " + businessName;
   document.getElementById("nama-layanan").textContent = "Layanan: " + serviceName;
+  document.getElementById("btn-batal-form").addEventListener("click", () => {
+    lihatLayanan(businessId, businessName);
+  });
 
   document.getElementById("btn-ambil").addEventListener("click", async () => {
     const nama = document.getElementById("nama-pelanggan").value.trim();
@@ -293,63 +425,97 @@ function formAntrean(businessId, serviceId, businessName, serviceName) {
       customer_phone: hp
     }));
 
-    area.innerHTML = `
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
-        <div class="p-6 text-center border-b-2 border-dashed border-slate-200">
-          <h2 class="text-base font-bold text-slate-800">Antrean Berhasil!</h2>
-          <p class="text-xs uppercase tracking-wider text-slate-400 mt-3">Nomor Antrean Kamu</p>
-          <div class="text-6xl font-extrabold text-blue-600 my-2" id="nomor-tiket"></div>
-          <p id="detail-tiket" class="text-xs text-slate-500"></p>
-        </div>
-        <div class="p-6 text-center space-y-2">
-          <p class="text-sm text-slate-500">Silakan tunggu giliranmu.</p>
-          <span id="status-tiket" class="inline-block text-xs font-bold px-3.5 py-1.5 rounded-full border bg-blue-50 text-blue-700 border-blue-200">
-            MENUNGGU ANTREAN
-          </span>
-        </div>
-      </div>
-    `;
-
-    document.getElementById("nomor-tiket").textContent = tiket.queue_number;
-    document.getElementById("detail-tiket").textContent =
-      businessName + " | " + serviceName + " | " + nama + " | " + tiket.queue_date;
-
-    const statusTiket = document.getElementById("status-tiket");
-
-    supabase
-      .channel("status-antrean-" + tiket.queue_id)
-      .on(
-        "postgres_changes",
-        {
-          event: "UPDATE",
-          schema: "public",
-          table: "queues",
-          filter: "id=eq." + tiket.queue_id
-        },
-        (payload) => {
-          const infoStatus = formatBadgeStatus(payload.new.status);
-          statusTiket.textContent = infoStatus.label;
-          statusTiket.className = `inline-block text-xs font-bold px-3.5 py-1.5 rounded-full border ${infoStatus.cls}`;
-        }
-      )
-      .subscribe((status) => {
-        console.log("Status Realtime:", status);
-      });
+    renderKartuTiket({
+      queueId: tiket.queue_id,
+      queueNumber: tiket.queue_number,
+      queueDate: tiket.queue_date,
+      businessName,
+      serviceName,
+      customerName: nama,
+      status: tiket.status || "waiting",
+      isRestored: false
+    });
   });
 }
+
+// =================================
+// LOGIN OWNER & CEK USAHA
+// =================================
+
+async function ambilUsahaOwner(user) {
+  const hasilLogin = document.getElementById("hasil-login");
+
+  const { data: usaha, error } = await supabase
+    .from("businesses")
+    .select("id, name, address, description")
+    .eq("owner_id", user.id)
+    .limit(1)
+    .maybeSingle();
+
+  if (error) {
+    hasilLogin.textContent = "Gagal memeriksa data usaha: " + error.message;
+    return;
+  }
+
+  if (!usaha) {
+    hasilLogin.textContent = "Akun ini belum terhubung ke usaha manapun.";
+    return;
+  }
+
+  hasilLogin.textContent = "";
+  sectionLogin.classList.add("hidden");
+  await bukaDashboard(usaha, user);
+}
+
+async function loginOwner() {
+  const email = document.getElementById("owner-email").value.trim();
+  const password = document.getElementById("owner-password").value;
+  const tombol = document.getElementById("btn-login-owner");
+  const hasilLogin = document.getElementById("hasil-login");
+
+  if (!email || !password) {
+    hasilLogin.textContent = "Email dan password owner wajib diisi.";
+    return;
+  }
+
+  tombol.disabled = true;
+  tombol.textContent = "Memproses login...";
+  hasilLogin.textContent = "Sedang masuk...";
+
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  tombol.disabled = false;
+  tombol.textContent = "Masuk sebagai Owner";
+
+  if (error || !data?.user) {
+    hasilLogin.textContent = "Login gagal: " + (error?.message || "Periksa kembali email/password.");
+    return;
+  }
+
+  await ambilUsahaOwner(data.user);
+}
+
+document.getElementById("btn-login-owner").addEventListener("click", loginOwner);
 
 // =================================
 // DASHBOARD OWNER
 // =================================
 
 async function bukaDashboard(usaha, user) {
-  const dashboard = document.getElementById("area-dashboard");
+  if (activeOwnerChannel) {
+    supabase.removeChannel(activeOwnerChannel);
+    activeOwnerChannel = null;
+  }
 
   dashboard.innerHTML = `
     <section class="${cardClass} space-y-3">
       <div class="border-b border-slate-100 pb-3">
         <h2 class="text-lg font-bold text-slate-900">Dashboard Owner</h2>
         <p id="nama-usaha-owner" class="text-sm text-slate-500 mt-0.5"></p>
+        <p class="text-xs text-slate-400 mt-0.5">${user.email}</p>
       </div>
 
       <button id="btn-panggil" class="${btnGreenClass}">
@@ -407,7 +573,7 @@ async function bukaDashboard(usaha, user) {
   // TOMBOL RIWAYAT ANTREAN
   const tombolRiwayat = document.createElement("button");
   tombolRiwayat.textContent = "RIWAYAT ANTREAN";
-  tombolRiwayat.className = btnGreenClass;
+  tombolRiwayat.className = btnPrimaryClass;
 
   const areaRiwayat = document.createElement("div");
   areaRiwayat.className = "mt-4 space-y-2";
@@ -425,7 +591,7 @@ async function bukaDashboard(usaha, user) {
 
     const tombolCari = document.createElement("button");
     tombolCari.textContent = "CARI";
-    tombolCari.className = btnGreenClass;
+    tombolCari.className = btnPrimaryClass;
 
     const hasilCari = document.createElement("div");
     hasilCari.className = "mt-3 divide-y divide-slate-100 text-sm";
@@ -480,13 +646,41 @@ async function bukaDashboard(usaha, user) {
       return;
     }
 
+    if (activeOwnerChannel) {
+      supabase.removeChannel(activeOwnerChannel);
+      activeOwnerChannel = null;
+    }
+
     dashboard.innerHTML = "";
+    sectionLogin.classList.remove("hidden");
     document.getElementById("hasil-login").textContent = "Kamu sudah logout.";
     document.getElementById("owner-email").value = "";
     document.getElementById("owner-password").value = "";
   });
 
   await muatAntrean(usaha);
+
+  let timerRealtime;
+  activeOwnerChannel = supabase
+    .channel("dashboard-antrean-" + usaha.id)
+    .on(
+      "postgres_changes",
+      {
+        event: "*",
+        schema: "public",
+        table: "queues",
+        filter: "business_id=eq." + usaha.id
+      },
+      () => {
+        clearTimeout(timerRealtime);
+        timerRealtime = setTimeout(() => {
+          muatAntrean(usaha);
+        }, 250);
+      }
+    )
+    .subscribe((subStatus) => {
+      console.log("Realtime Owner:", subStatus);
+    });
 }
 
 // =================================
@@ -496,6 +690,7 @@ async function bukaDashboard(usaha, user) {
 async function muatAntrean(usaha) {
   const status = document.getElementById("status-antrean");
   const daftar = document.getElementById("daftar-antrean");
+  if (!status || !daftar) return;
 
   status.textContent = "Memuat antrean...";
   daftar.innerHTML = "";
@@ -541,14 +736,21 @@ async function muatAntrean(usaha) {
     const baris = document.createElement("div");
     baris.className = "py-3.5";
 
+    const badge = formatBadgeStatus(item.status);
+
+    const headerBaris = document.createElement("div");
+    headerBaris.className = "flex items-center justify-between gap-2";
+
     const info = document.createElement("p");
     info.className = "text-sm font-semibold text-slate-800";
-    info.textContent =
-      "Nomor " + item.queue_number +
-      " | " + item.customer_name +
-      " | " + item.status.toUpperCase();
+    info.textContent = "Nomor " + item.queue_number + " • " + item.customer_name;
 
-    baris.appendChild(info);
+    const pill = document.createElement("span");
+    pill.className = `text-[11px] font-bold px-2.5 py-1 rounded-full border ${badge.cls}`;
+    pill.textContent = badge.label;
+
+    headerBaris.append(info, pill);
+    baris.appendChild(headerBaris);
 
     // TOMBOL SELESAIKAN
     if (item.status === "called" || item.status === "serving") {
@@ -721,85 +923,34 @@ async function pulihkanTiket() {
       return;
     }
 
-    const badgeAwal = formatBadgeStatus(data.status);
-
-    area.innerHTML = `
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
-        <div class="p-6 text-center border-b-2 border-dashed border-slate-200">
-          <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Antrean Berhasil Dipulihkan</p>
-          <div class="text-6xl font-extrabold text-blue-600 my-2">
-            Nomor ${data.queue_number}
-          </div>
-          <p class="text-sm font-semibold text-slate-800">${tiket.business_name || ""}</p>
-          <p class="text-xs text-slate-500 mt-0.5">${tiket.service_name || ""}</p>
-        </div>
-
-        <div class="p-6 space-y-2.5 text-sm">
-          <div class="flex justify-between">
-            <span class="text-slate-500">Nama</span>
-            <span class="font-semibold text-slate-800">${tiket.customer_name || ""}</span>
-          </div>
-          <div class="flex justify-between">
-            <span class="text-slate-500">Tanggal</span>
-            <span class="font-semibold text-slate-800">${data.queue_date}</span>
-          </div>
-          <div class="pt-2 text-center">
-            <span id="status-tiket" class="inline-block text-xs font-bold px-3.5 py-1.5 rounded-full border ${badgeAwal.cls}">
-              ${badgeAwal.label}
-            </span>
-          </div>
-
-          <button id="btn-kembali-awal" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-3 px-4 rounded-xl transition mt-4 cursor-pointer">
-            KEMBALI KE BERANDA
-          </button>
-        </div>
-      </div>
-    `;
-
-    function tampilkanStatus(status) {
-      const elemen = document.getElementById("status-tiket");
-      if (!elemen) return;
-      const infoStatus = formatBadgeStatus(status);
-      elemen.textContent = infoStatus.label;
-      elemen.className = `inline-block text-xs font-bold px-3.5 py-1.5 rounded-full border ${infoStatus.cls}`;
-    }
-
-    tampilkanStatus(data.status);
-
-    document.getElementById("btn-kembali-awal").addEventListener("click", () => {
-      area.innerHTML = "";
-      document.getElementById("halaman-awal")?.classList.remove("hidden");
+    renderKartuTiket({
+      queueId: data.id,
+      queueNumber: data.queue_number,
+      queueDate: data.queue_date,
+      businessName: tiket.business_name,
+      serviceName: tiket.service_name,
+      customerName: tiket.customer_name,
+      status: data.status,
+      isRestored: true
     });
-
-    supabase
-      .channel("pulihkan-tiket-" + tiket.queue_id)
-      .on(
-        "postgres_changes",
-        {
-          event: "UPDATE",
-          schema: "public",
-          table: "queues",
-          filter: "id=eq." + tiket.queue_id
-        },
-        (payload) => {
-          tampilkanStatus(payload.new.status);
-        }
-      )
-      .subscribe();
   } catch (err) {
     console.error("Pemulihan tiket gagal:", err);
   }
 }
 
 // =================================
-// TOMBOL PELANGGAN
+// TOMBOL PELANGGAN & SESI AWAL
 // =================================
 
 document.getElementById("btn-antre").addEventListener("click", lihatUsaha);
 
-// MULAI APLIKASI
 cekKoneksi();
 pulihkanTiket();
+
+const { data: { session } } = await supabase.auth.getSession();
+if (session?.user) {
+  await ambilUsahaOwner(session.user);
+}
 </script>
 
 </body>
