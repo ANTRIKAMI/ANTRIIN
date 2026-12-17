@@ -842,6 +842,142 @@ async function muatAntrean(usaha) {
         }
 
         alert("Antrean berhasil dibatalkan!");
+// =================================
+// MUAT ANTREAN TANGGAL TERBARU
+// =================================
+
+let muatAntreanSeq = 0;
+
+async function muatAntrean(usaha) {
+  const seq = ++muatAntreanSeq;
+  const status = document.getElementById("status-antrean");
+  const daftar = document.getElementById("daftar-antrean");
+  if (!status || !daftar) return;
+
+  status.textContent = "Memuat antrean...";
+
+  const { data: tanggalTerbaru, error: errorTanggal } = await supabase
+    .from("queues")
+    .select("queue_date")
+    .eq("business_id", usaha.id)
+    .order("queue_date", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  if (seq !== muatAntreanSeq) return;
+
+  if (errorTanggal) {
+    status.textContent = "Gagal mengambil tanggal antrean: " + errorTanggal.message;
+    return;
+  }
+
+  if (!tanggalTerbaru) {
+    daftar.innerHTML = "";
+    status.textContent = "Belum ada antrean.";
+    return;
+  }
+
+  const { data: antrean, error } = await supabase
+    .from("queues")
+    .select("id, queue_number, customer_name, status, queue_date")
+    .eq("business_id", usaha.id)
+    .eq("queue_date", tanggalTerbaru.queue_date)
+    .order("queue_number", { ascending: true });
+
+  if (seq !== muatAntreanSeq) return;
+
+  if (error) {
+    status.textContent = "Gagal memuat antrean: " + error.message;
+    return;
+  }
+
+  status.textContent = "Tanggal antrean: " + tanggalTerbaru.queue_date;
+  daftar.innerHTML = "";
+
+  if (!antrean || antrean.length === 0) {
+    daftar.textContent = "Belum ada antrean.";
+    return;
+  }
+
+  const unikAntrean = Array.from(
+    new Map(antrean.map(item => [item.id, item])).values()
+  );
+
+  unikAntrean.forEach(item => {
+    const baris = document.createElement("div");
+    baris.className = "py-3.5";
+
+    const badge = formatBadgeStatus(item.status);
+
+    const headerBaris = document.createElement("div");
+    headerBaris.className = "flex items-center justify-between gap-2";
+
+    const info = document.createElement("p");
+    info.className = "text-sm font-semibold text-slate-800";
+    info.textContent = "Nomor " + item.queue_number + " • " + item.customer_name;
+
+    const pill = document.createElement("span");
+    pill.className = `text-[11px] font-bold px-2.5 py-1 rounded-full border ${badge.cls}`;
+    pill.textContent = badge.label;
+
+    headerBaris.append(info, pill);
+    baris.appendChild(headerBaris);
+
+    // TOMBOL SELESAIKAN
+    if (item.status === "called" || item.status === "serving") {
+      const tombol = document.createElement("button");
+      tombol.textContent = "SELESAIKAN";
+      tombol.className = btnGreenClass;
+
+      tombol.addEventListener("click", async () => {
+        tombol.disabled = true;
+        tombol.textContent = "Memproses...";
+
+        const { data, error } = await supabase.rpc("complete_queue", {
+          p_queue_id: item.id
+        });
+
+        if (error) {
+          alert("Gagal menyelesaikan antrean: " + error.message);
+          tombol.disabled = false;
+          tombol.textContent = "SELESAIKAN";
+          return;
+        }
+
+        if (!data || data.length === 0) {
+          alert("Antrean tidak berhasil diperbarui.");
+          tombol.disabled = false;
+          tombol.textContent = "SELESAIKAN";
+          return;
+        }
+
+        alert("Antrean nomor " + item.queue_number + " selesai!");
+        await muatAntrean(usaha);
+      });
+
+      baris.appendChild(tombol);
+    }
+
+    // TOMBOL BATALKAN
+    if (["waiting", "called", "serving"].includes(item.status)) {
+      const tombolBatal = document.createElement("button");
+      tombolBatal.textContent = "BATALKAN";
+      tombolBatal.className = btnRedClass;
+
+      tombolBatal.onclick = async function () {
+        if (!confirm("Yakin ingin membatalkan antrean ini?")) return;
+
+        const { error } = await supabase.rpc("cancel_queue", {
+          p_queue_id: item.id
+        });
+
+        if (error) {
+          alert("Gagal membatalkan antrean!");
+          console.error(error);
+          return;
+        }
+
+        alert("Antrean berhasil dibatalkan!");
         await muatAntrean(usaha);
       };
 
