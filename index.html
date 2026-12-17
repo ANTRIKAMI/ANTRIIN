@@ -898,6 +898,113 @@ document.getElementById("btn-login-owner")
   });
 
 
+async function pulihkanTiket() {
+  const statusLama = document.getElementById("status-tiket");
+
+  try {
+    const tiketTersimpan = localStorage.getItem("antriin_tiket");
+
+    if (!tiketTersimpan) return;
+
+    const tiket = JSON.parse(tiketTersimpan);
+
+    if (!tiket || !tiket.queue_id) {
+      localStorage.removeItem("antriin_tiket");
+      return;
+    }
+
+    const { data, error } = await supabase
+      .from("queues")
+      .select("id, queue_number, queue_date, status")
+      .eq("id", tiket.queue_id)
+      .maybeSingle();
+
+    if (error) {
+      console.error("Gagal memulihkan tiket:", error.message);
+      return;
+    }
+
+    if (!data) {
+      console.log("Tiket tidak ditemukan.");
+      return;
+    }
+
+    area.innerHTML = `
+      <div class="card">
+        <h2>Antrean Berhasil Dipulihkan</h2>
+
+        <h1 class="nomor-antrean">
+          Nomor ${data.queue_number}
+        </h1>
+
+        <p>${tiket.business_name || ""}</p>
+        <p>${tiket.service_name || ""}</p>
+        <p>Nama: ${tiket.customer_name || ""}</p>
+        <p>Tanggal: ${data.queue_date}</p>
+
+        <h3 id="status-tiket"></h3>
+
+        <button id="btn-kembali-awal">
+          KEMBALI KE BERANDA
+        </button>
+      </div>
+    `;
+
+    function tampilkanStatus(status) {
+      const elemen = document.getElementById("status-tiket");
+      if (!elemen) return;
+
+      const daftarStatus = {
+        waiting: "MENUNGGU ANTREAN",
+        called: "GILIRAN KAMU!",
+        serving: "SEDANG DILAYANI",
+        completed: "PELAYANAN SELESAI",
+        skipped: "ANTREAN DILEWATI",
+        cancelled: "ANTREAN DIBATALKAN"
+      };
+
+      elemen.textContent =
+        daftarStatus[status] || status.toUpperCase();
+    }
+
+    tampilkanStatus(data.status);
+
+    document.getElementById("btn-kembali-awal")
+      .addEventListener("click", () => {
+        area.innerHTML = `
+          <div class="card" id="halaman-awal">
+            <h2>Selamat Datang</h2>
+            <p>Ambil antreanmu dengan mudah.</p>
+            <button id="btn-antre">Mulai Antre</button>
+          </div>
+        `;
+
+        document.getElementById("btn-antre")
+          .addEventListener("click", lihatUsaha);
+      });
+
+    supabase
+      .channel("pulihkan-tiket-" + tiket.queue_id)
+      .on(
+        "postgres_changes",
+        {
+          event: "UPDATE",
+          schema: "public",
+          table: "queues",
+          filter: "id=eq." + tiket.queue_id
+        },
+        (payload) => {
+          tampilkanStatus(payload.new.status);
+        }
+      )
+      .subscribe();
+
+  } catch (err) {
+    console.error("Pemulihan tiket gagal:", err);
+  }
+}
+
+  
 // =================================
 // TOMBOL PELANGGAN
 // =================================
@@ -906,13 +1013,10 @@ document.getElementById("btn-antre")
   .addEventListener("click", lihatUsaha);
 
 
-// =================================
 // MULAI APLIKASI
-// =================================
 
-cekKoneksi().then(() => {
-  pulihkanTiket();
-});
+cekKoneksi();
+pulihkanTiket();
 
 </script>
 
