@@ -24,46 +24,98 @@
 
 <main class="max-w-xl w-full mx-auto px-4 -mt-10 flex-1 space-y-5">
 
-  <!-- Menu Awal: 2 Pilihan Utama -->
+  <!-- MENU AWAL: 2 PILIHAN -->
   <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 space-y-3" id="menu-awal">
     <div class="text-center pb-1">
       <h2 class="text-lg font-bold text-slate-900">Selamat Datang</h2>
-      <p class="text-sm text-slate-500 mt-1">Pilih jalur masuk sesuai kebutuhanmu.</p>
+      <p class="text-sm text-slate-500 mt-1">Pilih menu sesuai kebutuhanmu.</p>
     </div>
 
-    <button id="btn-pengguna-antrean"
+    <button id="btn-pengguna-antrean" type="button"
       class="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-slate-400 text-white font-semibold py-3.5 px-5 rounded-xl transition cursor-pointer">
       Pengguna Antrean
     </button>
 
-    <button id="btn-menu-owner"
+    <button id="btn-menu-owner" type="button"
       class="w-full bg-slate-100 hover:bg-slate-200 disabled:bg-slate-200 text-slate-800 font-semibold py-3.5 px-5 rounded-xl transition border border-slate-200 cursor-pointer">
       Login Owner
     </button>
   </div>
 
-  <!-- Area Alur Pengguna Antrean (Usaha, Layanan, Form, Tiket) -->
+  <!-- AKUN & ALUR PENGGUNA ANTREAN -->
+  <section id="section-akun-pengguna" class="hidden bg-white rounded-2xl p-6 shadow-sm border border-slate-100 space-y-3">
+    <div class="flex items-center justify-between gap-2">
+      <h2 id="judul-akun-pengguna" class="text-lg font-bold text-slate-900">Masuk Akun Pengguna</h2>
+      <button id="btn-toggle-daftar-pengguna" type="button"
+        class="text-xs font-semibold text-blue-600 hover:underline cursor-pointer">
+        Belum punya akun? Daftar
+      </button>
+    </div>
+
+    <p id="info-sesi-pengguna" class="hidden text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3.5 py-2.5"></p>
+
+    <input id="pengguna-nama" type="text" placeholder="Nama Lengkap"
+      class="hidden w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+
+    <input id="pengguna-email" type="email" placeholder="Email Pengguna"
+      class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+
+    <input id="pengguna-password" type="password" placeholder="Password (min. 6 karakter)"
+      class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+
+    <button id="btn-submit-akun-pengguna" type="button"
+      class="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-slate-400 text-white font-semibold py-3.5 px-5 rounded-xl transition cursor-pointer">
+      Masuk Pengguna
+    </button>
+
+    <button id="btn-lanjut-pilih-usaha" type="button"
+      class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 px-4 rounded-xl transition text-sm cursor-pointer">
+      Pilih Usaha & Ambil Antrean
+    </button>
+
+    <button id="btn-logout-pengguna" type="button"
+      class="hidden w-full bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold py-2.5 px-4 rounded-xl transition text-sm cursor-pointer">
+      Logout Akun Pengguna
+    </button>
+
+    <button id="btn-kembali-dari-pengguna" type="button"
+      class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-3 px-4 rounded-xl transition text-sm cursor-pointer">
+      Kembali ke Menu Awal
+    </button>
+
+    <p id="hasil-akun-pengguna" class="text-sm text-slate-600 pt-1"></p>
+  </section>
+
+  <!-- AREA USAHA, LAYANAN, FORM & TIKET PELANGGAN -->
   <div id="daftar-usaha" class="space-y-4"></div>
 
-  <!-- Form Login Owner -->
+  <!-- DAFTAR / LOGIN OWNER -->
   <section id="section-login-owner" class="hidden bg-white rounded-2xl p-6 shadow-sm border border-slate-100 space-y-3">
     <div class="flex items-center justify-between gap-2">
-      <h2 class="text-lg font-bold text-slate-900">Login Owner</h2>
-      <span id="status-koneksi" class="text-[11px] font-medium text-slate-400">Menghubungkan...</span>
+      <h2 id="judul-akun-owner" class="text-lg font-bold text-slate-900">Login Owner</h2>
+      <button id="btn-toggle-daftar-owner" type="button"
+        class="text-xs font-semibold text-blue-600 hover:underline cursor-pointer">
+        Buat Akun Owner
+      </button>
+    </div>
+
+    <div class="flex items-center justify-between text-[11px] text-slate-400">
+      <span>Status server:</span>
+      <span id="status-koneksi" class="font-medium">Menghubungkan...</span>
     </div>
 
     <input id="owner-email" type="email" placeholder="Email Owner"
       class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
 
-    <input id="owner-password" type="password" placeholder="Password Owner"
+    <input id="owner-password" type="password" placeholder="Password Owner (min. 6 karakter)"
       class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
 
-    <button id="btn-login-owner"
+    <button id="btn-login-owner" type="button"
       class="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-slate-400 text-white font-semibold py-3.5 px-5 rounded-xl transition cursor-pointer">
       Masuk sebagai Owner
     </button>
 
-    <button id="btn-kembali-dari-login"
+    <button id="btn-kembali-dari-login" type="button"
       class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-3 px-4 rounded-xl transition text-sm cursor-pointer">
       Kembali ke Menu Awal
     </button>
@@ -71,7 +123,7 @@
     <p id="hasil-login" class="text-sm text-slate-600 pt-1"></p>
   </section>
 
-  <!-- Area Dashboard Owner -->
+  <!-- AREA SETUP USAHA & DASHBOARD OWNER -->
   <div id="area-dashboard" class="space-y-4"></div>
 
 </main>
@@ -89,6 +141,7 @@ const SUPABASE_KEY = "sb_publishable_FOufwYBktX8a9okGV7W1AQ_Mf1uZSGi";
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const menuAwal = document.getElementById("menu-awal");
+const sectionAkunPengguna = document.getElementById("section-akun-pengguna");
 const area = document.getElementById("daftar-usaha");
 const sectionLogin = document.getElementById("section-login-owner");
 const dashboard = document.getElementById("area-dashboard");
@@ -102,6 +155,9 @@ const cardClass = "bg-white rounded-2xl p-6 shadow-sm border border-slate-100";
 
 let activeCustomerChannel = null;
 let activeOwnerChannel = null;
+let muatAntreanSeq = 0;
+let modeDaftarPengguna = false;
+let modeDaftarOwner = false;
 
 function formatBadgeStatus(status) {
   const map = {
@@ -115,14 +171,51 @@ function formatBadgeStatus(status) {
   return map[status] || { label: String(status || "").toUpperCase(), cls: "bg-slate-100 text-slate-700 border-slate-200" };
 }
 
+function sembunyikanSemuaArea() {
+  menuAwal.classList.add("hidden");
+  sectionAkunPengguna.classList.add("hidden");
+  sectionLogin.classList.add("hidden");
+  area.innerHTML = "";
+}
+
 function tampilkanMenuAwal() {
   if (activeCustomerChannel) {
     supabase.removeChannel(activeCustomerChannel);
     activeCustomerChannel = null;
   }
-  area.innerHTML = "";
-  sectionLogin.classList.add("hidden");
+  sembunyikanSemuaArea();
   menuAwal.classList.remove("hidden");
+}
+
+async function perbaruiStatusAkunPengguna() {
+  const { data: { session } } = await supabase.auth.getSession();
+  const infoSesi = document.getElementById("info-sesi-pengguna");
+  const btnLogout = document.getElementById("btn-logout-pengguna");
+  const inputNama = document.getElementById("nama-pelanggan");
+
+  if (session?.user) {
+    const namaMeta = session.user.user_metadata?.full_name || "";
+    infoSesi.textContent = "Masuk sebagai: " + (namaMeta ? namaMeta + " (" + session.user.email + ")" : session.user.email);
+    infoSesi.classList.remove("hidden");
+    btnLogout.classList.remove("hidden");
+    if (inputNama && namaMeta && !inputNama.value) {
+      inputNama.value = namaMeta;
+    }
+  } else {
+    infoSesi.textContent = "";
+    infoSesi.classList.add("hidden");
+    btnLogout.classList.add("hidden");
+  }
+}
+
+async function bukaMenuPenggunaAntrean() {
+  if (activeCustomerChannel) {
+    supabase.removeChannel(activeCustomerChannel);
+    activeCustomerChannel = null;
+  }
+  sembunyikanSemuaArea();
+  sectionAkunPengguna.classList.remove("hidden");
+  await perbaruiStatusAkunPengguna();
 }
 
 function bukaJalurLoginOwner() {
@@ -130,17 +223,13 @@ function bukaJalurLoginOwner() {
     supabase.removeChannel(activeCustomerChannel);
     activeCustomerChannel = null;
   }
-  area.innerHTML = "";
-  menuAwal.classList.add("hidden");
+  sembunyikanSemuaArea();
   sectionLogin.classList.remove("hidden");
 }
 
-// =================================
-// CEK KONEKSI
-// =================================
-
 async function cekKoneksi() {
   const status = document.getElementById("status-koneksi");
+  if (!status) return;
 
   const { error } = await supabase
     .from("businesses")
@@ -148,18 +237,11 @@ async function cekKoneksi() {
     .eq("is_active", true)
     .limit(1);
 
-  if (status) {
-    status.textContent = error ? "Koneksi bermasalah" : "Terhubung";
-  }
+  status.textContent = error ? "Koneksi bermasalah" : "Terhubung";
 }
 
-// =================================
-// DAFTAR USAHA
-// =================================
-
 async function lihatUsaha() {
-  menuAwal.classList.add("hidden");
-  sectionLogin.classList.add("hidden");
+  sembunyikanSemuaArea();
   area.innerHTML = `<div class="${cardClass}"><p class="text-sm text-slate-500">Memuat daftar usaha...</p></div>`;
 
   const { data, error } = await supabase
@@ -226,13 +308,8 @@ async function lihatUsaha() {
   area.appendChild(btnKembali);
 }
 
-// =================================
-// DAFTAR LAYANAN
-// =================================
-
 async function lihatLayanan(businessId, businessName) {
-  menuAwal.classList.add("hidden");
-  sectionLogin.classList.add("hidden");
+  sembunyikanSemuaArea();
   area.innerHTML = `<div class="${cardClass}"><p class="text-sm text-slate-500">Memuat layanan...</p></div>`;
 
   const { data, error } = await supabase
@@ -289,13 +366,8 @@ async function lihatLayanan(businessId, businessName) {
   area.appendChild(btnKembali);
 }
 
-// =================================
-// TAMPILAN TIKET AKTIF & REALTIME
-// =================================
-
 function renderKartuTiket({ queueId, queueNumber, queueDate, businessName, serviceName, customerName, status, isRestored = false }) {
-  menuAwal.classList.add("hidden");
-  sectionLogin.classList.add("hidden");
+  sembunyikanSemuaArea();
 
   if (activeCustomerChannel) {
     supabase.removeChannel(activeCustomerChannel);
@@ -366,13 +438,8 @@ function renderKartuTiket({ queueId, queueNumber, queueDate, businessName, servi
     });
 }
 
-// =================================
-// FORM ANTREAN PELANGGAN
-// =================================
-
 function formAntrean(businessId, serviceId, businessName, serviceName) {
-  menuAwal.classList.add("hidden");
-  sectionLogin.classList.add("hidden");
+  sembunyikanSemuaArea();
   area.innerHTML = `
     <div class="${cardClass} space-y-3">
       <h2 class="text-lg font-bold text-slate-900">Formulir Antrean</h2>
@@ -403,6 +470,14 @@ function formAntrean(businessId, serviceId, businessName, serviceName) {
   document.getElementById("nama-layanan").textContent = "Layanan: " + serviceName;
   document.getElementById("btn-batal-form").addEventListener("click", () => {
     lihatLayanan(businessId, businessName);
+  });
+
+  supabase.auth.getSession().then(({ data: { session } }) => {
+    const namaMeta = session?.user?.user_metadata?.full_name;
+    const inputNama = document.getElementById("nama-pelanggan");
+    if (namaMeta && inputNama && !inputNama.value) {
+      inputNama.value = namaMeta;
+    }
   });
 
   document.getElementById("btn-ambil").addEventListener("click", async () => {
@@ -468,13 +543,99 @@ function formAntrean(businessId, serviceId, businessName, serviceName) {
   });
 }
 
-// =================================
-// LOGIN OWNER & CEK USAHA
-// =================================
+
+const inputNamaPengguna = document.getElementById("pengguna-nama");
+const judulAkunPengguna = document.getElementById("judul-akun-pengguna");
+const btnToggleDaftarPengguna = document.getElementById("btn-toggle-daftar-pengguna");
+const btnSubmitAkunPengguna = document.getElementById("btn-submit-akun-pengguna");
+const hasilAkunPengguna = document.getElementById("hasil-akun-pengguna");
+
+btnToggleDaftarPengguna.addEventListener("click", () => {
+  modeDaftarPengguna = !modeDaftarPengguna;
+  inputNamaPengguna.classList.toggle("hidden", !modeDaftarPengguna);
+  judulAkunPengguna.textContent = modeDaftarPengguna ? "Buat Akun Pengguna" : "Masuk Akun Pengguna";
+  btnSubmitAkunPengguna.textContent = modeDaftarPengguna ? "Daftar Akun Pengguna" : "Masuk Pengguna";
+  btnToggleDaftarPengguna.textContent = modeDaftarPengguna ? "Sudah punya akun? Masuk" : "Belum punya akun? Daftar";
+  hasilAkunPengguna.textContent = "";
+});
+
+btnSubmitAkunPengguna.addEventListener("click", async () => {
+  const nama = inputNamaPengguna.value.trim();
+  const email = document.getElementById("pengguna-email").value.trim();
+  const password = document.getElementById("pengguna-password").value;
+
+  if (!email || !password || (modeDaftarPengguna && !nama)) {
+    hasilAkunPengguna.textContent = "Lengkapi data yang diperlukan terlebih dahulu.";
+    return;
+  }
+
+  btnSubmitAkunPengguna.disabled = true;
+  btnSubmitAkunPengguna.textContent = "Memproses...";
+  hasilAkunPengguna.textContent = "";
+
+  if (modeDaftarPengguna) {
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          role: "customer",
+          full_name: nama
+        }
+      }
+    });
+
+    btnSubmitAkunPengguna.disabled = false;
+    btnSubmitAkunPengguna.textContent = "Daftar Akun Pengguna";
+
+    if (error) {
+      hasilAkunPengguna.textContent = "Gagal daftar: " + error.message;
+      return;
+    }
+
+    await perbaruiStatusAkunPengguna();
+    hasilAkunPengguna.textContent = data.session
+      ? "Akun pengguna berhasil dibuat dan masuk!"
+      : "Akun berhasil dibuat! Silakan cek email untuk verifikasi jika diperlukan.";
+    return;
+  }
+
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+  btnSubmitAkunPengguna.disabled = false;
+  btnSubmitAkunPengguna.textContent = "Masuk Pengguna";
+
+  if (error || !data?.user) {
+    hasilAkunPengguna.textContent = "Gagal masuk: " + (error?.message || "Periksa email/password.");
+    return;
+  }
+
+  await perbaruiStatusAkunPengguna();
+  hasilAkunPengguna.textContent = "Masuk sebagai " + data.user.email;
+});
+
+document.getElementById("btn-logout-pengguna").addEventListener("click", async () => {
+  await supabase.auth.signOut();
+  hasilAkunPengguna.textContent = "Kamu sudah logout.";
+  await perbaruiStatusAkunPengguna();
+});
+
+document.getElementById("btn-lanjut-pilih-usaha").addEventListener("click", lihatUsaha);
+document.getElementById("btn-kembali-dari-pengguna").addEventListener("click", tampilkanMenuAwal);
+
+const judulAkunOwner = document.getElementById("judul-akun-owner");
+const btnToggleDaftarOwner = document.getElementById("btn-toggle-daftar-owner");
+const btnLoginOwner = document.getElementById("btn-login-owner");
+const hasilLogin = document.getElementById("hasil-login");
+
+btnToggleDaftarOwner.addEventListener("click", () => {
+  modeDaftarOwner = !modeDaftarOwner;
+  judulAkunOwner.textContent = modeDaftarOwner ? "Buat Akun Owner" : "Login Owner";
+  btnLoginOwner.textContent = modeDaftarOwner ? "Daftar Akun Owner" : "Masuk sebagai Owner";
+  btnToggleDaftarOwner.textContent = modeDaftarOwner ? "Sudah punya akun? Login" : "Buat Akun Owner";
+  hasilLogin.textContent = "";
+});
 
 async function ambilUsahaOwner(user) {
-  const hasilLogin = document.getElementById("hasil-login");
-
   const { data: usaha, error } = await supabase
     .from("businesses")
     .select("id, name, address, description")
@@ -487,31 +648,28 @@ async function ambilUsahaOwner(user) {
     return;
   }
 
+  hasilLogin.textContent = "";
+  sembunyikanSemuaArea();
+
   if (!usaha) {
-    hasilLogin.textContent = "Akun ini belum terhubung ke usaha manapun.";
+    tampilkanFormBuatUsaha(user);
     return;
   }
 
-  hasilLogin.textContent = "";
-  menuAwal.classList.add("hidden");
-  sectionLogin.classList.add("hidden");
-  area.innerHTML = "";
   await bukaDashboard(usaha, user);
 }
 
 async function loginOwner() {
   const email = document.getElementById("owner-email").value.trim();
   const password = document.getElementById("owner-password").value;
-  const tombol = document.getElementById("btn-login-owner");
-  const hasilLogin = document.getElementById("hasil-login");
 
   if (!email || !password) {
     hasilLogin.textContent = "Email dan password owner wajib diisi.";
     return;
   }
 
-  tombol.disabled = true;
-  tombol.textContent = "Memproses login...";
+  btnLoginOwner.disabled = true;
+  btnLoginOwner.textContent = "Memproses...";
   hasilLogin.textContent = "Sedang masuk...";
 
   const { data, error } = await supabase.auth.signInWithPassword({
@@ -519,8 +677,8 @@ async function loginOwner() {
     password
   });
 
-  tombol.disabled = false;
-  tombol.textContent = "Masuk sebagai Owner";
+  btnLoginOwner.disabled = false;
+  btnLoginOwner.textContent = modeDaftarOwner ? "Daftar Akun Owner" : "Masuk sebagai Owner";
 
   if (error || !data?.user) {
     hasilLogin.textContent = "Login gagal: " + (error?.message || "Periksa kembali email/password.");
@@ -530,15 +688,125 @@ async function loginOwner() {
   await ambilUsahaOwner(data.user);
 }
 
-document.getElementById("btn-login-owner").addEventListener("click", loginOwner);
+btnLoginOwner.addEventListener("click", async () => {
+  const email = document.getElementById("owner-email").value.trim();
+  const password = document.getElementById("owner-password").value;
 
-// =================================
-// DASHBOARD OWNER
-// =================================
+  if (!email || !password) {
+    hasilLogin.textContent = "Email dan password owner wajib diisi.";
+    return;
+  }
+
+  if (!modeDaftarOwner) {
+    await loginOwner();
+    return;
+  }
+
+  btnLoginOwner.disabled = true;
+  btnLoginOwner.textContent = "Mendaftarkan...";
+  hasilLogin.textContent = "";
+
+  const { data, error } = await supabase.auth.signUp({
+    email,
+    password,
+    options: {
+      data: { role: "owner" }
+    }
+  });
+
+  btnLoginOwner.disabled = false;
+  btnLoginOwner.textContent = "Daftar Akun Owner";
+
+  if (error) {
+    hasilLogin.textContent = "Gagal membuat akun owner: " + error.message;
+    return;
+  }
+
+  if (data?.user && data?.session) {
+    await ambilUsahaOwner(data.user);
+  } else {
+    hasilLogin.textContent = "Akun owner terdaftar! Silakan cek email untuk verifikasi lalu login.";
+  }
+});
+
+document.getElementById("btn-kembali-dari-login").addEventListener("click", tampilkanMenuAwal);
+
+function tampilkanFormBuatUsaha(user) {
+  dashboard.innerHTML = `
+    <section class="${cardClass} space-y-3">
+      <div class="border-b border-slate-100 pb-3">
+        <h2 class="text-lg font-bold text-slate-900">Daftarkan Usahamu</h2>
+        <p class="text-xs text-slate-500 mt-0.5">Akun: ${user.email}</p>
+      </div>
+
+      <input id="usaha-nama" type="text" placeholder="Nama Usaha (contoh: Barbershop Maju)"
+        class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+
+      <input id="usaha-alamat" type="text" placeholder="Alamat Usaha"
+        class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+
+      <textarea id="usaha-deskripsi" rows="2" placeholder="Deskripsi singkat usaha (opsional)"
+        class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"></textarea>
+
+      <button id="btn-simpan-usaha" type="button" class="${btnPrimaryClass}">
+        Simpan & Buka Dashboard
+      </button>
+
+      <button id="btn-logout-setup" type="button" class="${btnRedClass}">
+        Logout
+      </button>
+
+      <p id="hasil-buat-usaha" class="text-sm text-rose-600 pt-1"></p>
+    </section>
+  `;
+
+  document.getElementById("btn-simpan-usaha").addEventListener("click", async () => {
+    const nama = document.getElementById("usaha-nama").value.trim();
+    const alamat = document.getElementById("usaha-alamat").value.trim();
+    const deskripsi = document.getElementById("usaha-deskripsi").value.trim();
+    const tombol = document.getElementById("btn-simpan-usaha");
+    const hasil = document.getElementById("hasil-buat-usaha");
+
+    if (!nama) {
+      hasil.textContent = "Nama usaha wajib diisi.";
+      return;
+    }
+
+    tombol.disabled = true;
+    tombol.textContent = "Menyimpan...";
+    hasil.textContent = "";
+
+    const { data, error } = await supabase
+      .from("businesses")
+      .insert([{
+        owner_id: user.id,
+        name: nama,
+        address: alamat,
+        description: deskripsi,
+        is_active: true
+      }])
+      .select("id, name, address, description")
+      .single();
+
+    if (error || !data) {
+      hasil.textContent = "Gagal menyimpan usaha: " + (error?.message || "Coba lagi.");
+      tombol.disabled = false;
+      tombol.textContent = "Simpan & Buka Dashboard";
+      return;
+    }
+
+    await bukaDashboard(data, user);
+  });
+
+  document.getElementById("btn-logout-setup").addEventListener("click", async () => {
+    await supabase.auth.signOut();
+    dashboard.innerHTML = "";
+    tampilkanMenuAwal();
+  });
+}
 
 async function bukaDashboard(usaha, user) {
-  menuAwal.classList.add("hidden");
-  sectionLogin.classList.add("hidden");
+  sembunyikanSemuaArea();
 
   if (activeOwnerChannel) {
     supabase.removeChannel(activeOwnerChannel);
@@ -553,7 +821,7 @@ async function bukaDashboard(usaha, user) {
         <p class="text-xs text-slate-400 mt-0.5">${user.email}</p>
       </div>
 
-      <button id="btn-panggil" class="${btnGreenClass}">
+      <button id="btn-panggil" type="button" class="${btnGreenClass}">
         PANGGIL BERIKUTNYA
       </button>
 
@@ -565,7 +833,7 @@ async function bukaDashboard(usaha, user) {
         <div id="daftar-antrean" class="divide-y divide-slate-100 mt-2"></div>
       </div>
 
-      <button id="btn-logout" class="${btnRedClass}">
+      <button id="btn-logout" type="button" class="${btnRedClass}">
         Logout Owner
       </button>
     </section>
@@ -605,8 +873,8 @@ async function bukaDashboard(usaha, user) {
     await muatAntrean(usaha);
   });
 
-  // TOMBOL RIWAYAT ANTREAN
   const tombolRiwayat = document.createElement("button");
+  tombolRiwayat.type = "button";
   tombolRiwayat.textContent = "RIWAYAT ANTREAN";
   tombolRiwayat.className = btnPrimaryClass;
 
@@ -625,6 +893,7 @@ async function bukaDashboard(usaha, user) {
     inputCari.className = "w-full px-4 py-3 rounded-xl border border-slate-200 text-sm";
 
     const tombolCari = document.createElement("button");
+    tombolCari.type = "button";
     tombolCari.textContent = "CARI";
     tombolCari.className = btnPrimaryClass;
 
@@ -672,7 +941,107 @@ async function bukaDashboard(usaha, user) {
     };
   };
 
-  // LOGOUT
+  const btnKelolaLayanan = document.createElement("button");
+  btnKelolaLayanan.type = "button";
+  btnKelolaLayanan.textContent = "+ TAMBAH LAYANAN";
+  btnKelolaLayanan.className = btnSecondaryClass;
+
+  const areaLayananOwner = document.createElement("div");
+  areaLayananOwner.className = "hidden bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2.5 mt-3";
+  areaLayananOwner.innerHTML = `
+    <h3 class="text-sm font-bold text-slate-800">Tambah Layanan Baru</h3>
+    <input id="layanan-nama-baru" type="text" placeholder="Nama layanan (contoh: Potong Rambut)"
+      class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm">
+    <input id="layanan-durasi-baru" type="number" min="1" placeholder="Durasi (menit, contoh: 30)"
+      class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm">
+    <button id="btn-simpan-layanan" type="button" class="${btnGreenClass}">Simpan Layanan</button>
+    <p id="hasil-layanan-baru" class="text-xs text-slate-600"></p>
+    <div id="list-layanan-owner" class="divide-y divide-slate-200 text-sm pt-1"></div>
+  `;
+
+  tombolRiwayat.insertAdjacentElement("afterend", btnKelolaLayanan);
+  btnKelolaLayanan.insertAdjacentElement("afterend", areaLayananOwner);
+
+  async function muatLayananOwner() {
+    const listEl = document.getElementById("list-layanan-owner");
+    if (!listEl) return;
+    listEl.innerHTML = `<p class="text-xs text-slate-400 py-1">Memuat layanan...</p>`;
+
+    const { data, error } = await supabase
+      .from("services")
+      .select("id, name, duration_minutes, is_active")
+      .eq("business_id", usaha.id)
+      .order("name", { ascending: true });
+
+    if (error) {
+      listEl.innerHTML = `<p class="text-xs text-rose-600 py-1">Gagal memuat layanan.</p>`;
+      return;
+    }
+
+    if (!data || data.length === 0) {
+      listEl.innerHTML = `<p class="text-xs text-slate-400 py-1">Belum ada layanan.</p>`;
+      return;
+    }
+
+    listEl.innerHTML = "";
+    data.forEach(item => {
+      const row = document.createElement("div");
+      row.className = "py-2 flex justify-between items-center text-xs";
+      row.innerHTML = `
+        <span class="font-semibold text-slate-700">${item.name}</span>
+        <span class="text-slate-500">${item.duration_minutes} menit</span>
+      `;
+      listEl.appendChild(row);
+    });
+  }
+
+  btnKelolaLayanan.addEventListener("click", async () => {
+    const sedangTerbuka = !areaLayananOwner.classList.contains("hidden");
+    areaLayananOwner.classList.toggle("hidden", sedangTerbuka);
+    btnKelolaLayanan.textContent = sedangTerbuka ? "+ TAMBAH LAYANAN" : "Tutup Form Layanan";
+    if (!sedangTerbuka) {
+      await muatLayananOwner();
+    }
+  });
+
+  document.getElementById("btn-simpan-layanan").addEventListener("click", async () => {
+    const nama = document.getElementById("layanan-nama-baru").value.trim();
+    const durasi = parseInt(document.getElementById("layanan-durasi-baru").value, 10);
+    const hasil = document.getElementById("hasil-layanan-baru");
+    const tombol = document.getElementById("btn-simpan-layanan");
+
+    if (!nama || !durasi || durasi < 1) {
+      hasil.textContent = "Nama layanan dan durasi menit wajib diisi dengan benar.";
+      return;
+    }
+
+    tombol.disabled = true;
+    tombol.textContent = "Menyimpan...";
+    hasil.textContent = "";
+
+    const { error } = await supabase
+      .from("services")
+      .insert([{
+        business_id: usaha.id,
+        name: nama,
+        duration_minutes: durasi,
+        is_active: true
+      }]);
+
+    tombol.disabled = false;
+    tombol.textContent = "Simpan Layanan";
+
+    if (error) {
+      hasil.textContent = "Gagal menambah layanan: " + error.message;
+      return;
+    }
+
+    document.getElementById("layanan-nama-baru").value = "";
+    document.getElementById("layanan-durasi-baru").value = "";
+    hasil.textContent = "Layanan berhasil ditambahkan!";
+    await muatLayananOwner();
+  });
+
   document.getElementById("btn-logout").addEventListener("click", async () => {
     const { error } = await supabase.auth.signOut();
 
@@ -687,7 +1056,7 @@ async function bukaDashboard(usaha, user) {
     }
 
     dashboard.innerHTML = "";
-    document.getElementById("hasil-login").textContent = "Kamu sudah logout.";
+    hasilLogin.textContent = "Kamu sudah logout.";
     document.getElementById("owner-email").value = "";
     document.getElementById("owner-password").value = "";
     tampilkanMenuAwal();
@@ -717,136 +1086,6 @@ async function bukaDashboard(usaha, user) {
       console.log("Realtime Owner:", subStatus);
     });
 }
-
-// =================================
-// MUAT ANTREAN TANGGAL TERBARU
-// =================================
-
-async function muatAntrean(usaha) {
-  const status = document.getElementById("status-antrean");
-  const daftar = document.getElementById("daftar-antrean");
-  if (!status || !daftar) return;
-
-  status.textContent = "Memuat antrean...";
-  daftar.innerHTML = "";
-
-  const { data: tanggalTerbaru, error: errorTanggal } = await supabase
-    .from("queues")
-    .select("queue_date")
-    .eq("business_id", usaha.id)
-    .order("queue_date", { ascending: false })
-    .limit(1)
-    .maybeSingle();
-
-  if (errorTanggal) {
-    status.textContent = "Gagal mengambil tanggal antrean: " + errorTanggal.message;
-    return;
-  }
-
-  if (!tanggalTerbaru) {
-    status.textContent = "Belum ada antrean.";
-    return;
-  }
-
-  const { data: antrean, error } = await supabase
-    .from("queues")
-    .select("id, queue_number, customer_name, status, queue_date")
-    .eq("business_id", usaha.id)
-    .eq("queue_date", tanggalTerbaru.queue_date)
-    .order("queue_number", { ascending: true });
-
-  if (error) {
-    status.textContent = "Gagal memuat antrean: " + error.message;
-    return;
-  }
-
-  status.textContent = "Tanggal antrean: " + tanggalTerbaru.queue_date;
-
-  if (!antrean || antrean.length === 0) {
-    daftar.textContent = "Belum ada antrean.";
-    return;
-  }
-
-  antrean.forEach(item => {
-    const baris = document.createElement("div");
-    baris.className = "py-3.5";
-
-    const badge = formatBadgeStatus(item.status);
-
-    const headerBaris = document.createElement("div");
-    headerBaris.className = "flex items-center justify-between gap-2";
-
-    const info = document.createElement("p");
-    info.className = "text-sm font-semibold text-slate-800";
-    info.textContent = "Nomor " + item.queue_number + " • " + item.customer_name;
-
-    const pill = document.createElement("span");
-    pill.className = `text-[11px] font-bold px-2.5 py-1 rounded-full border ${badge.cls}`;
-    pill.textContent = badge.label;
-
-    headerBaris.append(info, pill);
-    baris.appendChild(headerBaris);
-
-    // TOMBOL SELESAIKAN
-    if (item.status === "called" || item.status === "serving") {
-      const tombol = document.createElement("button");
-      tombol.textContent = "SELESAIKAN";
-      tombol.className = btnGreenClass;
-
-      tombol.addEventListener("click", async () => {
-        tombol.disabled = true;
-        tombol.textContent = "Memproses...";
-
-        const { data, error } = await supabase.rpc("complete_queue", {
-          p_queue_id: item.id
-        });
-
-        if (error) {
-          alert("Gagal menyelesaikan antrean: " + error.message);
-          tombol.disabled = false;
-          tombol.textContent = "SELESAIKAN";
-          return;
-        }
-
-        if (!data || data.length === 0) {
-          alert("Antrean tidak berhasil diperbarui.");
-          tombol.disabled = false;
-          tombol.textContent = "SELESAIKAN";
-          return;
-        }
-
-        alert("Antrean nomor " + item.queue_number + " selesai!");
-        await muatAntrean(usaha);
-      });
-
-      baris.appendChild(tombol);
-    }
-
-    // TOMBOL BATALKAN
-    if (["waiting", "called", "serving"].includes(item.status)) {
-      const tombolBatal = document.createElement("button");
-      tombolBatal.textContent = "BATALKAN";
-      tombolBatal.className = btnRedClass;
-
-      tombolBatal.onclick = async function () {
-        if (!confirm("Yakin ingin membatalkan antrean ini?")) return;
-
-        const { error } = await supabase.rpc("cancel_queue", {
-          p_queue_id: item.id
-        });
-
-        if (error) {
-          alert("Gagal membatalkan antrean!");
-          console.error(error);
-          return;
-        }
-
-        alert("Antrean berhasil dibatalkan!");
-// =================================
-// MUAT ANTREAN TANGGAL TERBARU
-// =================================
-
-let muatAntreanSeq = 0;
 
 async function muatAntrean(usaha) {
   const seq = ++muatAntreanSeq;
@@ -923,9 +1162,9 @@ async function muatAntrean(usaha) {
     headerBaris.append(info, pill);
     baris.appendChild(headerBaris);
 
-    // TOMBOL SELESAIKAN
     if (item.status === "called" || item.status === "serving") {
       const tombol = document.createElement("button");
+      tombol.type = "button";
       tombol.textContent = "SELESAIKAN";
       tombol.className = btnGreenClass;
 
@@ -958,9 +1197,9 @@ async function muatAntrean(usaha) {
       baris.appendChild(tombol);
     }
 
-    // TOMBOL BATALKAN
     if (["waiting", "called", "serving"].includes(item.status)) {
       const tombolBatal = document.createElement("button");
+      tombolBatal.type = "button";
       tombolBatal.textContent = "BATALKAN";
       tombolBatal.className = btnRedClass;
 
@@ -984,9 +1223,9 @@ async function muatAntrean(usaha) {
       baris.appendChild(tombolBatal);
     }
 
-    // TOMBOL LEWATI
     if (item.status === "called") {
       const tombolLewati = document.createElement("button");
+      tombolLewati.type = "button";
       tombolLewati.textContent = "LEWATI";
       tombolLewati.className = btnAmberClass;
 
@@ -1023,9 +1262,9 @@ async function muatAntrean(usaha) {
       baris.appendChild(tombolLewati);
     }
 
-    // TOMBOL PANGGIL KEMBALI
     if (item.status === "skipped") {
       const tombolRecall = document.createElement("button");
+      tombolRecall.type = "button";
       tombolRecall.textContent = "PANGGIL KEMBALI";
       tombolRecall.className = btnGreenClass;
 
@@ -1066,10 +1305,6 @@ async function muatAntrean(usaha) {
   });
 }
 
-// =================================
-// PULIHKAN TIKET DARI LOCALSTORAGE
-// =================================
-
 async function pulihkanTiket() {
   try {
     const raw = localStorage.getItem("antriin_tiket");
@@ -1109,18 +1344,13 @@ async function pulihkanTiket() {
   }
 }
 
-// =================================
-// INISIALISASI MENU AWAL & SESI
-// =================================
-
-document.getElementById("btn-pengguna-antrean").addEventListener("click", lihatUsaha);
+document.getElementById("btn-pengguna-antrean").addEventListener("click", bukaMenuPenggunaAntrean);
 document.getElementById("btn-menu-owner").addEventListener("click", bukaJalurLoginOwner);
-document.getElementById("btn-kembali-dari-login").addEventListener("click", tampilkanMenuAwal);
 
 cekKoneksi();
 
 const { data: { session } } = await supabase.auth.getSession();
-if (session?.user) {
+if (session?.user?.user_metadata?.role === "owner") {
   await ambilUsahaOwner(session.user);
 } else {
   await pulihkanTiket();
