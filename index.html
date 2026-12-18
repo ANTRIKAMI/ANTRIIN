@@ -96,7 +96,7 @@
       </div>
       <h2 class="text-xl font-extrabold text-slate-900">Login Owner</h2>
       <p class="text-xs text-slate-600 leading-relaxed px-2">
-        Kelola antrean usaha, panggil pelanggan, dan buka layar TV.
+        Kelola antrean usaha, tambah layanan, panggil pelanggan, dan buka layar TV.
       </p>
       <button id="btn-menu-owner" type="button"
         class="w-full bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white font-bold py-3.5 px-5 rounded-xl transition cursor-pointer">
@@ -203,6 +203,7 @@
   <p class="text-xs text-slate-500 font-medium">⚙ Sistem Antrean Digital Terintegrasi</p>
   <p class="text-[11px] text-slate-400">ANTRIIN © 2026 • Versi 2.1</p>
 </footer>
+
 
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
@@ -361,17 +362,21 @@ async function lihatLayanan(businessId, businessName) {
   area.innerHTML = `<div class="${cardClass}"><p class="text-sm text-slate-500">Memuat layanan...</p></div>`;
   const { data } = await supabase.from("services").select("id, name, duration_minutes").eq("business_id", businessId).eq("is_active", true);
   area.innerHTML = `<h2 class="text-base font-bold text-slate-800 px-1 pt-2">Layanan ${businessName}</h2>`;
-  (data || []).forEach(layanan => {
-    const kartu = document.createElement("div");
-    kartu.className = cardClass;
-    kartu.innerHTML = `<h3 class="text-base font-bold text-slate-900">${layanan.name}</h3><p class="text-sm text-slate-500 mt-1">Durasi: ${layanan.duration_minutes} menit</p>`;
-    const tombol = document.createElement("button");
-    tombol.className = btnPrimaryClass;
-    tombol.textContent = "Pilih Layanan";
-    tombol.addEventListener("click", () => formAntrean(businessId, layanan.id, businessName, layanan.name));
-    kartu.appendChild(tombol);
-    area.appendChild(kartu);
-  });
+  if (!data || data.length === 0) {
+    area.innerHTML += `<div class="${cardClass}"><p class="text-sm text-amber-700">Usaha ini belum menambahkan layanan aktif.</p></div>`;
+  } else {
+    data.forEach(layanan => {
+      const kartu = document.createElement("div");
+      kartu.className = cardClass;
+      kartu.innerHTML = `<h3 class="text-base font-bold text-slate-900">${layanan.name}</h3><p class="text-sm text-slate-500 mt-1">Durasi: ${layanan.duration_minutes} menit</p>`;
+      const tombol = document.createElement("button");
+      tombol.className = btnPrimaryClass;
+      tombol.textContent = "Pilih Layanan";
+      tombol.addEventListener("click", () => formAntrean(businessId, layanan.id, businessName, layanan.name));
+      kartu.appendChild(tombol);
+      area.appendChild(kartu);
+    });
+  }
   const btnKembali = document.createElement("button");
   btnKembali.className = btnSecondaryClass;
   btnKembali.textContent = "Kembali ke Daftar Usaha";
@@ -602,11 +607,37 @@ function perbaruiTampilanTv(usaha, antrean) {
 
 document.getElementById("btn-tutup-tv").addEventListener("click", () => { layarTv.classList.add("hidden"); clearInterval(timerJamTv); });
 
+async function muatLayananOwner(businessId) {
+  const wadah = document.getElementById("daftar-layanan-owner");
+  if (!wadah) return;
+  wadah.innerHTML = `<p class="text-xs text-slate-400">Memuat layanan...</p>`;
+  const { data, error } = await supabase.from("services").select("id, name, duration_minutes, is_active").eq("business_id", businessId).order("name", { ascending: true });
+  if (error) { wadah.innerHTML = `<p class="text-xs text-rose-600">${error.message}</p>`; return; }
+  const aktif = (data || []).filter(item => item.is_active !== false);
+  if (aktif.length === 0) {
+    wadah.innerHTML = `<p class="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-xl p-3">Belum ada layanan aktif. Tambahkan minimal 1 layanan agar pelanggan bisa mengambil antrean.</p>`;
+    return;
+  }
+  wadah.innerHTML = aktif.map(item => `
+    <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5">
+      <div><p class="text-sm font-bold text-slate-800">${item.name}</p><p class="text-[11px] text-slate-500">Durasi: ${item.duration_minutes ?? 15} menit</p></div>
+      <button type="button" data-service-id="${item.id}" class="btn-hapus-layanan text-xs font-bold text-rose-600 hover:bg-rose-50 px-2.5 py-1.5 rounded-lg cursor-pointer">Hapus</button>
+    </div>`).join("");
+  wadah.querySelectorAll(".btn-hapus-layanan").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      if (!confirm("Nonaktifkan/hapus layanan ini?")) return;
+      const { error: errHapus } = await supabase.from("services").update({ is_active: false }).eq("id", btn.getAttribute("data-service-id"));
+      if (errHapus) alert(errHapus.message);
+      await muatLayananOwner(businessId);
+    });
+  });
+}
+
 async function bukaDashboard(usaha, user) {
   sembunyikanSemuaArea();
   if (activeOwnerChannel) { supabase.removeChannel(activeOwnerChannel); activeOwnerChannel = null; }
   dashboard.innerHTML = `
-    <section class="${cardClass} space-y-3 mt-2">
+    <section class="${cardClass} space-y-4 mt-2">
       <div class="flex items-start justify-between border-b border-slate-100 pb-3">
         <div><h2 class="text-lg font-bold">Dashboard Owner</h2><p class="text-sm font-semibold text-blue-700">${usaha.name}</p><p class="text-xs text-slate-400">${user.email}</p></div>
         <span class="text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full">Live</span>
@@ -614,11 +645,33 @@ async function bukaDashboard(usaha, user) {
       <button id="btn-panggil" class="${btnGreenClass}">🔊 PANGGIL BERIKUTNYA</button>
       <button id="btn-buka-tv" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3 px-4 rounded-xl cursor-pointer">📺 BUKA LAYAR TV / PROYEKSI</button>
       <p id="hasil-panggil" class="text-sm font-medium text-emerald-700"></p>
-      <p id="status-antrean" class="text-xs text-slate-500">Memuat antrean...</p>
-      <div id="daftar-antrean" class="divide-y divide-slate-100"></div>
+      <div class="border-t border-slate-100 pt-4 space-y-2.5">
+        <h3 class="text-sm font-extrabold text-slate-900">Kelola Layanan</h3>
+        <input id="layanan-nama" type="text" placeholder="Nama layanan (mis. Servis Ringan / Ganti Oli)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+        <input id="layanan-durasi" type="number" min="1" value="30" placeholder="Durasi (menit)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+        <button id="btn-tambah-layanan" type="button" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-4 rounded-xl text-sm cursor-pointer">+ Tambah Layanan</button>
+        <p id="hasil-layanan" class="text-xs text-slate-600"></p>
+        <div id="daftar-layanan-owner" class="space-y-2 pt-1"></div>
+      </div>
+      <div class="border-t border-slate-100 pt-4">
+        <h3 class="text-sm font-extrabold text-slate-900">Daftar Antrean Masuk</h3>
+        <p id="status-antrean" class="text-xs text-slate-500 mt-0.5">Memuat antrean...</p>
+        <div id="daftar-antrean" class="divide-y divide-slate-100 mt-1"></div>
+      </div>
       <button id="btn-logout" class="${btnRedClass}">Logout Owner</button>
     </section>
   `;
+  document.getElementById("btn-tambah-layanan").addEventListener("click", async () => {
+    const nama = document.getElementById("layanan-nama").value.trim();
+    const durasi = parseInt(document.getElementById("layanan-durasi").value, 10) || 15;
+    const hasil = document.getElementById("hasil-layanan");
+    if (!nama) { hasil.textContent = "Nama layanan wajib diisi."; return; }
+    const { error } = await supabase.from("services").insert([{ business_id: usaha.id, name: nama, duration_minutes: durasi, is_active: true }]);
+    if (error) { hasil.textContent = error.message; return; }
+    document.getElementById("layanan-nama").value = "";
+    hasil.textContent = "Layanan berhasil ditambahkan.";
+    await muatLayananOwner(usaha.id);
+  });
   document.getElementById("btn-buka-tv").addEventListener("click", () => {
     layarTv.classList.remove("hidden"); updateJamTv(); clearInterval(timerJamTv);
     timerJamTv = setInterval(updateJamTv, 10000); muatAntrean(usaha);
@@ -632,7 +685,7 @@ async function bukaDashboard(usaha, user) {
   document.getElementById("btn-logout").addEventListener("click", async () => {
     await supabase.auth.signOut(); dashboard.innerHTML = ""; tampilkanMenuAwal();
   });
-  await muatAntrean(usaha);
+  await Promise.all([muatLayananOwner(usaha.id), muatAntrean(usaha)]);
   activeOwnerChannel = supabase.channel("dashboard-antrean-" + usaha.id)
     .on("postgres_changes", { event: "*", schema: "public", table: "queues", filter: "business_id=eq." + usaha.id }, () => muatAntrean(usaha)).subscribe();
 }
