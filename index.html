@@ -751,6 +751,18 @@ cekKoneksi();
 const { data: { session } } = await supabase.auth.getSession();
 if (session?.user?.user_metadata?.role === "owner") await ambilUsahaOwner(session.user);
 else await pulihkanTiket();
+
+
+// AKTIFKAN SERVICE WORKER ANTRIIN
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker
+      .register("./sw.js")
+      .then(() => console.log("ANTRIIN PWA aktif"))
+      .catch(error => console.error("PWA error:", error));
+  });
+  }
+  
 </script>
 </body>
 </html>
