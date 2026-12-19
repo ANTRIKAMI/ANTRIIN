@@ -1,8 +1,7 @@
-
 {
-  "name": "ANTRIIN - Antrean Digital",
-  "short_name": "ANTRIIN",
-  "description": "Sistem antrean digital untuk usaha dan pelanggan.",
+  "name": "ANTRIAN.COM - Budayakan Antri Jadi Lebih Asik!",
+  "short_name": "ANTRIAN.COM",
+  "description": "Budayakan Antri Jadi Lebih Asik! Mudah, Aman, dan Terpercaya.",
   "start_url": "/ANTRIIN/",
   "scope": "/ANTRIIN/",
   "display": "standalone",
