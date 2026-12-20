@@ -58,7 +58,7 @@
     </div>
     <div>
       <h2 class="text-2xl font-extrabold text-slate-900">Selamat Datang Kembali</h2>
-      <p class="text-xs text-slate-500 mt-0.5">Masuk menggunakan Email atau No. WhatsApp terdaftar.</p>
+      <p class="text-xs text-slate-500 mt-0.5">Masuk menggunakan Email terdaftar.</p>
     </div>
 
     <div class="space-y-1.5">
@@ -77,14 +77,15 @@
 
     <div class="space-y-3">
       <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1">Email / No. WhatsApp</label>
-        <input id="login-identifier" type="text" placeholder="contoh@email.com atau 0812..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+        <label class="block text-xs font-bold text-slate-700 mb-1">Email</label>
+        <input id="login-email" type="email" placeholder="nama@email.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
       </div>
       <div>
         <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
         <input id="login-password" type="password" placeholder="Masukkan password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
       </div>
       <button id="btn-submit-login" type="button" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-2xl text-sm cursor-pointer">Masuk ke Akun</button>
+      <button id="btn-login-otp" type="button" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-3 rounded-2xl text-xs cursor-pointer">Masuk Pakai Kode OTP Email</button>
       <p id="login-feedback" class="text-xs text-rose-600 min-h-[1rem]"></p>
     </div>
     <p class="text-center text-xs text-slate-500">Belum punya akun? <button id="btn-login-to-reg" type="button" class="text-blue-600 font-bold cursor-pointer">Daftar sekarang</button></p>
@@ -98,7 +99,7 @@
     <div class="flex items-start justify-between gap-2">
       <div>
         <h2 id="reg-heading" class="text-xl font-extrabold text-slate-900">Daftar Pengunjung</h2>
-        <p id="reg-sub" class="text-xs text-slate-500">Buat akun untuk mulai mengambil nomor antrean.</p>
+        <p id="reg-sub" class="text-xs text-slate-500">Verifikasi OTP dikirim langsung ke Email Anda.</p>
       </div>
       <span id="badge-free-trial" class="hidden text-[11px] font-bold bg-emerald-100 text-emerald-700 px-2.5 py-1 rounded-full shrink-0">Gratis 1 Bulan</span>
     </div>
@@ -118,14 +119,25 @@
     </div>
 
     <input id="reg-name" type="text" placeholder="Nama Lengkap" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
-    <div class="grid grid-cols-2 gap-2">
-      <button id="reg-method-wa" type="button" class="py-2 rounded-xl border-2 border-blue-600 bg-blue-50 text-blue-700 text-xs font-bold cursor-pointer">WhatsApp</button>
-      <button id="reg-method-email" type="button" class="py-2 rounded-xl border border-slate-200 text-slate-600 text-xs font-bold cursor-pointer">Email</button>
-    </div>
-    <input id="reg-contact" type="text" placeholder="081234567890 atau email@contoh.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
-    <input id="reg-password" type="password" placeholder="Minimal 6 karakter" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
-    <button id="btn-submit-reg" type="button" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-2xl text-sm cursor-pointer">Daftar &amp; Verifikasi OTP</button>
+    <input id="reg-email" type="email" placeholder="Email aktif (contoh: nama@email.com)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+    <input id="reg-password" type="password" placeholder="Password (min. 6 karakter, opsional untuk OTP)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+    <button id="btn-submit-reg" type="button" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-2xl text-sm cursor-pointer">Kirim Kode OTP Email</button>
     <p id="reg-feedback" class="text-xs text-rose-600 min-h-[1rem]"></p>
+  </section>
+
+  <section id="screen-otp" class="hidden p-6 space-y-4 bg-white">
+    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+      <button id="btn-back-otp" type="button" class="text-xs font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg cursor-pointer">← Ubah Email</button>
+      <span class="text-xs font-extrabold text-blue-700">VERIFIKASI OTP</span>
+    </div>
+    <div>
+      <h2 class="text-xl font-extrabold text-slate-900">Masukkan Kode OTP</h2>
+      <p id="otp-target-info" class="text-xs text-slate-500 mt-0.5">Kode 6 digit telah dikirim ke email Anda.</p>
+    </div>
+    <input id="otp-code" type="text" inputmode="numeric" maxlength="6" placeholder="000000" class="w-full px-4 py-3.5 rounded-xl border border-slate-300 text-center text-2xl font-extrabold tracking-[0.45em] tabular-nums">
+    <button id="btn-verify-otp" type="button" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-2xl text-sm cursor-pointer">Verifikasi &amp; Masuk</button>
+    <button id="btn-resend-otp" type="button" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-xs cursor-pointer">Kirim Ulang OTP</button>
+    <p id="otp-feedback" class="text-xs text-rose-600 min-h-[1rem]"></p>
   </section>
   <section id="screen-app" class="hidden p-5 space-y-4 bg-white max-h-[85vh] overflow-y-auto">
     <div class="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -149,11 +161,12 @@ const screens = {
   landing: document.getElementById("screen-landing"),
   login: document.getElementById("screen-login"),
   register: document.getElementById("screen-register"),
+  otp: document.getElementById("screen-otp"),
   app: document.getElementById("screen-app")
 };
 let loginRole = "visitor";
 let regRole = "visitor";
-let regMethod = "wa";
+let pendingOtpState = null;
 
 function showScreen(name) {
   Object.values(screens).forEach(el => el.classList.add("hidden"));
@@ -172,10 +185,26 @@ function setLoginRole(role) {
 function openRegister(role) {
   regRole = role;
   document.getElementById("reg-heading").textContent = role === "owner" ? "Daftar Pemilik Usaha / Layanan" : "Daftar Pengunjung";
-  document.getElementById("reg-sub").textContent = role === "owner" ? "Lengkapi data usaha / layanan Anda (Gratis 1 bulan pertama)." : "Buat akun untuk mulai mengambil nomor antrean.";
+  document.getElementById("reg-sub").textContent = role === "owner" ? "Lengkapi data usaha / layanan Anda (Gratis 1 bulan pertama)." : "Verifikasi OTP dikirim langsung ke Email Anda.";
   document.getElementById("badge-free-trial").classList.toggle("hidden", role !== "owner");
   document.getElementById("owner-extra-fields").classList.toggle("hidden", role !== "owner");
   showScreen("register");
+}
+
+async function sendEmailOtp(email, metadata = {}) {
+  const { error } = await supabase.auth.signInWithOtp({
+    email,
+    options: { shouldCreateUser: true, data: metadata }
+  });
+  if (error) throw error;
+}
+
+function openOtpScreen(state) {
+  pendingOtpState = state;
+  document.getElementById("otp-code").value = "";
+  document.getElementById("otp-feedback").textContent = "";
+  document.getElementById("otp-target-info").textContent = `Kode 6 digit dikirim ke ${state.email}`;
+  showScreen("otp");
 }
 
 document.getElementById("btn-top-login").onclick = () => showScreen("login");
@@ -185,40 +214,110 @@ document.getElementById("btn-go-reg-visitor").onclick = () => openRegister("visi
 document.getElementById("btn-go-reg-owner").onclick = () => openRegister("owner");
 document.getElementById("btn-back-login").onclick = () => showScreen("landing");
 document.getElementById("btn-back-reg").onclick = () => showScreen("landing");
+document.getElementById("btn-back-otp").onclick = () => showScreen("register");
 document.getElementById("role-card-visitor").onclick = () => setLoginRole("visitor");
 document.getElementById("role-card-owner").onclick = () => setLoginRole("owner");
 
-document.getElementById("reg-method-wa").onclick = () => { regMethod = "wa"; document.getElementById("reg-contact").placeholder = "081234567890"; };
-document.getElementById("reg-method-email").onclick = () => { regMethod = "email"; document.getElementById("reg-contact").placeholder = "nama@email.com"; };
-
 document.getElementById("btn-submit-login").onclick = async () => {
-  const idVal = document.getElementById("login-identifier").value.trim();
+  const email = document.getElementById("login-email").value.trim();
   const pw = document.getElementById("login-password").value;
   const fb = document.getElementById("login-feedback");
-  if (!idVal || !pw) { fb.textContent = "Isi Email/WA dan Password."; return; }
-  const email = idVal.includes("@") ? idVal : `${idVal.replace(/\D/g, "")}@wa.antrian.local`;
+  if (!email || !pw) { fb.textContent = "Isi Email dan Password."; return; }
   const { data, error } = await supabase.auth.signInWithPassword({ email, password: pw });
   if (error) { fb.textContent = error.message; return; }
   fb.textContent = "";
   await renderApp(data.user, loginRole);
 };
 
+document.getElementById("btn-login-otp").onclick = async () => {
+  const email = document.getElementById("login-email").value.trim();
+  const fb = document.getElementById("login-feedback");
+  if (!email) { fb.textContent = "Masukkan Email terlebih dahulu."; return; }
+  try {
+    await sendEmailOtp(email, { role: loginRole });
+    fb.textContent = "";
+    openOtpScreen({ email, role: loginRole, isRegister: false });
+  } catch (err) {
+    fb.textContent = err.message;
+  }
+};
+
 document.getElementById("btn-submit-reg").onclick = async () => {
   const name = document.getElementById("reg-name").value.trim();
-  const contact = document.getElementById("reg-contact").value.trim();
+  const email = document.getElementById("reg-email").value.trim();
   const pw = document.getElementById("reg-password").value;
   const fb = document.getElementById("reg-feedback");
-  if (!name || !contact || pw.length < 6) { fb.textContent = "Lengkapi data (sandi min. 6 karakter)."; return; }
-  const email = regMethod === "email" ? contact : `${contact.replace(/\D/g, "")}@wa.antrian.local`;
-  const { data, error } = await supabase.auth.signUp({ email, password: pw, options: { data: { role: regRole, full_name: name, contact } } });
-  if (error) { fb.textContent = error.message; return; }
-  if (regRole === "owner" && data.user) {
-    const bizName = document.getElementById("biz-name").value.trim() || `${name} Layanan`;
-    const desc = `${document.getElementById("biz-category").value || "Layanan"} • ${document.getElementById("biz-open").value}-${document.getElementById("biz-close").value} ${document.getElementById("biz-tz").value}`;
-    await supabase.from("businesses").insert([{ owner_id: data.user.id, name: bizName, address: document.getElementById("biz-address").value.trim(), description: desc, is_active: true }]);
+  if (!name || !email) { fb.textContent = "Nama lengkap dan Email wajib diisi."; return; }
+  if (pw && pw.length < 6) { fb.textContent = "Password minimal 6 karakter."; return; }
+
+  const bizData = regRole === "owner" ? {
+    name: document.getElementById("biz-name").value.trim() || `${name} Layanan`,
+    category: document.getElementById("biz-category").value.trim() || "Layanan",
+    address: document.getElementById("biz-address").value.trim(),
+    open_time: document.getElementById("biz-open").value || "08:00",
+    close_time: document.getElementById("biz-close").value || "20:00",
+    timezone: document.getElementById("biz-tz").value || "WIB",
+    max_daily_quota: parseInt(document.getElementById("biz-quota").value, 10) || 50,
+    maps_url: document.getElementById("biz-maps").value.trim() || null
+  } : null;
+
+  try {
+    await sendEmailOtp(email, { role: regRole, full_name: name });
+    fb.textContent = "";
+    openOtpScreen({ email, role: regRole, name, password: pw, bizData, isRegister: true });
+  } catch (err) {
+    fb.textContent = err.message;
   }
-  fb.textContent = data.session ? "Akun berhasil dibuat!" : "Cek email/verifikasi OTP lalu login.";
-  if (data.session) await renderApp(data.user, regRole);
+};
+
+document.getElementById("btn-verify-otp").onclick = async () => {
+  const token = document.getElementById("otp-code").value.trim();
+  const fb = document.getElementById("otp-feedback");
+  if (!pendingOtpState?.email || token.length < 6) { fb.textContent = "Masukkan kode OTP 6 digit."; return; }
+
+  const { data, error } = await supabase.auth.verifyOtp({
+    email: pendingOtpState.email,
+    token,
+    type: "email"
+  });
+  if (error) { fb.textContent = error.message; return; }
+
+  const user = data.user;
+  if (user && pendingOtpState.password) {
+    await supabase.auth.updateUser({ password: pendingOtpState.password });
+  }
+  if (user && pendingOtpState.isRegister && pendingOtpState.role === "owner" && pendingOtpState.bizData) {
+    const b = pendingOtpState.bizData;
+    await supabase.from("businesses").insert([{
+      owner_id: user.id,
+      name: b.name,
+      category: b.category,
+      address: b.address,
+      open_time: b.open_time,
+      close_time: b.close_time,
+      timezone: b.timezone,
+      max_daily_quota: b.max_daily_quota,
+      maps_url: b.maps_url,
+      description: `Jam operasional: ${b.open_time} - ${b.close_time} ${b.timezone}`,
+      is_active: true
+    }]);
+  }
+
+  fb.textContent = "";
+  const activeRole = pendingOtpState.role;
+  pendingOtpState = null;
+  await renderApp(user, activeRole);
+};
+
+document.getElementById("btn-resend-otp").onclick = async () => {
+  if (!pendingOtpState?.email) return;
+  const fb = document.getElementById("otp-feedback");
+  try {
+    await sendEmailOtp(pendingOtpState.email, { role: pendingOtpState.role, full_name: pendingOtpState.name || "" });
+    fb.textContent = "Kode OTP baru sudah dikirim ke email.";
+  } catch (err) {
+    fb.textContent = err.message;
+  }
 };
 
 async function renderApp(user, role) {
