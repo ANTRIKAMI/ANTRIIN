@@ -3,690 +3,575 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ANTRIAN.COM — Solusi Antrean Digital</title>
+  <title>ANTRIAN.COM — Budayakan Antri Jadi Lebih Asik!</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    body { font-family: 'Inter', sans-serif; background-color: #E2E8F0; }
-    .hero-grad { background: linear-gradient(180deg, #123B8D 0%, #1D56BE 65%, #2D6CDF 100%); }
-    .card-shadow { box-shadow: 0 8px 24px -4px rgba(18, 59, 141, 0.08), 0 2px 6px -2px rgba(18, 59, 141, 0.04); }
-    .ticket-perf {
-      position: relative;
-      background: linear-gradient(135deg, #1D56BE 0%, #123B8D 100%);
-    }
-    .ticket-perf::before, .ticket-perf::after {
-      content: ''; position: absolute; top: 54%; width: 22px; height: 22px;
-      background: #F3F6FA; border-radius: 50%; transform: translateY(-50%);
-    }
-    .ticket-perf::before { left: -11px; }
-    .ticket-perf::after { right: -11px; }
+    * { font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f8fafc 100%); min-height: 100vh; }
+    .screen { display: none; }
+    .screen.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .glass { background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px); }
+    .brand-gradient { background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 50%, #06b6d4 100%); }
+    input[type="time"]::-webkit-calendar-picker-indicator { padding: 0; margin: 0; cursor: pointer; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
   </style>
 </head>
-<body class="min-h-screen text-slate-800">
+<body class="text-slate-800 antialiased">
 
-  <div id="app" class="max-w-md mx-auto min-h-screen bg-[#F3F6FA] shadow-2xl relative overflow-x-hidden flex flex-col">
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] hidden px-4 py-2.5 rounded-xl text-sm font-semibold shadow-lg text-white bg-slate-900 transition-all"></div>
 
-    <!-- ===================== 1. BERANDA ===================== -->
-    <section id="view-home" class="flex-1 flex flex-col">
-      <div class="hero-grad text-white px-5 pt-5 pb-12 rounded-b-[28px]">
-        <!-- Header Profil Pengguna -->
-        <div class="flex items-center justify-between mb-6">
-          <div class="flex items-center gap-3">
-            <div class="relative">
-              <div class="w-11 h-11 rounded-full bg-white/20 border-2 border-white/70 flex items-center justify-center font-extrabold text-sm">
-                BS
-              </div>
-              <span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-400 border-2 border-[#123B8D] rounded-full"></span>
-            </div>
-            <div>
-              <h2 class="font-bold text-sm leading-tight">Halo, <span id="user-greeting-name">Budi Santoso</span> 👋</h2>
-              <p class="text-[11px] text-blue-100">Selamat malam • Pengguna Setia</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-2">
-            <button onclick="switchView('search')" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center text-sm transition" title="Cari Usaha">🔍</button>
-            <button onclick="editUserName()" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center text-sm transition" title="Ubah Nama">👤</button>
-          </div>
+  <!-- ================= SCREEN 1: WELCOME ================= -->
+  <section id="screen-1" class="screen active min-h-screen flex flex-col">
+    <!-- Top Navbar -->
+    <header class="w-full max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="showScreen('screen-1')">
+        <div class="w-10 h-10 rounded-xl overflow-hidden shadow-md bg-gradient-to-br from-blue-600 to-cyan-400 flex items-center justify-center">
+          <img src="1000790245_2.png" alt="Logo ANTRIAN.COM" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="hidden w-full h-full items-center justify-center text-white font-extrabold text-xs">A01</div>
         </div>
+        <span class="font-extrabold text-lg tracking-tight text-blue-950">ANTRIAN<span class="text-cyan-500">.COM</span></span>
+      </div>
+      <button onclick="openAuth('login')" class="px-5 py-2.5 rounded-xl bg-blue-950 hover:bg-blue-900 text-white text-sm font-bold shadow-md transition active:scale-95">
+        Masuk
+      </button>
+    </header>
 
-        <!-- Kartu Logo Platform -->
-        <div class="bg-white text-slate-800 rounded-2xl p-4 flex items-center gap-3.5 shadow-lg mb-5">
-          <div class="w-14 h-14 rounded-xl bg-blue-50 flex flex-col items-center justify-center shrink-0 border border-blue-100">
-            <span class="text-[10px] font-extrabold text-[#123B8D] bg-white px-1.5 py-0.5 rounded shadow-sm">A001</span>
-            <span class="text-lg leading-none mt-0.5">👥</span>
-          </div>
-          <div class="min-w-0">
-            <h1 class="text-xl font-extrabold text-[#123B8D] tracking-tight leading-none">ANTRIAN.COM</h1>
-            <p class="text-[11px] font-semibold text-slate-600 mt-1">Budayakan Antri Jadi Lebih Asik!</p>
-            <p class="text-[10px] text-slate-400">Mudah, Aman, dan Terpercaya.</p>
-          </div>
-        </div>
-
-        <div class="text-center">
-          <h3 class="text-xl font-extrabold tracking-tight">Budayakan Antri Jadi Lebih Asik!</h3>
-          <p class="text-xs text-blue-100 mt-1">Mudah, Aman, dan Terpercaya.</p>
-          <div class="mt-3 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 border border-white/25 text-[11px] font-semibold">
-            <span id="home-status-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-            <span id="home-status-text">Terhubung ke Sistem • Antrean Buka</span>
-          </div>
+    <!-- Hero Content -->
+    <main class="flex-1 flex flex-col items-center justify-center px-4 pb-12 text-center">
+      <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-[2rem] overflow-hidden shadow-2xl shadow-blue-500/30 mb-6 border-4 border-white/80 bg-gradient-to-br from-blue-600 via-sky-500 to-cyan-400 flex items-center justify-center">
+        <img src="1000790245_2.png" alt="Logo Utama ANTRIAN.COM" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <div class="hidden flex-col items-center justify-center text-white p-3">
+          <svg viewBox="0 0 120 70" class="w-24 h-14 mb-1" fill="none">
+            <circle cx="22" cy="36" r="6" fill="white" opacity="0.7"/>
+            <circle cx="38" cy="30" r="8" fill="white" opacity="0.85"/>
+            <circle cx="58" cy="24" r="10" fill="white"/>
+            <rect x="76" y="14" width="32" height="42" rx="6" fill="white" transform="rotate(8 92 35)"/>
+            <text x="80" y="39" fill="#0369a1" font-size="11" font-weight="800" transform="rotate(8 92 35)">A001</text>
+          </svg>
+          <span class="font-extrabold text-sm tracking-wide">ANTRIAN.COM</span>
         </div>
       </div>
 
-      <!-- Kartu Menu Utama -->
-      <div class="px-5 -mt-6 space-y-4 flex-1 pb-6">
-        <div class="bg-white rounded-3xl p-5 card-shadow">
-          <div class="flex items-start gap-3.5">
-            <div class="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center text-2xl shrink-0">🎟️</div>
-            <div>
-              <h4 class="font-bold text-base text-slate-800">Pengguna Antrean</h4>
-              <p class="text-xs text-slate-500 mt-0.5">Ambil nomor antrean sekarang & cek status giliran secara real-time.</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-2 mt-3.5 text-[11px] font-semibold">
-            <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-[#123B8D]">Dipanggil: <b id="home-current-call">A-012</b></span>
-            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700">Sisa Kuota: <b id="home-remaining">38</b></span>
-          </div>
-          <button onclick="openTicketOrQueue()" class="w-full mt-3.5 py-3 px-4 bg-[#2563EB] hover:bg-blue-700 text-white text-sm font-bold rounded-xl shadow-md shadow-blue-500/25 transition">
-            Mulai Antre & Cek Tiket →
-          </button>
-          <button onclick="switchView('search')" class="w-full mt-2 py-2.5 px-4 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-xl transition">
-            🔍 Cari Usaha & Layanan
-          </button>
-        </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-blue-950 tracking-tight mb-3">
+        ANTRIAN<span class="text-cyan-500">.COM</span>
+      </h1>
+      <p class="text-base sm:text-lg font-medium text-slate-600 max-w-md mb-8">
+        Budayakan Antri Jadi Lebih Asik! <br class="hidden sm:inline" />
+        <span class="text-sky-600 font-semibold">Mudah, Aman, dan Terpercaya.</span>
+      </p>
 
-        <div class="bg-white rounded-3xl p-5 card-shadow">
-          <div class="flex items-start gap-3.5">
-            <div class="w-12 h-12 rounded-2xl bg-indigo-50 flex items-center justify-center text-2xl shrink-0">🏪</div>
-            <div>
-              <h4 class="font-bold text-base text-slate-800">Login Owner</h4>
-              <p class="text-xs text-slate-500 mt-0.5">Kelola antrean usaha, batasi kuota, atur istirahat, dan buka layar TV.</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-2 mt-3.5 text-[11px] font-semibold">
-            <span id="home-owner-badge" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700">● Antrean Aktif</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Kuota: <b id="home-owner-quota">12 / 50</b></span>
-          </div>
-          <button onclick="openOwnerFlow()" class="w-full mt-3.5 py-3 px-4 bg-[#1E3A8A] hover:bg-blue-950 text-white text-sm font-bold rounded-xl shadow-md transition">
-            🔒 Masuk sebagai Pemilik Usaha
-          </button>
-        </div>
+      <div class="flex flex-col sm:flex-row gap-3 w-full max-w-sm sm:max-w-md">
+        <button onclick="openAuth('register-visitor')" class="flex-1 py-3.5 px-5 rounded-2xl brand-gradient text-white font-bold shadow-lg shadow-sky-500/30 hover:opacity-95 transition active:scale-95">
+          🙋 Daftar Pengunjung
+        </button>
+        <button onclick="openAuth('register-owner')" class="flex-1 py-3.5 px-5 rounded-2xl bg-white text-blue-950 border-2 border-blue-950/15 font-bold shadow-md hover:border-sky-400 transition active:scale-95">
+          🏪 Daftarkan Usaha / Layanan
+        </button>
+      </div>
+    </main>
+  </section>
+  <!-- ================= SCREEN 2: AUTH (LOGIN / REGISTER) ================= -->
+  <section id="screen-auth" class="screen min-h-screen flex flex-col justify-center items-center px-4 py-8">
+    <div class="w-full max-w-md glass rounded-3xl shadow-xl border border-white p-6 sm:p-8">
+      <div class="flex items-center justify-between mb-6">
+        <button onclick="showScreen('screen-1')" class="text-sm font-semibold text-slate-500 hover:text-blue-950">← Kembali</button>
+        <span class="font-extrabold text-sm text-blue-950">ANTRIAN<span class="text-cyan-500">.COM</span></span>
       </div>
 
-      <footer class="py-3 text-center text-[11px] text-slate-400">© Antrian.com — Solusi Antrean Digital</footer>
-    </section>
-
-  <!-- ===================== 2. CARI USAHA & LAYANAN ===================== -->
-    <section id="view-search" class="hidden flex-1 flex flex-col">
-      <div class="hero-grad text-white px-5 pt-5 pb-6">
-        <div class="flex items-center justify-between mb-4">
-          <button onclick="switchView('home')" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center font-bold">←</button>
-          <h2 class="font-bold text-base">Cari Usaha & Layanan</h2>
-          <div class="w-9"></div>
+      <!-- FORM LOGIN -->
+      <div id="form-login" class="space-y-4">
+        <div class="text-center mb-4">
+          <h2 class="text-2xl font-extrabold text-blue-950">Masuk ke Akun</h2>
+          <p class="text-sm text-slate-500">Pilih peran masuk kamu di bawah ini</p>
         </div>
-        <div class="bg-white rounded-xl px-3.5 py-2.5 flex items-center gap-2 shadow">
-          <span class="text-slate-400 text-sm">🔍</span>
-          <input id="search-input" type="text" oninput="renderAll()" placeholder="Cari klinik, barbershop, resto..." class="w-full text-xs text-slate-800 focus:outline-none" />
-        </div>
-      </div>
 
-      <div class="p-5 space-y-3.5 flex-1">
-        <!-- Card Utama: Barbershop Bonang (Terkoneksi ke Panel Owner) -->
-        <div class="bg-white rounded-2xl p-4 card-shadow space-y-3">
-          <div class="flex items-start justify-between gap-2">
-            <div class="flex items-center gap-3">
-              <div class="w-12 h-12 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center overflow-hidden shrink-0">
-                <img id="search-logo-img" src="" class="w-full h-full object-cover hidden" />
-                <span id="search-logo-default" class="text-xl">💈</span>
-              </div>
-              <div>
-                <h3 id="search-biz-name" class="font-bold text-sm text-slate-800">Barbershop Bonang</h3>
-                <p id="search-biz-tag" class="text-[11px] text-slate-500">Pangkas & Perawatan Rambut • 0,8 km</p>
-              </div>
-            </div>
-            <span id="search-status-pill" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700 shrink-0">● Buka</span>
-          </div>
-          <div class="flex items-center gap-2 text-[11px] font-semibold">
-            <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-[#123B8D]">Dipanggil: <b id="search-call">A-012</b></span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Sisa Kuota: <b id="search-quota">38 / 50</b></span>
-          </div>
-          <div id="search-alert" class="hidden text-[11px] font-semibold p-2.5 rounded-xl text-center"></div>
-          <button id="btn-take-queue" onclick="takeTicket()" class="w-full py-2.5 bg-[#2563EB] hover:bg-blue-700 disabled:bg-slate-300 disabled:text-slate-500 disabled:cursor-not-allowed text-white text-xs font-bold rounded-xl transition">
-            🎟️ Ambil Antrean
+        <!-- Role Selector di Halaman Masuk -->
+        <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-2xl">
+          <button type="button" id="login-role-visitor" onclick="setLoginRole('visitor')" class="py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-blue-950 text-white shadow transition">
+            🙋 Pelanggan
+          </button>
+          <button type="button" id="login-role-owner" onclick="setLoginRole('owner')" class="py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 transition">
+            🏪 Usaha / Layanan
           </button>
         </div>
 
-        <!-- Contoh Usaha Lain (Statis Simulasi) -->
-        <div class="bg-white rounded-2xl p-4 card-shadow space-y-2.5 opacity-80">
-          <div class="flex items-start justify-between">
-            <div class="flex items-center gap-3">
-              <div class="w-12 h-12 rounded-full bg-cyan-50 flex items-center justify-center text-xl">🏥</div>
-              <div>
-                <h3 class="font-bold text-sm text-slate-800">Klinik Sehat Utama</h3>
-                <p class="text-[11px] text-slate-500">Klinik Umum & Gigi • 1,2 km</p>
-              </div>
-            </div>
-            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-700">● Penuh</span>
-          </div>
-          <button disabled class="w-full py-2.5 bg-slate-200 text-slate-500 text-xs font-bold rounded-xl cursor-not-allowed">
-            🔒 Kuota Penuh (30/30)
-          </button>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1.5">Nomor WhatsApp / Email</label>
+          <input id="login-contact" type="text" placeholder="0812xxxx / email@contoh.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-400 text-sm" />
         </div>
-      </div>
-    </section>
-
-    <!-- ===================== 3. TIKET ANTREAN PENGGUNA ===================== -->
-    <section id="view-ticket" class="hidden flex-1 flex flex-col">
-      <div class="hero-grad text-white px-5 pt-5 pb-8 flex items-center justify-between">
-        <button onclick="switchView('home')" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center font-bold">←</button>
-        <h2 class="font-bold text-base">Tiket Antrean Anda</h2>
-        <button onclick="switchView('search')" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center text-sm">🔍</button>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1.5">Kata Sandi</label>
+          <input id="login-password" type="password" placeholder="Masukkan kata sandi" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-400 text-sm" />
+        </div>
+        <button onclick="handleLogin()" class="w-full py-3.5 rounded-2xl bg-blue-950 hover:bg-blue-900 text-white font-bold shadow-lg transition active:scale-95">
+          Masuk ke Akun
+        </button>
       </div>
 
-      <div class="px-5 -mt-4 space-y-4 flex-1 pb-8">
-        <!-- Info Usaha -->
-        <div class="bg-white rounded-2xl p-3.5 card-shadow flex items-center justify-between">
-          <div class="flex items-center gap-3">
-            <div class="w-11 h-11 rounded-full bg-slate-100 flex items-center justify-center overflow-hidden">
-              <img id="ticket-logo-img" src="" class="w-full h-full object-cover hidden" />
-              <span id="ticket-logo-default" class="text-lg">💈</span>
-            </div>
-            <div>
-              <h3 id="ticket-biz-name" class="font-bold text-sm text-slate-800 leading-tight">Barbershop Bonang</h3>
-              <p id="ticket-biz-tag" class="text-[11px] text-slate-500">Loket Utama</p>
-            </div>
-          </div>
-          <span id="ticket-biz-status" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700">● Aktif</span>
+      <!-- FORM REGISTER (VISITOR / OWNER) -->
+      <div id="form-register" class="hidden space-y-4">
+        <div class="text-center mb-3">
+          <h2 id="reg-title" class="text-2xl font-extrabold text-blue-950">Daftar Pengunjung</h2>
+          <p id="reg-subtitle" class="text-xs text-slate-500">Pilih metode verifikasi untuk membuat akun</p>
         </div>
 
-        <!-- Peringatan Jika Belum Ambil / Status Istirahat / Tutup -->
-        <div id="ticket-no-data" class="hidden bg-white rounded-3xl p-6 card-shadow text-center space-y-3">
-          <div class="text-4xl">🎟️</div>
-          <h3 class="font-bold text-base text-slate-800">Belum Ada Tiket Aktif</h3>
-          <p class="text-xs text-slate-500">Silakan ambil nomor antrean terlebih dahulu untuk memantau giliran Anda.</p>
-          <button onclick="switchView('search')" class="w-full py-3 bg-[#2563EB] text-white text-xs font-bold rounded-xl">Pilih Usaha & Ambil Antrean</button>
+        <!-- Method Toggle: WA / Email -->
+        <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-2xl">
+          <button type="button" id="method-wa" onclick="setRegMethod('wa')" class="py-2 rounded-xl text-xs font-bold bg-sky-500 text-white shadow transition">📱 WhatsApp</button>
+          <button type="button" id="method-email" onclick="setRegMethod('email')" class="py-2 rounded-xl text-xs font-bold text-slate-600 transition">📧 Email</button>
         </div>
 
-        <!-- Kartu Tiket Digital -->
-        <div id="ticket-active-box" class="ticket-perf text-white rounded-3xl p-6 shadow-xl text-center">
-          <p class="text-[11px] font-semibold text-blue-200 uppercase tracking-widest">Nomor Tiket Anda</p>
-          <p id="my-ticket-num" class="text-6xl font-extrabold my-2 tracking-wide">A-013</p>
-          <p class="text-xs text-blue-100">Nama: <b id="my-ticket-owner">Budi Santoso</b></p>
-          <div id="my-ticket-badge" class="mt-2.5 inline-block px-3.5 py-1 rounded-full bg-amber-300 text-slate-900 text-[11px] font-bold">
-            ⏱ Menunggu Giliran
-          </div>
-          <div class="border-t border-dashed border-white/30 my-5"></div>
-          <div class="grid grid-cols-2 gap-3 text-center">
-            <div class="bg-white/10 rounded-xl p-2.5">
-              <p class="text-[10px] text-blue-200">Sedang Dipanggil</p>
-              <p id="ticket-current-call" class="text-lg font-extrabold">A-012</p>
-            </div>
-            <div class="bg-white/10 rounded-xl p-2.5">
-              <p class="text-[10px] text-blue-200">Estimasi Tunggu</p>
-              <p id="ticket-est" class="text-lg font-extrabold">±10 Menit</p>
-            </div>
-          </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Nama Lengkap</label>
+          <input id="reg-name" type="text" placeholder="Contoh: Andi Pratama" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-sky-400" />
         </div>
 
-        <div class="bg-white rounded-2xl p-4 card-shadow space-y-2.5">
-          <div class="flex justify-between text-xs font-semibold">
-            <span class="text-slate-500">Sisa Kuota Hari Ini</span>
-            <span id="ticket-quota-text" class="text-slate-800">38 / 50</span>
-          </div>
-          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-            <div id="ticket-quota-bar" class="h-full bg-emerald-500 transition-all" style="width: 24%"></div>
-          </div>
-          <button onclick="switchView('tv')" class="w-full py-2.5 bg-[#2563EB] hover:bg-blue-700 text-white text-xs font-bold rounded-xl transition">📺 Pantau Layar TV</button>
-          <button id="btn-cancel-ticket" onclick="cancelMyTicket()" class="w-full py-2.5 bg-red-50 hover:bg-red-100 border border-red-200 text-red-600 text-xs font-bold rounded-xl transition">Batalkan Antrean</button>
+        <div>
+          <label id="reg-contact-label" class="block text-xs font-bold text-slate-600 mb-1">Nomor WhatsApp</label>
+          <input id="reg-contact" type="text" placeholder="081234567890" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-sky-400" />
         </div>
-      </div>
-    </section>
 
-  <!-- ===================== 4. DAFTAR MITRA OWNER ===================== -->
-    <section id="view-owner-register" class="hidden flex-1 flex flex-col">
-      <div class="hero-grad text-white px-5 pt-5 pb-8 text-center">
-        <div class="flex items-center justify-between mb-3">
-          <button onclick="switchView('home')" class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center font-bold">←</button>
-          <h2 class="font-bold text-base">Daftar Mitra Owner</h2>
-          <div class="w-9"></div>
-        </div>
-        <div class="text-4xl mb-2">🏪</div>
-        <h3 class="text-lg font-extrabold">Mulai Kelola Antrean Usahamu</h3>
-        <p class="text-xs text-blue-100 mt-0.5">Daftar gratis dalam 2 menit, antrean makin tertib.</p>
-      </div>
-      <div class="p-5 -mt-4 flex-1">
-        <div class="bg-white rounded-3xl p-5 card-shadow space-y-3">
+        <!-- Field Khusus Pemilik Usaha / Layanan -->
+        <div id="owner-fields" class="hidden space-y-3 pt-2 border-t border-slate-200">
           <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1">Nama Usaha / Bisnis</label>
-            <input id="reg-biz-name" type="text" value="Barbershop Bonang" class="w-full px-3.5 py-2.5 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <label class="block text-xs font-bold text-slate-600 mb-1">Nama Usaha / Layanan</label>
+            <input id="reg-business-name" type="text" placeholder="Contoh: Klinik Sehat / Barbershop" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-sky-400" />
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1">Kategori / Tagline</label>
-            <input id="reg-biz-tag" type="text" value="Pangkas & Perawatan Rambut • Loket Utama" class="w-full px-3.5 py-2.5 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <label class="block text-xs font-bold text-slate-600 mb-1">Alamat Usaha / Layanan</label>
+            <input id="reg-business-addr" type="text" placeholder="Jl. Merdeka No. 10, Tangerang" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-sky-400" />
           </div>
-          <button onclick="completeOwnerRegister()" class="w-full mt-2 py-3 bg-[#1E3A8A] hover:bg-blue-950 text-white text-xs font-bold rounded-xl transition">
-            Daftar Akun Owner Sekarang →
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== 5. PANEL KONTROL OWNER ===================== -->
-    <section id="view-owner" class="hidden flex-1 flex flex-col">
-      <div class="hero-grad text-white px-5 pt-5 pb-6">
-        <div class="flex items-center justify-between mb-4">
-          <button onclick="switchView('home')" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center font-bold">←</button>
-          <h2 class="font-bold text-base">Panel Kontrol Owner</h2>
-          <button onclick="switchView('tv')" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-[11px] font-bold">📺 TV</button>
-        </div>
-
-        <!-- Identitas Usaha Owner -->
-        <div class="flex items-center gap-3.5 bg-white/10 p-3 rounded-2xl border border-white/15">
-          <div class="w-14 h-14 rounded-full bg-white p-1 flex items-center justify-center overflow-hidden shrink-0">
-            <img id="owner-logo-img" src="" class="w-full h-full object-cover rounded-full hidden" />
-            <span id="owner-logo-default" class="text-2xl">💈</span>
-          </div>
-          <div class="min-w-0">
-            <h3 id="owner-biz-name" class="font-extrabold text-base leading-tight truncate">Barbershop Bonang</h3>
-            <p id="owner-biz-tag" class="text-[11px] text-blue-100 truncate">Pangkas & Perawatan Rambut • Loket Utama</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="p-5 space-y-4 flex-1 pb-10">
-        <!-- KONTROL 3 MODE: AKTIF | ISTIRAHAT | NONAKTIF -->
-        <div class="bg-white rounded-3xl p-4 card-shadow space-y-3">
-          <div class="flex items-center justify-between">
-            <h4 class="font-bold text-xs uppercase tracking-wider text-slate-500">Kontrol Status Antrean</h4>
-            <span id="owner-status-pill" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700">● Aktif</span>
-          </div>
-          <div class="grid grid-cols-3 gap-2">
-            <button id="mode-btn-active" onclick="setQueueMode('active')" class="py-2.5 px-2 rounded-xl text-xs font-bold border transition">
-              ● Aktif
-            </button>
-            <button id="mode-btn-break" onclick="setQueueMode('break')" class="py-2.5 px-2 rounded-xl text-xs font-bold border transition">
-              ☕ Istirahat
-            </button>
-            <button id="mode-btn-inactive" onclick="setQueueMode('inactive')" class="py-2.5 px-2 rounded-xl text-xs font-bold border transition">
-              ⛔ Nonaktif
-            </button>
-          </div>
-          <div class="grid grid-cols-2 gap-2 pt-1">
-            <button onclick="callNext()" class="py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition">
-              🔊 Panggil Berikutnya
-            </button>
-            <button onclick="repeatCall()" class="py-2.5 bg-white border border-blue-200 text-[#1E3A8A] text-xs font-bold rounded-xl hover:bg-blue-50 transition">
-              ↻ Ulangi Panggilan
-            </button>
-          </div>
-        </div>
-
-        <!-- MONITOR & BATAS KUOTA -->
-        <div class="bg-white rounded-3xl p-4 card-shadow space-y-3">
-          <h4 class="font-bold text-xs uppercase tracking-wider text-slate-500">Monitor & Batas Kuota</h4>
-          <div class="grid grid-cols-3 gap-2 text-center">
-            <div class="bg-blue-50 rounded-xl p-2">
-              <p class="text-[10px] text-slate-500">Dipanggil</p>
-              <p id="owner-current-call" class="text-xl font-extrabold text-[#123B8D]">A-012</p>
+          <!-- Jam Digital Rapi Tanpa Terpotong -->
+          <div class="grid grid-cols-[1.2fr_1.2fr_0.9fr] gap-2">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Buka</label>
+              <input id="reg-business-open" type="time" value="08:00" class="w-full px-2 py-2 rounded-xl border border-slate-200 text-xs tabular-nums focus:outline-none focus:ring-2 focus:ring-sky-400" />
             </div>
-            <div class="bg-amber-50 rounded-xl p-2">
-              <p class="text-[10px] text-slate-500">Menunggu</p>
-              <p id="owner-waiting-count" class="text-xl font-extrabold text-amber-600">0</p>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Tutup</label>
+              <input id="reg-business-close" type="time" value="20:00" class="w-full px-2 py-2 rounded-xl border border-slate-200 text-xs tabular-nums focus:outline-none focus:ring-2 focus:ring-sky-400" />
             </div>
-            <div class="bg-emerald-50 rounded-xl p-2">
-              <p class="text-[10px] text-slate-500">Sisa Kuota</p>
-              <p id="owner-remaining-count" class="text-xl font-extrabold text-emerald-600">38</p>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Zona</label>
+              <select id="reg-business-tz" class="w-full px-1.5 py-2 rounded-xl border border-slate-200 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-sky-400">
+                <option value="WIB">WIB</option>
+                <option value="WITA">WITA</option>
+                <option value="WIT">WIT</option>
+              </select>
             </div>
           </div>
-          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-            <div id="owner-quota-bar" class="h-full bg-[#2563EB] transition-all" style="width: 24%"></div>
-          </div>
-          <div class="flex gap-2">
-            <input id="owner-quota-input" type="number" min="1" max="999" class="flex-1 px-3 py-2 text-xs border border-slate-200 rounded-xl" placeholder="Batas kuota (cth: 50)" />
-            <button onclick="saveQuota()" class="px-4 py-2 bg-[#1E3A8A] text-white text-xs font-bold rounded-xl">Simpan</button>
-          </div>
         </div>
 
-        <!-- DAFTAR ANTREAN MENUNGGU -->
-        <div class="bg-white rounded-3xl p-4 card-shadow space-y-2.5">
-          <div class="flex items-center justify-between">
-            <h4 class="font-bold text-xs uppercase tracking-wider text-slate-500">Daftar Antrean Masuk</h4>
-            <button onclick="resetQueue()" class="text-[11px] font-bold text-red-600 hover:underline">Reset Antrean</button>
-          </div>
-          <div id="owner-queue-list" class="space-y-2 max-h-36 overflow-y-auto text-xs"></div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Kata Sandi</label>
+          <input id="reg-password" type="password" placeholder="Minimal 6 karakter" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-sky-400" />
         </div>
 
-        <!-- BRANDING & LOGO -->
-        <div class="bg-white rounded-3xl p-4 card-shadow space-y-2.5">
-          <h4 class="font-bold text-xs uppercase tracking-wider text-slate-500">Branding & Logo Usaha</h4>
-          <input id="brand-name-input" type="text" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" placeholder="Nama Usaha" />
-          <input id="brand-tag-input" type="text" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" placeholder="Tagline / Layanan" />
-          <input id="brand-logo-file" type="file" accept="image/*" onchange="handleLogoUpload(event)" class="w-full text-[11px] text-slate-500 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-blue-50 file:text-[#123B8D] file:font-semibold" />
-          <div class="flex gap-2">
-            <button onclick="saveBranding()" class="flex-1 py-2.5 bg-[#2563EB] text-white text-xs font-bold rounded-xl">Simpan Branding</button>
-            <button onclick="resetBranding()" class="px-3 py-2.5 bg-slate-100 text-slate-600 text-xs font-bold rounded-xl">Default</button>
-          </div>
-        </div>
+        <button onclick="handleRegister()" class="w-full py-3.5 rounded-2xl brand-gradient text-white font-bold shadow-lg shadow-sky-500/30 transition active:scale-95">
+          Daftar &amp; Verifikasi OTP
+        </button>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ===================== 6. LAYAR TV ANTREAN ===================== -->
-    <section id="view-tv" class="hidden flex-1 flex flex-col bg-[#0F2A66] text-white p-5">
-      <div class="flex items-center justify-between mb-6 bg-white/10 p-3 rounded-2xl border border-white/15">
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="w-11 h-11 rounded-full bg-white p-1 flex items-center justify-center overflow-hidden shrink-0">
-            <img id="tv-logo-img" src="" class="w-full h-full object-cover rounded-full hidden" />
-            <span id="tv-logo-default" class="text-xl">💈</span>
-          </div>
-          <div class="min-w-0">
-            <h2 id="tv-biz-name" class="font-extrabold text-sm truncate">BARBERSHOP BONANG</h2>
-            <p id="tv-biz-tag" class="text-[10px] text-blue-200 truncate">Antrean Digital • Sistem Online</p>
-          </div>
+  <!-- ================= SCREEN 3: VISITOR DASHBOARD ================= -->
+  <section id="screen-visitor" class="screen min-h-screen pb-12">
+    <header class="glass sticky top-0 z-20 border-b border-slate-200/80 px-4 py-3">
+      <div class="max-w-4xl mx-auto flex items-center justify-between">
+        <div>
+          <h2 class="font-extrabold text-blue-950 text-base">Cari Tempat Usaha / Layanan</h2>
+          <p id="visitor-greeting" class="text-xs text-slate-500">Halo, Pengunjung</p>
         </div>
-        <button onclick="switchView('home')" class="px-3 py-1.5 bg-white/15 hover:bg-white/25 rounded-xl text-xs font-bold shrink-0">Tutup</button>
+        <button onclick="logout()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">Keluar</button>
       </div>
-
-      <div class="flex-1 flex flex-col items-center justify-center bg-white/5 border border-white/15 rounded-3xl p-6 text-center">
-        <p class="text-xs font-bold text-amber-300 uppercase tracking-widest">Nomor Antrean Dipanggil Sekarang</p>
-        <p id="tv-current-call" class="text-7xl font-extrabold my-4 tracking-wider">A-012</p>
-        <div id="tv-status-banner" class="px-4 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-xs font-semibold">
-          👉 Silakan Menuju Loket / Kursi Pangkas
-        </div>
-        <div class="mt-6 w-full text-left space-y-2">
-          <p class="text-[11px] font-bold text-blue-200 uppercase">Antrean Berikutnya:</p>
-          <div id="tv-next-list" class="space-y-1.5 text-xs"></div>
+    </header>
+    <main class="max-w-4xl mx-auto px-4 mt-5 space-y-5">
+      <div id="visitor-active-ticket" class="hidden brand-gradient text-white rounded-3xl p-5 shadow-lg">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-xs uppercase tracking-wider opacity-85 font-semibold">Tiket Antrean Kamu</p>
+            <h3 id="vt-number" class="text-4xl font-extrabold mt-1">A001</h3>
+            <p id="vt-place" class="text-sm font-medium mt-1 opacity-95">Nama Usaha / Layanan</p>
+          </div>
+          <span id="vt-status" class="px-3 py-1 rounded-full bg-white/20 text-xs font-bold">Menunggu</span>
         </div>
       </div>
 
-      <div class="mt-4 bg-white/10 rounded-xl px-3 py-2 text-[10px] text-blue-100 text-center">
-        Budayakan antri jadi lebih asik! Didukung oleh Antrian.com
+      <input id="search-place" oninput="renderPlaces()" type="text" placeholder="🔍 Cari nama usaha / layanan..." class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 shadow-sm text-sm focus:outline-none focus:ring-2 focus:ring-sky-400" />
+      <div id="places-list" class="grid sm:grid-cols-2 gap-4"></div>
+    </main>
+  </section>
+  <!-- ================= SCREEN 4: OWNER DASHBOARD ================= -->
+  <section id="screen-owner" class="screen min-h-screen pb-12">
+    <header class="glass sticky top-0 z-20 border-b border-slate-200/80 px-4 py-3">
+      <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 id="owner-biz-name" class="font-extrabold text-blue-950 text-base">Usaha / Layanan Saya</h2>
+          <p id="owner-biz-hours" class="text-xs text-slate-500">08:00 - 20:00 WIB</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="openQRModal()" class="px-3 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-bold shadow">📲 QR Code</button>
+          <button onclick="logout()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">Keluar</button>
+        </div>
       </div>
-    </section>
+    </header>
 
+    <main class="max-w-5xl mx-auto px-4 mt-5 space-y-5">
+      <!-- Current Called Card -->
+      <div class="brand-gradient text-white rounded-3xl p-6 shadow-xl">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p class="text-xs uppercase tracking-widest opacity-85 font-bold">Sedang Dipanggil</p>
+            <h3 id="current-number" class="text-5xl font-extrabold mt-1">---</h3>
+            <p id="current-name" class="text-sm font-medium mt-1 opacity-95">Belum ada antrean dipanggil</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="callNext()" class="px-4 py-2.5 rounded-xl bg-white text-blue-950 font-extrabold text-xs shadow hover:bg-sky-50 transition">▶️ Panggil Berikutnya</button>
+            <button onclick="recallCurrent()" class="px-4 py-2.5 rounded-xl bg-amber-400 text-slate-900 font-extrabold text-xs shadow hover:bg-amber-300 transition">🔁 Panggil Kembali</button>
+            <button onclick="cancelCurrent()" class="px-4 py-2.5 rounded-xl bg-rose-500 text-white font-extrabold text-xs shadow hover:bg-rose-600 transition">✕ Batalkan</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Queue Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h3 class="font-extrabold text-blue-950 text-lg">Daftar Antrean</h3>
+        <button onclick="openManualModal()" class="px-4 py-2.5 rounded-xl bg-blue-950 hover:bg-blue-900 text-white text-xs font-bold shadow">
+          + Tambah Manual
+        </button>
+      </div>
+
+      <div id="owner-queue-list" class="space-y-3"></div>
+    </main>
+  </section>
+
+  <!-- ================= MODALS ================= -->
+  <!-- OTP Modal -->
+  <div id="otp-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-6 w-full max-w-sm text-center shadow-2xl">
+      <h3 class="font-extrabold text-lg text-blue-950">Verifikasi OTP</h3>
+      <p id="otp-target-text" class="text-xs text-slate-500 mt-1 mb-4">Kode OTP demo: <strong>1234</strong></p>
+      <input id="otp-input" type="text" maxlength="4" placeholder="1234" class="w-full text-center tracking-[0.5em] text-2xl font-extrabold py-3 rounded-2xl border border-slate-200 mb-4 focus:outline-none focus:ring-2 focus:ring-sky-400" />
+      <div class="flex gap-2">
+        <button onclick="closeModal('otp-modal')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-xs font-bold">Batal</button>
+        <button onclick="verifyOTP()" class="flex-1 py-2.5 rounded-xl brand-gradient text-white text-xs font-bold">Verifikasi</button>
+      </div>
+    </div>
   </div>
 
- <script>
-    const STORAGE_KEY = 'antrian_com_full_v2';
+  <!-- Manual Queue Modal -->
+  <div id="manual-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-6 w-full max-w-sm shadow-2xl">
+      <h3 class="font-extrabold text-lg text-blue-950 mb-1">Tambah Antrean Manual</h3>
+      <p class="text-xs text-slate-500 mb-4">Masukkan nama pengunjung (kosongkan untuk "Tamu Langsung")</p>
+      <input id="manual-name-input" type="text" placeholder="Contoh: Budi Santoso" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm mb-4 focus:outline-none focus:ring-2 focus:ring-sky-400" />
+      <div class="flex gap-2">
+        <button onclick="closeModal('manual-modal')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-xs font-bold">Batal</button>
+        <button onclick="addManualQueue()" class="flex-1 py-2.5 rounded-xl bg-blue-950 text-white text-xs font-bold">Tambahkan</button>
+      </div>
+    </div>
+  </div>
 
-    const DEFAULT_STATE = {
-      activeView: 'home',         // Menyimpan halaman terakhir agar tidak hilang saat refresh
-      ownerRegistered: true,
-      userName: 'Budi Santoso',
-      businessName: 'Barbershop Bonang',
-      businessTagline: 'Pangkas & Perawatan Rambut • Loket Utama',
-      logoUrl: '',
-      queueMode: 'active',        // 'active' | 'break' | 'inactive'
-      maxQuota: 50,
-      lastIssued: 12,
-      currentCall: 12,
-      queue: [],
-      myTicket: null
-    };
+  <!-- QR Code Modal -->
+  <div id="qr-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-6 w-full max-w-sm text-center shadow-2xl">
+      <h3 id="qr-biz-title" class="font-extrabold text-lg text-blue-950">QR Code Antrean</h3>
+      <p class="text-xs text-slate-500 mt-1 mb-4">Scan untuk langsung ambil antrean di tempat</p>
+      <div id="qrcode-container" class="flex justify-center p-4 bg-white rounded-2xl border border-slate-200 mb-4"></div>
+      <div class="grid grid-cols-2 gap-2 mb-2">
+        <button onclick="downloadQR()" class="py-2.5 rounded-xl brand-gradient text-white text-xs font-bold">⬇️ Unduh QR</button>
+        <button onclick="printQR()" class="py-2.5 rounded-xl bg-blue-950 text-white text-xs font-bold">🖨️ Print QR</button>
+      </div>
+      <button onclick="closeModal('qr-modal')" class="w-full py-2.5 rounded-xl bg-slate-100 text-xs font-bold text-slate-600">Tutup</button>
+    </div>
+  </div>
+  <script>
+    // ===== STATE & DATA =====
+    let users = JSON.parse(localStorage.getItem('antrian_users') || '[]');
+    let places = JSON.parse(localStorage.getItem('antrian_places') || JSON.stringify([
+      { id: 'demo1', name: 'Klinik Sehat Sentosa', addr: 'Jl. Sudirman No. 12', hours: '08:00 - 20:00 WIB', owner: 'demo@klinik.com' },
+      { id: 'demo2', name: 'Barbershop Asik', addr: 'Jl. Diponegoro No. 45', hours: '09:00 - 21:00 WIB', owner: 'barber@demo.com' }
+    ]));
+    let queues = JSON.parse(localStorage.getItem('antrian_queues') || '[]');
+    let currentUser = null;
+    let currentRole = 'visitor';
+    let loginRole = 'visitor';
+    let regMode = 'visitor';
+    let regMethod = 'wa';
+    let pendingReg = null;
+    let currentBiz = places[0];
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? { ...DEFAULT_STATE, ...JSON.parse(raw) } : { ...DEFAULT_STATE };
-      } catch {
-        return { ...DEFAULT_STATE };
+    function saveData() {
+      localStorage.setItem('antrian_users', JSON.stringify(users));
+      localStorage.setItem('antrian_places', JSON.stringify(places));
+      localStorage.setItem('antrian_queues', JSON.stringify(queues));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    // ===== AUTH =====
+    function openAuth(mode) {
+      showScreen('screen-auth');
+      if (mode === 'login') {
+        document.getElementById('form-login').classList.remove('hidden');
+        document.getElementById('form-register').classList.add('hidden');
+      } else {
+        document.getElementById('form-login').classList.add('hidden');
+        document.getElementById('form-register').classList.remove('hidden');
+        regMode = mode === 'register-owner' ? 'owner' : 'visitor';
+        document.getElementById('reg-title').textContent = regMode === 'owner' ? 'Daftarkan Usaha / Layanan' : 'Daftar Pengunjung';
+        document.getElementById('owner-fields').classList.toggle('hidden', regMode !== 'owner');
       }
     }
 
-    function saveState(s) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
-      renderAll();
+    function setLoginRole(role) {
+      loginRole = role;
+      document.getElementById('login-role-visitor').className = role === 'visitor'
+        ? 'py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-blue-950 text-white shadow transition'
+        : 'py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 transition';
+      document.getElementById('login-role-owner').className = role === 'owner'
+        ? 'py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-blue-950 text-white shadow transition'
+        : 'py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 transition';
     }
 
-    function fmt(num) {
-      return !num || num <= 0 ? 'A-000' : 'A-' + String(num).padStart(3, '0');
+    function setRegMethod(method) {
+      regMethod = method;
+      document.getElementById('method-wa').className = method === 'wa'
+        ? 'py-2 rounded-xl text-xs font-bold bg-sky-500 text-white shadow transition'
+        : 'py-2 rounded-xl text-xs font-bold text-slate-600 transition';
+      document.getElementById('method-email').className = method === 'email'
+        ? 'py-2 rounded-xl text-xs font-bold bg-sky-500 text-white shadow transition'
+        : 'py-2 rounded-xl text-xs font-bold text-slate-600 transition';
+      document.getElementById('reg-contact-label').textContent = method === 'wa' ? 'Nomor WhatsApp' : 'Alamat Email';
+      document.getElementById('reg-contact').placeholder = method === 'wa' ? '081234567890' : 'nama@email.com';
     }
 
-    function switchView(view) {
-      const s = loadState();
-      s.activeView = view;
-      saveState(s);
+    function norm(val) { return (val || '').trim().toLowerCase(); }
+
+    function handleRegister() {
+      const name = document.getElementById('reg-name').value.trim();
+      const contact = norm(document.getElementById('reg-contact').value);
+      const password = document.getElementById('reg-password').value;
+      if (!name || !contact || password.length < 6) {
+        return showToast('Lengkapi semua data (sandi min. 6 karakter)');
+      }
+      if (users.some(u => norm(u.contact) === contact)) {
+        return showToast('Nomor WA / Email sudah terdaftar!');
+      }
+      pendingReg = { name, contact, password, role: regMode };
+      if (regMode === 'owner') {
+        const bName = document.getElementById('reg-business-name').value.trim();
+        const bAddr = document.getElementById('reg-business-addr').value.trim();
+        const bOpen = document.getElementById('reg-business-open').value;
+        const bClose = document.getElementById('reg-business-close').value;
+        const bTz = document.getElementById('reg-business-tz').value;
+        if (!bName) return showToast('Nama Usaha / Layanan wajib diisi');
+        pendingReg.business = { id: 'biz_' + Date.now(), name: bName, addr: bAddr || '-', hours: `${bOpen} - ${bClose} ${bTz}`, owner: contact };
+      }
+      document.getElementById('otp-target-text').innerHTML = `Masukkan kode OTP untuk <strong>${contact}</strong> (Demo: <strong>1234</strong>)`;
+      openModal('otp-modal');
     }
 
-    function openOwnerFlow() {
-      const s = loadState();
-      switchView(s.ownerRegistered ? 'owner' : 'owner-register');
+    function verifyOTP() {
+      if (document.getElementById('otp-input').value.trim() !== '1234') {
+        return showToast('Kode OTP salah! Gunakan 1234');
+      }
+      users.push({ name: pendingReg.name, contact: pendingReg.contact, password: pendingReg.password, role: pendingReg.role });
+      if (pendingReg.business) {
+        places.push(pendingReg.business);
+        currentBiz = pendingReg.business;
+      }
+      saveData();
+      currentUser = pendingReg;
+      closeModal('otp-modal');
+      showToast('Pendaftaran berhasil!');
+      enterDashboard(pendingReg.role);
     }
 
-    function openTicketOrQueue() {
-      const s = loadState();
-      switchView(s.myTicket ? 'ticket' : 'search');
+    function handleLogin() {
+      const contact = norm(document.getElementById('login-contact').value);
+      const password = document.getElementById('login-password').value;
+      const found = users.find(u => norm(u.contact) === contact && u.password === password);
+      if (!found) return showToast('Kontak atau kata sandi salah!');
+      currentUser = found;
+      enterDashboard(loginRole);
     }
 
-    function editUserName() {
-      const s = loadState();
-      const name = prompt('Masukkan nama tampilan Anda:', s.userName);
-      if (name && name.trim()) {
-        s.userName = name.trim();
-        saveState(s);
+    function enterDashboard(role) {
+      currentRole = role;
+      if (role === 'visitor') {
+        document.getElementById('visitor-greeting').textContent = `Halo, ${currentUser.name}`;
+        renderPlaces();
+        showScreen('screen-visitor');
+      } else {
+        const myBiz = places.find(p => norm(p.owner) === norm(currentUser.contact)) || places[0];
+        currentBiz = myBiz;
+        document.getElementById('owner-biz-name').textContent = myBiz.name;
+        document.getElementById('owner-biz-hours').textContent = myBiz.hours;
+        renderOwnerQueues();
+        showScreen('screen-owner');
       }
     }
 
-    function completeOwnerRegister() {
-      const s = loadState();
-      s.businessName = document.getElementById('reg-biz-name').value.trim() || 'Barbershop Bonang';
-      s.businessTagline = document.getElementById('reg-biz-tag').value.trim() || 'Pangkas & Perawatan Rambut';
-      s.ownerRegistered = true;
-      s.activeView = 'owner';
-      saveState(s);
+    function logout() {
+      currentUser = null;
+      showScreen('screen-1');
     }
 
-    function setQueueMode(mode) {
-      const s = loadState();
-      s.queueMode = mode; // 'active', 'break', atau 'inactive'
-      saveState(s);
+    // ===== VISITOR =====
+    function renderPlaces() {
+      const q = norm(document.getElementById('search-place').value);
+      const list = document.getElementById('places-list');
+      const filtered = places.filter(p => norm(p.name).includes(q));
+      list.innerHTML = filtered.map(p => `
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex flex-col justify-between gap-3">
+          <div>
+            <h4 class="font-extrabold text-blue-950">${p.name}</h4>
+            <p class="text-xs text-slate-500 mt-0.5">${p.addr}</p>
+            <p class="text-xs text-sky-600 font-semibold mt-1">🕒 ${p.hours}</p>
+          </div>
+          <button onclick="takeQueue('${p.id}')" class="w-full py-2.5 rounded-xl brand-gradient text-white text-xs font-bold shadow">Ambil Antrean</button>
+        </div>
+      `).join('');
     }
 
-    function saveQuota() {
-      const val = parseInt(document.getElementById('owner-quota-input').value, 10);
-      if (!isNaN(val) && val >= 1) {
-        const s = loadState();
-        s.maxQuota = val;
-        saveState(s);
-        alert('Batas kuota diperbarui menjadi ' + val);
+    function takeQueue(bizId) {
+      const biz = places.find(p => p.id === bizId);
+      const count = queues.filter(x => x.bizId === bizId).length + 1;
+      const num = 'A' + String(count).padStart(3, '0');
+      const ticket = { id: 'q_' + Date.now(), bizId, num, name: currentUser.name, status: 'Menunggu' };
+      queues.push(ticket);
+      saveData();
+      document.getElementById('visitor-active-ticket').classList.remove('hidden');
+      document.getElementById('vt-number').textContent = num;
+      document.getElementById('vt-place').textContent = biz.name;
+      document.getElementById('vt-status').textContent = 'Menunggu';
+      showToast(`Nomor antrean kamu: ${num}`);
+    }
+
+    // ===== OWNER =====
+    function openManualModal() {
+      document.getElementById('manual-name-input').value = '';
+      openModal('manual-modal');
+    }
+
+    function addManualQueue() {
+      const rawName = document.getElementById('manual-name-input').value.trim();
+      const count = queues.filter(x => x.bizId === currentBiz.id).length + 1;
+      const num = 'A' + String(count).padStart(3, '0');
+      queues.push({ id: 'q_' + Date.now(), bizId: currentBiz.id, num, name: rawName || 'Tamu Langsung', status: 'Menunggu' });
+      saveData();
+      closeModal('manual-modal');
+      renderOwnerQueues();
+      showToast(`Antrean ${num} ditambahkan`);
+    }
+
+    function getBizQueues() { return queues.filter(x => x.bizId === currentBiz.id); }
+
+    function renderOwnerQueues() {
+      const list = getBizQueues();
+      const active = list.find(x => x.status === 'Dipanggil');
+      document.getElementById('current-number').textContent = active ? active.num : '---';
+      document.getElementById('current-name').textContent = active ? active.name : 'Belum ada antrean dipanggil';
+
+      const wrap = document.getElementById('owner-queue-list');
+      if (!list.length) {
+        wrap.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-sm text-slate-400">Belum ada antrean hari ini.</div>`;
+        return;
       }
-    }
-
-    function takeTicket() {
-      const s = loadState();
-      const isFull = s.lastIssued >= s.maxQuota;
-      if (s.queueMode === 'break') return alert('Usaha sedang istirahat. Silakan coba lagi nanti.');
-      if (s.queueMode === 'inactive') return alert('Antrean sedang dinonaktifkan oleh pemilik usaha.');
-      if (isFull) return alert('Maaf, kuota antrean hari ini sudah penuh.');
-
-      s.lastIssued += 1;
-      s.queue.push({ num: s.lastIssued, name: s.userName });
-      s.myTicket = s.lastIssued;
-      s.activeView = 'ticket';
-      saveState(s);
-    }
-
-    function cancelMyTicket() {
-      if (!confirm('Yakin ingin membatalkan nomor antrean Anda?')) return;
-      const s = loadState();
-      s.queue = s.queue.filter(item => item.num !== s.myTicket);
-      s.myTicket = null;
-      s.activeView = 'home';
-      saveState(s);
+      wrap.innerHTML = list.map(item => `
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="font-extrabold text-blue-950 text-base">${item.num}</span>
+            <span class="text-sm text-slate-600 ml-2">${item.name}</span>
+            <span class="ml-2 text-[11px] px-2 py-0.5 rounded-full font-bold ${item.status === 'Dipanggil' ? 'bg-sky-100 text-sky-700' : item.status === 'Dibatalkan' ? 'bg-rose-100 text-rose-600' : 'bg-slate-100 text-slate-600'}">${item.status}</span>
+          </div>
+          <div class="flex gap-1.5">
+            <button onclick="setQueueStatus('${item.id}', 'Dipanggil')" class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold">🔁 Panggil</button>
+            <button onclick="setQueueStatus('${item.id}', 'Dibatalkan')" class="px-3 py-1.5 rounded-lg bg-rose-100 text-rose-700 text-xs font-bold">✕ Batal</button>
+          </div>
+        </div>
+      `).join('');
     }
 
     function callNext() {
-      const s = loadState();
-      if (s.queue.length === 0) return alert('Tidak ada antrean yang menunggu.');
-      const next = s.queue.shift();
-      s.currentCall = next.num;
-      saveState(s);
+      const list = getBizQueues();
+      list.forEach(x => { if (x.status === 'Dipanggil') x.status = 'Selesai'; });
+      const next = list.find(x => x.status === 'Menunggu');
+      if (!next) return showToast('Tidak ada antrean menunggu');
+      next.status = 'Dipanggil';
+      saveData();
+      renderOwnerQueues();
+      showToast(`Memanggil ${next.num}`);
     }
 
-    function repeatCall() {
-      const s = loadState();
-      alert('Memanggil ulang nomor ' + fmt(s.currentCall));
+    function recallCurrent() {
+      const active = getBizQueues().find(x => x.status === 'Dipanggil');
+      if (!active) return showToast('Belum ada antrean sedang dipanggil');
+      showToast(`Memanggil ulang ${active.num} - ${active.name}`);
     }
 
-    function resetQueue() {
-      if (!confirm('Reset semua antrean hari ini?')) return;
-      const s = loadState();
-      s.lastIssued = 0;
-      s.currentCall = 0;
-      s.queue = [];
-      s.myTicket = null;
-      saveState(s);
+    function cancelCurrent() {
+      const active = getBizQueues().find(x => x.status === 'Dipanggil');
+      if (!active) return showToast('Tidak ada antrean sedang dipanggil');
+      active.status = 'Dibatalkan';
+      saveData();
+      renderOwnerQueues();
+      showToast(`Antrean ${active.num} dibatalkan`);
     }
 
-    function handleLogoUpload(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        const s = loadState();
-        s.logoUrl = ev.target.result;
-        saveState(s);
-      };
-      reader.readAsDataURL(file);
+    function setQueueStatus(id, status) {
+      const list = getBizQueues();
+      if (status === 'Dipanggil') list.forEach(x => { if (x.status === 'Dipanggil') x.status = 'Menunggu'; });
+      const target = list.find(x => x.id === id);
+      if (target) target.status = status;
+      saveData();
+      renderOwnerQueues();
     }
 
-    function saveBranding() {
-      const s = loadState();
-      s.businessName = document.getElementById('brand-name-input').value.trim() || DEFAULT_STATE.businessName;
-      s.businessTagline = document.getElementById('brand-tag-input').value.trim() || DEFAULT_STATE.businessTagline;
-      saveState(s);
-      alert('Branding usaha berhasil disimpan!');
+    // ===== QR CODE =====
+    function openQRModal() {
+      document.getElementById('qr-biz-title').textContent = currentBiz.name;
+      const box = document.getElementById('qrcode-container');
+      box.innerHTML = '';
+      new QRCode(box, { text: `https://antrian.com/q/${currentBiz.id}`, width: 180, height: 180 });
+      openModal('qr-modal');
     }
 
-    function resetBranding() {
-      const s = loadState();
-      s.businessName = DEFAULT_STATE.businessName;
-      s.businessTagline = DEFAULT_STATE.businessTagline;
-      s.logoUrl = '';
-      document.getElementById('brand-logo-file').value = '';
-      saveState(s);
+    function downloadQR() {
+      const canvas = document.querySelector('#qrcode-container canvas');
+      if (!canvas) return showToast('QR belum siap');
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png');
+      a.download = `QR-${currentBiz.name.replace(/\s+/g, '-')}.png`;
+      a.click();
     }
 
-    function setLogo(imgId, defId, url) {
-      const img = document.getElementById(imgId);
-      const def = document.getElementById(defId);
-      if (!img || !def) return;
-      if (url) { img.src = url; img.classList.remove('hidden'); def.classList.add('hidden'); }
-      else { img.classList.add('hidden'); def.classList.remove('hidden'); }
+    function printQR() {
+      const canvas = document.querySelector('#qrcode-container canvas');
+      if (!canvas) return showToast('QR belum siap');
+      const win = window.open('', '_blank');
+      win.document.write(`<div style="text-align:center;font-family:sans-serif;padding:40px"><h2>${currentBiz.name}</h2><p>Scan untuk Ambil Antrean</p><img src="${canvas.toDataURL()}" style="width:260px"/><p>${currentBiz.hours}</p></div>`);
+      win.document.close();
+      win.print();
     }
-
-    function renderAll() {
-      const s = loadState();
-      const isFull = s.lastIssued >= s.maxQuota;
-      const remaining = Math.max(0, s.maxQuota - s.lastIssued);
-      const pct = Math.min(100, Math.round((s.lastIssued / s.maxQuota) * 100));
-
-      // Tampilkan halaman terakhir yang tersimpan (tahan refresh)
-      ['home', 'search', 'ticket', 'owner-register', 'owner', 'tv'].forEach(v => {
-        document.getElementById('view-' + v).classList.toggle('hidden', s.activeView !== v);
-      });
-
-      // Sinkronisasi Logo & Nama Usaha
-      ['search', 'ticket', 'owner', 'tv'].forEach(p => {
-        setLogo(p + '-logo-img', p + '-logo-default', s.logoUrl);
-        document.getElementById(p + '-biz-name').textContent = p === 'tv' ? s.businessName.toUpperCase() : s.businessName;
-        document.getElementById(p + '-biz-tag').textContent = s.businessTagline;
-      });
-      document.getElementById('user-greeting-name').textContent = s.userName;
-      document.getElementById('my-ticket-owner').textContent = s.userName;
-
-      // Label Status 3 Mode
-      let statusLabel = '● Buka', badgeClass = 'bg-emerald-100 text-emerald-700', dotClass = 'bg-emerald-400', alertMsg = '';
-      if (s.queueMode === 'break') {
-        statusLabel = '☕ Istirahat'; badgeClass = 'bg-amber-100 text-amber-800'; dotClass = 'bg-amber-400';
-        alertMsg = '☕ Usaha sedang istirahat. Pengambilan antrean ditutup sementara.';
-      } else if (s.queueMode === 'inactive') {
-        statusLabel = '⛔ Nonaktif'; badgeClass = 'bg-red-100 text-red-700'; dotClass = 'bg-red-400';
-        alertMsg = '⛔ Antrean sedang dinonaktifkan oleh pemilik usaha.';
-      } else if (isFull) {
-        statusLabel = '● Penuh'; badgeClass = 'bg-red-100 text-red-700'; dotClass = 'bg-red-400';
-        alertMsg = '🔒 Kuota antrean hari ini sudah penuh (' + s.maxQuota + '/' + s.maxQuota + ').';
-      }
-
-      // Beranda
-      document.getElementById('home-status-dot').className = 'w-2.5 h-2.5 rounded-full ' + dotClass;
-      document.getElementById('home-status-text').textContent = s.queueMode === 'active' && !isFull
-        ? 'Terhubung ke Sistem • Antrean Buka'
-        : statusLabel.replace(/[●☕⛔]\s*/, '') + ' • Tidak Menerima Antrean';
-      document.getElementById('home-current-call').textContent = fmt(s.currentCall);
-      document.getElementById('home-remaining').textContent = remaining;
-      document.getElementById('home-owner-badge').textContent = statusLabel;
-      document.getElementById('home-owner-badge').className = 'px-2.5 py-1 rounded-lg ' + badgeClass;
-      document.getElementById('home-owner-quota').textContent = s.lastIssued + ' / ' + s.maxQuota;
-
-      // Halaman Cari Usaha (Kunci Tombol Otomatis)
-      document.getElementById('search-status-pill').textContent = statusLabel;
-      document.getElementById('search-status-pill').className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold shrink-0 ' + badgeClass;
-      document.getElementById('search-call').textContent = fmt(s.currentCall);
-      document.getElementById('search-quota').textContent = remaining + ' / ' + s.maxQuota;
-
-      const btnTake = document.getElementById('btn-take-queue');
-      const alertBox = document.getElementById('search-alert');
-      if (s.queueMode !== 'active' || isFull) {
-        btnTake.disabled = true;
-        btnTake.textContent = s.queueMode === 'break' ? '☕ Sedang Istirahat' : (s.queueMode === 'inactive' ? '⛔ Antrean Nonaktif' : '🔒 Kuota Penuh');
-        alertBox.textContent = alertMsg;
-        alertBox.className = 'text-[11px] font-semibold p-2.5 rounded-xl text-center ' + (s.queueMode === 'break' ? 'bg-amber-50 text-amber-800 border border-amber-200' : 'bg-red-50 text-red-700 border border-red-200');
-        alertBox.classList.remove('hidden');
-      } else {
-        btnTake.disabled = false;
-        btnTake.textContent = '🎟️ Ambil Antrean';
-        alertBox.classList.add('hidden');
-      }
-
-      // Halaman Tiket
-      document.getElementById('ticket-biz-status').textContent = statusLabel;
-      document.getElementById('ticket-biz-status').className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold ' + badgeClass;
-      document.getElementById('ticket-no-data').classList.toggle('hidden', !!s.myTicket);
-      document.getElementById('ticket-active-box').classList.toggle('hidden', !s.myTicket);
-      document.getElementById('btn-cancel-ticket').classList.toggle('hidden', !s.myTicket);
-      if (s.myTicket) {
-        document.getElementById('my-ticket-num').textContent = fmt(s.myTicket);
-        document.getElementById('ticket-current-call').textContent = fmt(s.currentCall);
-        const diff = s.myTicket - s.currentCall;
-        document.getElementById('ticket-est').textContent = diff > 0 ? `±${diff * 10} Menit` : 'Sekarang';
-        const badge = document.getElementById('my-ticket-badge');
-        if (s.myTicket === s.currentCall) { badge.textContent = '🔊 Giliran Anda!'; badge.className = 'mt-2.5 inline-block px-3.5 py-1 rounded-full bg-emerald-400 text-slate-900 text-[11px] font-bold'; }
-        else if (s.myTicket < s.currentCall) { badge.textContent = '✓ Sudah Dipanggil'; badge.className = 'mt-2.5 inline-block px-3.5 py-1 rounded-full bg-white/25 text-white text-[11px] font-bold'; }
-        else { badge.textContent = '⏱ Menunggu Giliran'; badge.className = 'mt-2.5 inline-block px-3.5 py-1 rounded-full bg-amber-300 text-slate-900 text-[11px] font-bold'; }
-      }
-      document.getElementById('ticket-quota-text').textContent = remaining + ' / ' + s.maxQuota;
-      document.getElementById('ticket-quota-bar').style.width = pct + '%';
-
-      // Panel Kontrol Owner
-      document.getElementById('owner-status-pill').textContent = statusLabel;
-      document.getElementById('owner-status-pill').className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold ' + badgeClass;
-      document.getElementById('mode-btn-active').className = s.queueMode === 'active' ? 'py-2.5 px-2 rounded-xl text-xs font-bold border bg-emerald-600 text-white border-emerald-600 shadow' : 'py-2.5 px-2 rounded-xl text-xs font-bold border bg-white text-slate-600 border-slate-200';
-      document.getElementById('mode-btn-break').className = s.queueMode === 'break' ? 'py-2.5 px-2 rounded-xl text-xs font-bold border bg-amber-500 text-white border-amber-500 shadow' : 'py-2.5 px-2 rounded-xl text-xs font-bold border bg-white text-slate-600 border-slate-200';
-      document.getElementById('mode-btn-inactive').className = s.queueMode === 'inactive' ? 'py-2.5 px-2 rounded-xl text-xs font-bold border bg-red-600 text-white border-red-600 shadow' : 'py-2.5 px-2 rounded-xl text-xs font-bold border bg-white text-slate-600 border-slate-200';
-
-      document.getElementById('owner-current-call').textContent = fmt(s.currentCall);
-      document.getElementById('owner-waiting-count').textContent = s.queue.length;
-      document.getElementById('owner-remaining-count').textContent = remaining;
-      document.getElementById('owner-quota-bar').style.width = pct + '%';
-      document.getElementById('owner-quota-input').value = s.maxQuota;
-      document.getElementById('brand-name-input').value = s.businessName;
-      document.getElementById('brand-tag-input').value = s.businessTagline;
-
-      const qList = document.getElementById('owner-queue-list');
-      qList.innerHTML = s.queue.length === 0
-        ? '<p class="text-center text-slate-400 py-2">Belum ada antrean menunggu</p>'
-        : s.queue.map(i => `<div class="flex justify-between items-center bg-slate-50 px-3 py-2 rounded-xl border border-slate-100"><span class="font-bold text-slate-800">${fmt(i.num)} • ${i.name}</span><span class="text-[10px] font-bold text-amber-600">Menunggu</span></div>`).join('');
-
-      // Layar TV
-      document.getElementById('tv-current-call').textContent = fmt(s.currentCall);
-      const tvBanner = document.getElementById('tv-status-banner');
-      tvBanner.textContent = s.queueMode === 'break' ? '☕ Usaha Sedang Istirahat Sementara' : (s.queueMode === 'inactive' ? '⛔ Layanan Antrean Ditutup' : '👉 Silakan Menuju Loket / Kursi Pangkas');
-      document.getElementById('tv-next-list').innerHTML = s.queue.length === 0
-        ? '<div class="bg-white/5 rounded-xl p-2.5 text-center text-blue-200">Belum ada antrean berikutnya</div>'
-        : s.queue.slice(0, 4).map((i, idx) => `<div class="flex justify-between bg-white/10 rounded-xl px-3 py-2"><span><b>${fmt(i.num)}</b> • ${i.name}</span><span class="text-[10px] px-2 py-0.5 rounded bg-white/15">${idx === 0 ? 'Persilakan Bersiap' : 'Menunggu'}</span></div>`).join('');
-    }
-
-    window.addEventListener('storage', renderAll);
-    renderAll();
   </script>
 </body>
 </html>
