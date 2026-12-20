@@ -4,231 +4,140 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ANTRIAN.COM - Budayakan Antri Jadi Lebih Asik!</title>
-
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#172554">
-
+<meta name="theme-color" content="#1d4ed8">
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  body {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    background-color: #f8fafc;
-  }
-  .antriin-header-grad {
-    background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 55%, #06b6d4 100%);
-  }
-  .ribbon-blue {
-    position: absolute; top: 14px; right: -34px; width: 118px; height: 24px;
-    background: #172554; transform: rotate(45deg);
-    box-shadow: 0 2px 6px rgba(23, 37, 84, 0.25);
-  }
-  .tiket-notch { position: relative; }
-  .tiket-notch::before, .tiket-notch::after {
-    content: ''; position: absolute; bottom: -12px; width: 24px; height: 24px;
-    background: #f1f5f9; border-radius: 9999px; z-index: 10;
-  }
-  .tiket-notch::before { left: -12px; }
-  .tiket-notch::after { right: -12px; }
+  body { font-family: 'Plus Jakarta Sans', sans-serif; background: linear-gradient(180deg, #1d4ed8 0%, #2563eb 45%, #38bdf8 100%); min-height: 100vh; }
+  .role-card.active-visitor { border-color: #2563eb; background: #eff6ff; }
+  .role-card.active-owner { border-color: #16a34a; background: #f0fdf4; }
   .tabular-nums { font-variant-numeric: tabular-nums; }
 </style>
 </head>
+<body class="text-slate-800 min-h-screen flex flex-col items-center justify-center p-3 sm:p-6">
 
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
-
-<header id="header-utama" class="antriin-header-grad text-white pt-10 pb-16 px-5 rounded-b-[2rem] shadow-sm">
-  <div class="max-w-md mx-auto text-center">
-    <div class="inline-block bg-white rounded-2xl p-2 shadow-md">
-      <img src="1000790245_2.png" alt="ANTRIAN.COM" class="w-24 h-24 mx-auto rounded-xl object-cover"
-        onerror="this.onerror=null; this.src='logo-antrian.png'; this.className='w-48 max-w-full h-auto mx-auto object-contain';">
-    </div>
-    <p class="text-white text-sm mt-2.5 font-bold">Budayakan Antri Jadi Lebih Asik!</p>
-    <p class="text-blue-100 text-xs mt-1 font-medium">Mudah, Aman, dan Terpercaya.</p>
-    <div class="mt-4 inline-flex items-center gap-2 bg-white/15 border border-white/25 text-white text-xs font-semibold px-4 py-1.5 rounded-full">
-      <span id="dot-koneksi" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-      <span id="status-koneksi">Terhubung ke Sistem</span>
-    </div>
-  </div>
-</header>
-
-<header id="header-tiket" class="hidden bg-white pt-7 pb-3 px-5 border-b border-slate-100">
-  <div class="max-w-md mx-auto text-center">
-    <img src="1000790245_2.png" alt="ANTRIAN.COM" class="w-16 h-16 mx-auto rounded-xl object-cover"
-      onerror="this.onerror=null; this.src='logo-antrian.png'; this.className='w-40 max-w-full h-auto mx-auto object-contain';">
-    <p class="text-xs text-slate-500 mt-1">Budayakan Antri Jadi Lebih Asik!</p>
-    <div class="mt-1.5 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600">
-      <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Terhubung
-    </div>
-  </div>
-</header>
-
-<main id="main-mobile" class="max-w-md w-full mx-auto px-4 -mt-8 flex-1 space-y-4 pb-6">
-
-  <div id="menu-awal" class="space-y-4">
-    <div class="relative overflow-hidden bg-white rounded-3xl p-6 shadow-sm border border-slate-200/90 text-center space-y-3">
-      <div class="ribbon-blue" aria-hidden="true"></div>
-      <div class="w-12 h-12 mx-auto rounded-2xl bg-blue-50 text-blue-700 flex items-center justify-center">
-        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-          <circle cx="9" cy="7" r="4"/>
-          <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
-          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-        </svg>
+<div id="app-shell" class="w-full max-w-md bg-white/95 rounded-[2rem] shadow-2xl overflow-hidden border border-white/40">
+  <section id="screen-landing" class="bg-gradient-to-b from-blue-600 via-sky-500 to-cyan-400 text-white p-6 min-h-[640px] flex flex-col justify-between">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-2 bg-white/15 px-3 py-1.5 rounded-xl">
+        <img src="1000790245_2.png" alt="Logo" class="w-7 h-7 rounded-lg object-cover bg-white" onerror="this.onerror=null;this.src='logo-antrian.png';">
+        <span class="font-extrabold text-sm tracking-tight">ANTRIAN<span class="text-cyan-200">.COM</span></span>
       </div>
-      <h2 class="text-xl font-extrabold text-slate-900">Pengguna Antrean</h2>
-      <p class="text-xs text-slate-500 leading-relaxed px-2">
-        Masuk akun dulu, lalu ambil nomor antrean &amp; cek status real-time.
-      </p>
-      <button id="btn-pengguna-antrean" type="button"
-        class="w-full bg-blue-950 hover:bg-blue-900 active:scale-[0.99] text-white font-bold py-3.5 px-5 rounded-xl transition cursor-pointer">
-        Mulai Antre &amp; Cek Tiket →
-      </button>
+      <button id="btn-top-login" type="button" class="bg-slate-900/90 hover:bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-xl cursor-pointer">Masuk</button>
     </div>
 
-    <div class="relative overflow-hidden bg-blue-50 rounded-3xl p-6 shadow-sm border border-blue-200/90 text-center space-y-3">
-      <div class="ribbon-blue" aria-hidden="true"></div>
-      <div class="w-12 h-12 mx-auto rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center">
-        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-          <polyline points="9 22 9 12 15 12 15 22"/>
-        </svg>
+    <div class="text-center space-y-3 my-4">
+      <div class="w-36 h-36 mx-auto rounded-3xl bg-gradient-to-br from-blue-700 to-cyan-400 p-2 shadow-xl border-2 border-white/50 flex items-center justify-center">
+        <img src="1000790245_2.png" alt="ANTRIAN.COM" class="w-full h-full object-cover rounded-2xl" onerror="this.onerror=null;this.src='logo-antrian.png';">
       </div>
-      <h2 class="text-xl font-extrabold text-slate-900">Login Usaha / Layanan</h2>
-      <p class="text-xs text-slate-600 leading-relaxed px-2">
-        Kelola antrean usaha / layanan, tambah manual, QR Code, panggil pelanggan, dan layar TV.
-      </p>
-      <button id="btn-menu-owner" type="button"
-        class="w-full bg-blue-950 hover:bg-blue-900 active:scale-[0.99] text-white font-bold py-3.5 px-5 rounded-xl transition cursor-pointer">
-        Masuk sebagai Usaha / Layanan
-      </button>
+      <h1 class="text-3xl font-extrabold tracking-tight">ANTRIAN<span class="text-cyan-200">.COM</span></h1>
+      <p class="text-sm font-semibold text-white/95">Budayakan Antri Jadi Lebih Asik!</p>
+      <div class="inline-block bg-white/20 border border-white/30 text-xs font-semibold px-4 py-1.5 rounded-full">
+        Mudah, Aman, dan Terpercaya.
+      </div>
     </div>
-  </div>
 
-  <section id="section-akun-pengguna" class="hidden bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-3">
-    <div class="flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <button id="btn-kembali-dari-pengguna" type="button" aria-label="Kembali"
-          class="w-8 h-8 rounded-full flex items-center justify-center text-slate-700 hover:bg-slate-100 text-lg font-bold cursor-pointer">
-          ←
+    <div class="space-y-3">
+      <button id="btn-go-reg-visitor" type="button" class="w-full bg-white text-slate-900 font-extrabold py-3.5 rounded-2xl shadow-lg text-sm cursor-pointer">
+        Daftar Pengunjung
+      </button>
+      <button id="btn-go-reg-owner" type="button" class="w-full bg-slate-900 text-white font-extrabold py-3.5 rounded-2xl shadow-lg text-sm cursor-pointer">
+        Daftarkan Usaha / Layanan
+      </button>
+      <p class="text-center text-xs text-white/90 pt-1">
+        Sudah punya akun? <button id="btn-link-login" type="button" class="underline font-bold cursor-pointer">Masuk di sini</button>
+      </p>
+    </div>
+  </section>
+  <section id="screen-login" class="hidden p-6 space-y-4 bg-white">
+    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+      <button id="btn-back-login" type="button" class="text-xs font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg cursor-pointer">← Kembali</button>
+      <span class="text-xs font-extrabold text-blue-700">ANTRIAN.COM</span>
+    </div>
+    <div>
+      <h2 class="text-2xl font-extrabold text-slate-900">Selamat Datang Kembali</h2>
+      <p class="text-xs text-slate-500 mt-0.5">Masuk menggunakan Email atau No. WhatsApp terdaftar.</p>
+    </div>
+
+    <div class="space-y-1.5">
+      <p class="text-xs font-bold text-slate-700">Masuk Sebagai</p>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="role-card-visitor" type="button" class="role-card active-visitor border-2 rounded-2xl p-3 text-left transition cursor-pointer">
+          <p class="text-sm font-extrabold text-blue-700">Pelanggan</p>
+          <p class="text-[11px] text-slate-500">Ambil antrean</p>
         </button>
-        <h2 id="judul-akun-pengguna" class="text-lg font-bold text-slate-900">Masuk Akun Pengguna</h2>
+        <button id="role-card-owner" type="button" class="role-card border-2 border-slate-200 rounded-2xl p-3 text-left transition cursor-pointer">
+          <p class="text-sm font-extrabold text-slate-800">Usaha / Layanan</p>
+          <p class="text-[11px] text-slate-500">Kelola loket</p>
+        </button>
       </div>
-      <button id="btn-toggle-daftar-pengguna" type="button" class="text-xs font-semibold text-blue-700 hover:underline cursor-pointer">
-        Belum punya akun? Daftar
-      </button>
     </div>
-    <p id="info-sesi-pengguna" class="hidden text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3.5 py-2.5"></p>
-    <p id="hint-wajib-akun" class="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2.5">
-      Masuk atau daftar akun pengguna terlebih dahulu untuk memilih usaha / layanan dan mengambil antrean.
-    </p>
-    <input id="pengguna-nama" type="text" placeholder="Nama Lengkap" class="hidden w-full px-4 py-3 rounded-xl border border-slate-200 text-sm">
-    <input id="pengguna-email" type="email" placeholder="Email Pengguna" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm">
-    <input id="pengguna-password" type="password" placeholder="Password (min. 6 karakter)" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm">
-    <button id="btn-submit-akun-pengguna" type="button" class="w-full bg-blue-950 hover:bg-blue-900 text-white font-semibold py-3.5 px-5 rounded-xl transition cursor-pointer">
-      Masuk Pengguna
-    </button>
-    <p id="hasil-akun-pengguna" class="text-sm text-slate-600 pt-1"></p>
+
+    <div class="space-y-3">
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">Email / No. WhatsApp</label>
+        <input id="login-identifier" type="text" placeholder="contoh@email.com atau 0812..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+        <input id="login-password" type="password" placeholder="Masukkan password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+      </div>
+      <button id="btn-submit-login" type="button" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-2xl text-sm cursor-pointer">Masuk ke Akun</button>
+      <p id="login-feedback" class="text-xs text-rose-600 min-h-[1rem]"></p>
+    </div>
+    <p class="text-center text-xs text-slate-500">Belum punya akun? <button id="btn-login-to-reg" type="button" class="text-blue-600 font-bold cursor-pointer">Daftar sekarang</button></p>
   </section>
 
-  <div id="daftar-usaha" class="space-y-4"></div>
-
-  <section id="section-login-owner" class="hidden bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-3">
-    <div class="flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <button id="btn-kembali-dari-login" type="button" aria-label="Kembali"
-          class="w-8 h-8 rounded-full flex items-center justify-center text-slate-700 hover:bg-slate-100 text-lg font-bold cursor-pointer">
-          ←
-        </button>
-        <h2 id="judul-akun-owner" class="text-lg font-bold text-slate-900">Login Usaha / Layanan</h2>
+  <section id="screen-register" class="hidden p-6 space-y-3.5 bg-white max-h-[85vh] overflow-y-auto">
+    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+      <button id="btn-back-reg" type="button" class="text-xs font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg cursor-pointer">← Kembali</button>
+      <span class="text-xs font-extrabold text-blue-700">ANTRIAN.COM</span>
+    </div>
+    <div class="flex items-start justify-between gap-2">
+      <div>
+        <h2 id="reg-heading" class="text-xl font-extrabold text-slate-900">Daftar Pengunjung</h2>
+        <p id="reg-sub" class="text-xs text-slate-500">Buat akun untuk mulai mengambil nomor antrean.</p>
       </div>
-      <button id="btn-toggle-daftar-owner" type="button" class="text-xs font-semibold text-blue-700 hover:underline cursor-pointer">
-        Buat Akun Usaha / Layanan
-      </button>
+      <span id="badge-free-trial" class="hidden text-[11px] font-bold bg-emerald-100 text-emerald-700 px-2.5 py-1 rounded-full shrink-0">Gratis 1 Bulan</span>
     </div>
-    <input id="owner-email" type="email" placeholder="Email Usaha / Layanan" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm">
-    <input id="owner-password" type="password" placeholder="Password (min. 6 karakter)" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm">
-    <button id="btn-login-owner" type="button" class="w-full bg-blue-950 hover:bg-blue-900 text-white font-semibold py-3.5 px-5 rounded-xl transition cursor-pointer">
-      Masuk sebagai Usaha / Layanan
-    </button>
-    <p id="hasil-login" class="text-sm text-slate-600 pt-1"></p>
-  </section>
 
-  <div id="area-dashboard" class="space-y-4"></div>
-</main>
-
-<div id="modal-manual" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
-  <div class="bg-white rounded-2xl p-5 w-full max-w-sm space-y-3 shadow-xl">
-    <h3 class="text-base font-extrabold text-slate-900">Tambah Antrean Manual</h3>
-    <input id="manual-nama" type="text" placeholder="Nama pengunjung (default: Tamu Langsung)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
-    <input id="manual-hp" type="tel" placeholder="No. HP (opsional)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
-    <div class="flex gap-2 pt-1">
-      <button id="btn-batal-manual" type="button" class="flex-1 bg-slate-100 text-slate-700 font-bold text-xs py-2.5 rounded-xl cursor-pointer">Batal</button>
-      <button id="btn-simpan-manual" type="button" class="flex-1 bg-blue-950 text-white font-bold text-xs py-2.5 rounded-xl cursor-pointer">Tambahkan</button>
+    <div id="owner-extra-fields" class="hidden space-y-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+      <p class="text-xs font-extrabold text-slate-800">Data Tempat Usaha / Layanan</p>
+      <input id="biz-name" type="text" placeholder="Nama Usaha / Layanan" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm">
+      <input id="biz-category" type="text" placeholder="Kategori (Kesehatan / Klinik / Barbershop)" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm">
+      <input id="biz-address" type="text" placeholder="Lokasi / Alamat Usaha / Layanan" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm">
+      <div class="grid grid-cols-[1fr_1fr_0.8fr] gap-2">
+        <input id="biz-open" type="time" value="08:00" class="px-2 py-2 rounded-xl border border-slate-200 bg-white text-xs tabular-nums">
+        <input id="biz-close" type="time" value="20:00" class="px-2 py-2 rounded-xl border border-slate-200 bg-white text-xs tabular-nums">
+        <select id="biz-tz" class="px-1.5 py-2 rounded-xl border border-slate-200 bg-white text-xs"><option>WIB</option><option>WITA</option><option>WIT</option></select>
+      </div>
+      <input id="biz-quota" type="number" value="50" min="1" placeholder="Maks. Order / Antrean per Hari" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm">
+      <input id="biz-maps" type="url" placeholder="Link Google Maps (Optional)" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm">
     </div>
-  </div>
-</div>
 
-<div id="modal-qr" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
-  <div class="bg-white rounded-2xl p-5 w-full max-w-sm text-center space-y-3 shadow-xl">
-    <h3 id="qr-judul" class="text-base font-extrabold text-slate-900">QR Code Usaha / Layanan</h3>
-    <p class="text-xs text-slate-500">Scan di lokasi agar pelanggan langsung ambil antrean</p>
-    <div id="qr-box" class="flex justify-center p-3 bg-slate-50 rounded-xl border border-slate-200"></div>
+    <input id="reg-name" type="text" placeholder="Nama Lengkap" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
     <div class="grid grid-cols-2 gap-2">
-      <button id="btn-unduh-qr" type="button" class="bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs py-2.5 rounded-xl cursor-pointer">Unduh PNG</button>
-      <button id="btn-print-qr" type="button" class="bg-blue-950 hover:bg-blue-900 text-white font-bold text-xs py-2.5 rounded-xl cursor-pointer">Print QR</button>
+      <button id="reg-method-wa" type="button" class="py-2 rounded-xl border-2 border-blue-600 bg-blue-50 text-blue-700 text-xs font-bold cursor-pointer">WhatsApp</button>
+      <button id="reg-method-email" type="button" class="py-2 rounded-xl border border-slate-200 text-slate-600 text-xs font-bold cursor-pointer">Email</button>
     </div>
-    <button id="btn-tutup-qr" type="button" class="w-full bg-slate-100 text-slate-700 font-bold text-xs py-2.5 rounded-xl cursor-pointer">Tutup</button>
-  </div>
+    <input id="reg-contact" type="text" placeholder="081234567890 atau email@contoh.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+    <input id="reg-password" type="password" placeholder="Minimal 6 karakter" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+    <button id="btn-submit-reg" type="button" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-2xl text-sm cursor-pointer">Daftar &amp; Verifikasi OTP</button>
+    <p id="reg-feedback" class="text-xs text-rose-600 min-h-[1rem]"></p>
+  </section>
+  <section id="screen-app" class="hidden p-5 space-y-4 bg-white max-h-[85vh] overflow-y-auto">
+    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+      <div>
+        <h2 id="app-title" class="text-base font-extrabold text-slate-900">Dashboard</h2>
+        <p id="app-subtitle" class="text-xs text-slate-500">-</p>
+      </div>
+      <button id="btn-logout-app" type="button" class="text-xs font-bold text-rose-600 bg-rose-50 px-3 py-1.5 rounded-lg cursor-pointer">Keluar</button>
+    </div>
+    <div id="app-body" class="space-y-3"></div>
+  </section>
 </div>
-
-<section id="layar-tv" class="hidden fixed inset-0 z-50 bg-slate-100 flex flex-col">
-  <div class="bg-blue-950 text-white px-6 py-4 flex items-center justify-between shadow-md">
-    <div class="flex items-center gap-2">
-      <div class="bg-white rounded-xl px-2 py-1">
-        <img src="1000790245_2.png" alt="ANTRIAN.COM" class="w-10 h-10 object-cover rounded-lg"
-          onerror="this.onerror=null; this.src='logo-antrian.png'; this.className='w-32 h-auto object-contain';">
-      </div>
-      <span class="text-xs bg-emerald-500 px-2 py-1 rounded-full font-bold">LIVE</span>
-    </div>
-    <div id="tv-jam" class="text-sm sm:text-lg font-bold tabular-nums"></div>
-    <div class="text-right">
-      <p id="tv-nama-usaha" class="font-bold text-sm sm:text-base uppercase">ANTRIAN.COM</p>
-      <p class="text-xs text-blue-200">Layar Antrean Utama</p>
-    </div>
-  </div>
-  <div class="flex-1 p-5 grid grid-cols-1 lg:grid-cols-3 gap-5 max-w-7xl w-full mx-auto overflow-hidden">
-    <div class="lg:col-span-2 bg-white rounded-3xl shadow-md border border-slate-200 flex flex-col overflow-hidden">
-      <div class="bg-blue-50 text-blue-950 text-center py-3.5 font-extrabold text-lg border-b border-blue-100">
-        SEDANG DIPANGGIL / NOW CALLING
-      </div>
-      <div class="flex-1 flex flex-col items-center justify-center p-6 text-center">
-        <p class="text-slate-500 font-bold tracking-widest uppercase text-base">NOMOR</p>
-        <div id="tv-nomor-aktif" class="text-[110px] sm:text-[140px] leading-none font-extrabold text-blue-900 my-2 tabular-nums">--</div>
-        <p id="tv-nama-aktif" class="text-2xl sm:text-4xl font-extrabold text-slate-900 uppercase mt-2">BELUM ADA PANGGILAN</p>
-      </div>
-    </div>
-    <div class="bg-white rounded-3xl shadow-md border border-slate-200 flex flex-col overflow-hidden">
-      <div class="bg-slate-900 text-white px-5 py-3.5">
-        <h2 class="text-base font-extrabold">ANTREAN BERIKUTNYA</h2>
-        <p class="text-[11px] text-slate-300">NEXT QUEUES</p>
-      </div>
-      <div id="tv-daftar-berikutnya" class="flex-1 p-4 space-y-2.5 overflow-y-auto"></div>
-      <div class="bg-slate-50 border-t border-slate-200 px-5 py-3 flex items-center justify-between">
-        <span id="tv-total-menunggu" class="text-xs font-bold text-slate-700">Total Menunggu: 0 Antrean</span>
-        <button id="btn-tutup-tv" type="button" class="text-xs font-bold bg-slate-200 hover:bg-slate-300 text-slate-800 px-3 py-1.5 rounded-lg cursor-pointer">
-          Tutup Layar TV
-        </button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer id="footer-utama" class="max-w-md mx-auto w-full px-4 py-6 text-center space-y-1">
-  <p class="text-xs text-slate-500 font-medium">Sistem Antrean Digital Terintegrasi</p>
-  <p class="text-[11px] text-slate-400">ANTRIAN.COM © 2026 • Versi 2.1</p>
-</footer>
-
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
@@ -236,330 +145,104 @@ const SUPABASE_URL = "https://ngycofcioezxujoqljoj.supabase.co";
 const SUPABASE_KEY = "sb_publishable_FOufwYBktX8a9okGV7W1AQ_Mf1uZSGi";
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
-const headerUtama = document.getElementById("header-utama");
-const headerTiket = document.getElementById("header-tiket");
-const footerUtama = document.getElementById("footer-utama");
-const menuAwal = document.getElementById("menu-awal");
-const sectionAkunPengguna = document.getElementById("section-akun-pengguna");
-const area = document.getElementById("daftar-usaha");
-const sectionLogin = document.getElementById("section-login-owner");
-const dashboard = document.getElementById("area-dashboard");
-const layarTv = document.getElementById("layar-tv");
+const screens = {
+  landing: document.getElementById("screen-landing"),
+  login: document.getElementById("screen-login"),
+  register: document.getElementById("screen-register"),
+  app: document.getElementById("screen-app")
+};
+let loginRole = "visitor";
+let regRole = "visitor";
+let regMethod = "wa";
 
-const btnPrimaryClass = "w-full bg-blue-950 hover:bg-blue-900 disabled:bg-slate-400 text-white font-semibold py-3 px-4 rounded-xl transition mt-3 cursor-pointer";
-const btnSecondaryClass = "w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-3 px-4 rounded-xl transition mt-2.5 cursor-pointer";
-const btnGreenClass = "w-full bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-400 text-white font-semibold py-3 px-4 rounded-xl transition mt-2.5 cursor-pointer";
-const btnRedClass = "w-full bg-rose-600 hover:bg-rose-700 disabled:bg-slate-400 text-white font-semibold py-3 px-4 rounded-xl transition mt-2.5 cursor-pointer";
-const cardClass = "bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80";
-
-let activeCustomerChannel = null, activeOwnerChannel = null, pollTiketTimer = null;
-let muatAntreanSeq = 0, modeDaftarPengguna = false, modeDaftarOwner = false;
-let timerJamTv = null, usahaAktifOwner = null, layananAktifOwner = [];
-
-const formatNomor = (n) => String(n ?? "--").padStart(2, "0");
-const formatBadgeStatus = (s) => ({
-  waiting: { label: "MENUNGGU GILIRAN", cls: "bg-blue-50 text-blue-700 border-blue-200", dot: "bg-blue-600" },
-  called: { label: "GILIRAN ANDA", cls: "bg-emerald-50 text-emerald-700 border-emerald-200", dot: "bg-emerald-500" },
-  serving: { label: "SEDANG DILAYANI", cls: "bg-indigo-50 text-indigo-700 border-indigo-200", dot: "bg-indigo-500" },
-  completed: { label: "PELAYANAN SELESAI", cls: "bg-slate-100 text-slate-700 border-slate-200", dot: "bg-slate-500" },
-  skipped: { label: "ANTREAN DILEWATI", cls: "bg-amber-50 text-amber-700 border-amber-200", dot: "bg-amber-500" },
-  cancelled: { label: "ANTREAN DIBATALKAN", cls: "bg-rose-50 text-rose-700 border-rose-200", dot: "bg-rose-500" }
-}[s] || { label: String(s || "").toUpperCase(), cls: "bg-slate-100 text-slate-700 border-slate-200", dot: "bg-slate-400" });
-
-function modeHeaderTiket(aktif) {
-  headerUtama.classList.toggle("hidden", aktif);
-  headerTiket.classList.toggle("hidden", !aktif);
-  footerUtama.classList.toggle("hidden", aktif);
-}
-function hentikanPantauanTiket() {
-  if (activeCustomerChannel) { supabase.removeChannel(activeCustomerChannel); activeCustomerChannel = null; }
-  if (pollTiketTimer) { clearInterval(pollTiketTimer); pollTiketTimer = null; }
-}
-function sembunyikanSemuaArea() {
-  menuAwal.classList.add("hidden"); sectionAkunPengguna.classList.add("hidden"); sectionLogin.classList.add("hidden");
-  area.innerHTML = ""; dashboard.innerHTML = ""; modeHeaderTiket(false);
-}
-function tampilkanMenuAwal() { hentikanPantauanTiket(); sembunyikanSemuaArea(); menuAwal.classList.remove("hidden"); }
-
-async function perbaruiStatusAkunPengguna() {
-  const { data: { session } } = await supabase.auth.getSession();
-  const infoSesi = document.getElementById("info-sesi-pengguna"), hintAkun = document.getElementById("hint-wajib-akun");
-  if (session?.user) {
-    const namaMeta = session.user.user_metadata?.full_name || "";
-    infoSesi.textContent = "Masuk sebagai: " + (namaMeta ? `${namaMeta} (${session.user.email})` : session.user.email);
-    infoSesi.classList.remove("hidden"); hintAkun?.classList.add("hidden");
-  } else { infoSesi.textContent = ""; infoSesi.classList.add("hidden"); hintAkun?.classList.remove("hidden"); }
-}
-async function bukaMenuPenggunaAntrean() { sembunyikanSemuaArea(); sectionAkunPengguna.classList.remove("hidden"); await perbaruiStatusAkunPengguna(); }
-async function wajibLoginPengguna() {
-  const { data: { session } } = await supabase.auth.getSession();
-  if (!session?.user) { await bukaMenuPenggunaAntrean(); document.getElementById("hasil-akun-pengguna").textContent = "Silakan masuk atau daftar akun pengguna terlebih dahulu."; return null; }
-  return session.user;
-}
-function bukaJalurLoginOwner() { sembunyikanSemuaArea(); sectionLogin.classList.remove("hidden"); }
-async function cekKoneksi() {
-  const status = document.getElementById("status-koneksi"), dot = document.getElementById("dot-koneksi");
-  const { error } = await supabase.from("businesses").select("id").eq("is_active", true).limit(1);
-  if (status) status.textContent = error ? "Koneksi bermasalah" : "Terhubung ke Sistem";
-  if (dot) dot.className = "w-2 h-2 rounded-full " + (error ? "bg-rose-400" : "bg-emerald-400");
+function showScreen(name) {
+  Object.values(screens).forEach(el => el.classList.add("hidden"));
+  screens[name].classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-async function lihatUsaha(filterBizId = null) {
-  const user = await wajibLoginPengguna(); if (!user) return;
-  sembunyikanSemuaArea(); area.innerHTML = `<div class="${cardClass}"><p class="text-sm text-slate-500">Memuat daftar usaha / layanan...</p></div>`;
-  let q = supabase.from("businesses").select("id, name, address, description").eq("is_active", true);
-  if (filterBizId) q = q.eq("id", filterBizId);
-  const { data, error } = await q;
-  if (error) { area.innerHTML = `<div class="${cardClass}"><p class="text-sm text-rose-600">${error.message}</p></div>`; return; }
-  area.innerHTML = `<h2 class="text-base font-bold text-slate-800 px-1 pt-2">Pilih Usaha / Layanan</h2>`;
-  (data || []).forEach(u => {
-    const k = document.createElement("div"); k.className = cardClass;
-    k.innerHTML = `<h3 class="text-lg font-bold text-slate-900">${u.name}</h3><p class="text-xs text-slate-500 mt-1">${u.address || ""}</p><p class="text-sm text-slate-600 mt-2">${u.description || ""}</p>`;
-    const b = document.createElement("button"); b.className = btnPrimaryClass; b.textContent = "Pilih Usaha / Layanan";
-    b.addEventListener("click", () => lihatLayanan(u.id, u.name)); k.appendChild(b); area.appendChild(k);
-  });
-  const back = document.createElement("button"); back.className = btnSecondaryClass; back.textContent = "Kembali ke Akun Pengguna";
-  back.addEventListener("click", bukaMenuPenggunaAntrean); area.appendChild(back);
+function setLoginRole(role) {
+  loginRole = role;
+  const v = document.getElementById("role-card-visitor");
+  const o = document.getElementById("role-card-owner");
+  v.className = role === "visitor" ? "role-card active-visitor border-2 rounded-2xl p-3 text-left transition cursor-pointer" : "role-card border-2 border-slate-200 rounded-2xl p-3 text-left transition cursor-pointer";
+  o.className = role === "owner" ? "role-card active-owner border-2 rounded-2xl p-3 text-left transition cursor-pointer" : "role-card border-2 border-slate-200 rounded-2xl p-3 text-left transition cursor-pointer";
 }
 
-async function lihatLayanan(businessId, businessName) {
-  const user = await wajibLoginPengguna(); if (!user) return;
-  sembunyikanSemuaArea(); area.innerHTML = `<div class="${cardClass}"><p class="text-sm text-slate-500">Memuat layanan...</p></div>`;
-  const { data } = await supabase.from("services").select("id, name, duration_minutes").eq("business_id", businessId).eq("is_active", true);
-  area.innerHTML = `<h2 class="text-base font-bold text-slate-800 px-1 pt-2">Layanan ${businessName}</h2>`;
-  if (!data?.length) area.innerHTML += `<div class="${cardClass}"><p class="text-sm text-amber-700">Usaha / layanan ini belum menambahkan layanan aktif.</p></div>`;
-  else data.forEach(l => {
-    const k = document.createElement("div"); k.className = cardClass;
-    k.innerHTML = `<h3 class="text-base font-bold text-slate-900">${l.name}</h3><p class="text-sm text-slate-500 mt-1">Durasi: ${l.duration_minutes} menit</p>`;
-    const b = document.createElement("button"); b.className = btnPrimaryClass; b.textContent = "Pilih Layanan";
-    b.addEventListener("click", () => formAntrean(businessId, l.id, businessName, l.name)); k.appendChild(b); area.appendChild(k);
-  });
-  const back = document.createElement("button"); back.className = btnSecondaryClass; back.textContent = "Kembali ke Daftar Usaha / Layanan";
-  back.addEventListener("click", () => lihatUsaha()); area.appendChild(back);
+function openRegister(role) {
+  regRole = role;
+  document.getElementById("reg-heading").textContent = role === "owner" ? "Daftar Pemilik Usaha / Layanan" : "Daftar Pengunjung";
+  document.getElementById("reg-sub").textContent = role === "owner" ? "Lengkapi data usaha / layanan Anda (Gratis 1 bulan pertama)." : "Buat akun untuk mulai mengambil nomor antrean.";
+  document.getElementById("badge-free-trial").classList.toggle("hidden", role !== "owner");
+  document.getElementById("owner-extra-fields").classList.toggle("hidden", role !== "owner");
+  showScreen("register");
 }
 
-async function muatStatusTiketTerbaru(queueId) {
-  const { data, error } = await supabase.from("queues").select("id, queue_number, queue_date, status").eq("id", queueId).maybeSingle();
-  return error || !data ? null : data;
+document.getElementById("btn-top-login").onclick = () => showScreen("login");
+document.getElementById("btn-link-login").onclick = () => showScreen("login");
+document.getElementById("btn-login-to-reg").onclick = () => openRegister(loginRole);
+document.getElementById("btn-go-reg-visitor").onclick = () => openRegister("visitor");
+document.getElementById("btn-go-reg-owner").onclick = () => openRegister("owner");
+document.getElementById("btn-back-login").onclick = () => showScreen("landing");
+document.getElementById("btn-back-reg").onclick = () => showScreen("landing");
+document.getElementById("role-card-visitor").onclick = () => setLoginRole("visitor");
+document.getElementById("role-card-owner").onclick = () => setLoginRole("owner");
+
+document.getElementById("reg-method-wa").onclick = () => { regMethod = "wa"; document.getElementById("reg-contact").placeholder = "081234567890"; };
+document.getElementById("reg-method-email").onclick = () => { regMethod = "email"; document.getElementById("reg-contact").placeholder = "nama@email.com"; };
+
+document.getElementById("btn-submit-login").onclick = async () => {
+  const idVal = document.getElementById("login-identifier").value.trim();
+  const pw = document.getElementById("login-password").value;
+  const fb = document.getElementById("login-feedback");
+  if (!idVal || !pw) { fb.textContent = "Isi Email/WA dan Password."; return; }
+  const email = idVal.includes("@") ? idVal : `${idVal.replace(/\D/g, "")}@wa.antrian.local`;
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password: pw });
+  if (error) { fb.textContent = error.message; return; }
+  fb.textContent = "";
+  await renderApp(data.user, loginRole);
+};
+
+document.getElementById("btn-submit-reg").onclick = async () => {
+  const name = document.getElementById("reg-name").value.trim();
+  const contact = document.getElementById("reg-contact").value.trim();
+  const pw = document.getElementById("reg-password").value;
+  const fb = document.getElementById("reg-feedback");
+  if (!name || !contact || pw.length < 6) { fb.textContent = "Lengkapi data (sandi min. 6 karakter)."; return; }
+  const email = regMethod === "email" ? contact : `${contact.replace(/\D/g, "")}@wa.antrian.local`;
+  const { data, error } = await supabase.auth.signUp({ email, password: pw, options: { data: { role: regRole, full_name: name, contact } } });
+  if (error) { fb.textContent = error.message; return; }
+  if (regRole === "owner" && data.user) {
+    const bizName = document.getElementById("biz-name").value.trim() || `${name} Layanan`;
+    const desc = `${document.getElementById("biz-category").value || "Layanan"} • ${document.getElementById("biz-open").value}-${document.getElementById("biz-close").value} ${document.getElementById("biz-tz").value}`;
+    await supabase.from("businesses").insert([{ owner_id: data.user.id, name: bizName, address: document.getElementById("biz-address").value.trim(), description: desc, is_active: true }]);
+  }
+  fb.textContent = data.session ? "Akun berhasil dibuat!" : "Cek email/verifikasi OTP lalu login.";
+  if (data.session) await renderApp(data.user, regRole);
+};
+
+async function renderApp(user, role) {
+  showScreen("app");
+  document.getElementById("app-subtitle").textContent = user.email;
+  const body = document.getElementById("app-body");
+  if (role === "owner") {
+    document.getElementById("app-title").textContent = "Dashboard Usaha / Layanan";
+    const { data: biz } = await supabase.from("businesses").select("id,name").eq("owner_id", user.id).limit(1).maybeSingle();
+    body.innerHTML = `<div class="p-4 rounded-2xl bg-slate-50 border border-slate-200"><p class="font-bold text-slate-900">${biz?.name || "Usaha / Layanan"}</p><button id="btn-call-next" class="mt-3 w-full bg-emerald-600 text-white font-bold py-2.5 rounded-xl text-xs cursor-pointer">Panggil Berikutnya</button><p id="owner-status" class="text-xs text-slate-600 mt-2"></p></div>`;
+    document.getElementById("btn-call-next").onclick = async () => {
+      if (!biz?.id) return;
+      const { data, error } = await supabase.rpc("call_next_queue", { p_business_id: biz.id });
+      const t = Array.isArray(data) ? data[0] : data;
+      document.getElementById("owner-status").textContent = error ? error.message : (t ? `Memanggil nomor ${t.queue_number}` : "Antrean kosong");
+    };
+  } else {
+    document.getElementById("app-title").textContent = "Pilih Usaha / Layanan";
+    const { data: list } = await supabase.from("businesses").select("id,name,address").eq("is_active", true);
+    body.innerHTML = (list || []).map(b => `<div class="p-4 rounded-2xl border border-slate-200 flex items-center justify-between gap-2"><div><p class="font-bold text-sm">${b.name}</p><p class="text-xs text-slate-500">${b.address || "-"}</p></div><span class="text-xs font-bold text-blue-600">Siap Antre</span></div>`).join("") || `<p class="text-xs text-slate-500">Belum ada usaha / layanan aktif.</p>`;
+  }
 }
 
-function renderKartuTiket(t) {
-  sembunyikanSemuaArea(); modeHeaderTiket(true); hentikanPantauanTiket();
-  const badge = formatBadgeStatus(t.status), s2 = ["called", "serving", "completed"].includes(t.status) ? "✓" : "•", s3 = t.status === "completed" ? "✓" : "";
-  area.innerHTML = `<div class="bg-white rounded-3xl shadow-md border border-slate-200/70 overflow-hidden mt-3"><div class="p-6 text-center border-b-2 border-dashed border-slate-200 tiket-notch"><span class="inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-1 rounded-full border ${badge.cls}"><span class="w-1.5 h-1.5 rounded-full ${badge.dot}"></span> ${badge.label}</span><p class="text-xs font-medium text-slate-500 mt-4">Nomor Antrean Anda</p><div class="text-7xl font-extrabold text-blue-950 tracking-tight my-1 tabular-nums">${formatNomor(t.queueNumber)}</div><p class="text-base font-extrabold text-slate-900 mt-2">${t.businessName || ""}</p><p class="text-xs text-slate-500 mt-0.5">${t.serviceName || ""}</p></div><div class="p-6 space-y-4"><div class="grid grid-cols-2 gap-4 text-xs"><div><p class="text-slate-400">Pelanggan</p><p class="font-bold text-slate-800 text-sm mt-0.5">${t.customerName || "-"}</p></div><div><p class="text-slate-400">Layanan</p><p class="font-bold text-slate-800 text-sm mt-0.5">${t.serviceName || "-"}</p></div><div><p class="text-slate-400">Tanggal</p><p class="font-bold text-slate-800 text-sm mt-0.5">${t.queueDate || "-"}</p></div><div><p class="text-slate-400">Status</p><p class="font-bold text-slate-800 text-sm mt-0.5">${badge.label}</p></div></div><div class="bg-slate-50 border border-slate-200 rounded-xl py-2.5 px-3 flex items-center justify-between text-[11px] font-semibold text-slate-600"><span class="text-emerald-600">Ambil Antrean ✓</span><span>→</span><span class="${s2 === '✓' ? 'text-emerald-600' : 'text-blue-600'}">Menunggu ${s2}</span><span>→</span><span class="${s3 === '✓' ? 'text-emerald-600' : 'text-slate-400'}">Dilayani ${s3}</span></div><div class="flex items-center gap-3 pt-1"><button id="btn-kembali-awal" type="button" class="flex-1 bg-blue-950 hover:bg-blue-900 text-white font-bold text-xs py-3.5 px-4 rounded-xl cursor-pointer">KEMBALI KE BERANDA</button><button id="btn-batal-tiket-user" type="button" class="px-4 py-3.5 text-xs font-bold text-rose-600 hover:bg-rose-50 rounded-xl cursor-pointer">Batal Antrean</button></div></div></div>`;
-  document.getElementById("btn-kembali-awal").addEventListener("click", tampilkanMenuAwal);
-  document.getElementById("btn-batal-tiket-user").addEventListener("click", async () => {
-    if (!confirm("Yakin ingin membatalkan antrean ini?")) return;
-    const { error } = await supabase.rpc("cancel_queue", { p_queue_id: t.queueId });
-    if (error) { alert("Gagal: " + error.message); return; }
-    localStorage.removeItem("antriin_tiket"); renderKartuTiket({ ...t, status: "cancelled" });
-  });
-  let st = t.status;
-  activeCustomerChannel = supabase.channel("status-antrean-" + t.queueId + "-" + Date.now()).on("postgres_changes", { event: "UPDATE", schema: "public", table: "queues", filter: "id=eq." + t.queueId }, (p) => {
-    if (p.new?.status && p.new.status !== st) { st = p.new.status; renderKartuTiket({ ...t, status: st }); }
-  }).subscribe();
-  pollTiketTimer = setInterval(async () => {
-    const latest = await muatStatusTiketTerbaru(t.queueId);
-    if (latest?.status && latest.status !== st) { st = latest.status; renderKartuTiket({ ...t, status: st }); if (["completed", "cancelled"].includes(st)) localStorage.removeItem("antriin_tiket"); }
-  }, 5000);
-}
-
-async function formAntrean(businessId, serviceId, businessName, serviceName) {
-  const user = await wajibLoginPengguna(); if (!user) return;
-  sembunyikanSemuaArea();
-  area.innerHTML = `<div class="${cardClass} space-y-3 mt-2"><h2 class="text-lg font-bold text-slate-900">Formulir Antrean</h2><div class="bg-slate-50 rounded-xl p-3.5 text-sm border border-slate-200"><p class="font-semibold text-slate-800">Usaha / Layanan: ${businessName}</p><p class="text-slate-600">Layanan: ${serviceName}</p></div><input id="nama-pelanggan" value="${user.user_metadata?.full_name || ""}" placeholder="Nama pelanggan" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm"><input id="hp-pelanggan" placeholder="Nomor HP" type="tel" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm"><button id="btn-ambil" class="${btnPrimaryClass}">Ambil Nomor Antrean</button><button id="btn-batal-form" class="${btnSecondaryClass}">Kembali Pilih Layanan</button><div id="hasil-antrean" class="text-sm text-rose-600 pt-1"></div></div>`;
-  document.getElementById("btn-batal-form").addEventListener("click", () => lihatLayanan(businessId, businessName));
-  document.getElementById("btn-ambil").addEventListener("click", async () => {
-    const nama = document.getElementById("nama-pelanggan").value.trim(), hp = document.getElementById("hp-pelanggan").value.trim();
-    if (!nama || !hp) { document.getElementById("hasil-antrean").textContent = "Nama dan nomor HP wajib diisi."; return; }
-    const { data, error } = await supabase.rpc("take_queue", { p_business_id: businessId, p_service_id: serviceId, p_customer_name: nama, p_customer_phone: hp });
-    if (error) { document.getElementById("hasil-antrean").textContent = error.message; return; }
-    const tiket = Array.isArray(data) ? data[0] : data;
-    localStorage.setItem("antriin_tiket", JSON.stringify({ queue_id: tiket.queue_id, queue_number: tiket.queue_number, queue_date: tiket.queue_date, business_name: businessName, service_name: serviceName, customer_name: nama }));
-    renderKartuTiket({ queueId: tiket.queue_id, queueNumber: tiket.queue_number, queueDate: tiket.queue_date, businessName, serviceName, customerName: nama, status: tiket.status || "waiting" });
-  });
-}
-
-const inputNamaPengguna = document.getElementById("pengguna-nama"), judulAkunPengguna = document.getElementById("judul-akun-pengguna");
-const btnToggleDaftarPengguna = document.getElementById("btn-toggle-daftar-pengguna"), btnSubmitAkunPengguna = document.getElementById("btn-submit-akun-pengguna"), hasilAkunPengguna = document.getElementById("hasil-akun-pengguna");
-
-btnToggleDaftarPengguna.addEventListener("click", () => {
-  modeDaftarPengguna = !modeDaftarPengguna; inputNamaPengguna.classList.toggle("hidden", !modeDaftarPengguna);
-  judulAkunPengguna.textContent = modeDaftarPengguna ? "Buat Akun Pengguna" : "Masuk Akun Pengguna";
-  btnSubmitAkunPengguna.textContent = modeDaftarPengguna ? "Daftar Akun Pengguna" : "Masuk Pengguna";
-  btnToggleDaftarPengguna.textContent = modeDaftarPengguna ? "Sudah punya akun? Masuk" : "Belum punya akun? Daftar";
-  hasilAkunPengguna.textContent = "";
-});
-btnSubmitAkunPengguna.addEventListener("click", async () => {
-  const nama = inputNamaPengguna.value.trim(), email = document.getElementById("pengguna-email").value.trim(), password = document.getElementById("pengguna-password").value;
-  if (!email || !password || (modeDaftarPengguna && !nama)) { hasilAkunPengguna.textContent = "Lengkapi data dulu."; return; }
-  btnSubmitAkunPengguna.disabled = true;
-  const res = modeDaftarPengguna ? await supabase.auth.signUp({ email, password, options: { data: { role: "customer", full_name: nama } } }) : await supabase.auth.signInWithPassword({ email, password });
-  btnSubmitAkunPengguna.disabled = false;
-  hasilAkunPengguna.textContent = res.error ? res.error.message : (modeDaftarPengguna && !res.data.session ? "Cek email untuk verifikasi." : "Berhasil masuk!");
-  await perbaruiStatusAkunPengguna();
-  if (!res.error && res.data?.session) { const pendingBiz = sessionStorage.getItem("pending_qr_biz"); sessionStorage.removeItem("pending_qr_biz"); await lihatUsaha(pendingBiz || null); }
-});
-document.getElementById("btn-kembali-dari-pengguna").addEventListener("click", tampilkanMenuAwal);
-
-const judulAkunOwner = document.getElementById("judul-akun-owner"), btnToggleDaftarOwner = document.getElementById("btn-toggle-daftar-owner"), btnLoginOwner = document.getElementById("btn-login-owner"), hasilLogin = document.getElementById("hasil-login");
-btnToggleDaftarOwner.addEventListener("click", () => {
-  modeDaftarOwner = !modeDaftarOwner;
-  judulAkunOwner.textContent = modeDaftarOwner ? "Buat Akun Usaha / Layanan" : "Login Usaha / Layanan";
-  btnLoginOwner.textContent = modeDaftarOwner ? "Daftar Akun Usaha / Layanan" : "Masuk sebagai Usaha / Layanan";
-  btnToggleDaftarOwner.textContent = modeDaftarOwner ? "Sudah punya akun? Login" : "Buat Akun Usaha / Layanan";
-});
-async function ambilUsahaOwner(user) {
-  const { data: usaha } = await supabase.from("businesses").select("id, name, address, description").eq("owner_id", user.id).limit(1).maybeSingle();
-  sembunyikanSemuaArea(); if (!usaha) { tampilkanFormBuatUsaha(user); return; } await bukaDashboard(usaha, user);
-}
-btnLoginOwner.addEventListener("click", async () => {
-  const email = document.getElementById("owner-email").value.trim(), password = document.getElementById("owner-password").value;
-  if (!email || !password) { hasilLogin.textContent = "Email dan password wajib diisi."; return; }
-  btnLoginOwner.disabled = true;
-  const res = modeDaftarOwner ? await supabase.auth.signUp({ email, password, options: { data: { role: "owner" } } }) : await supabase.auth.signInWithPassword({ email, password });
-  btnLoginOwner.disabled = false;
-  if (res.error || !res.data?.user) { hasilLogin.textContent = res.error?.message || "Login gagal."; return; }
-  if (res.data.session) await ambilUsahaOwner(res.data.user); else hasilLogin.textContent = "Cek email untuk verifikasi akun.";
-});
-document.getElementById("btn-kembali-dari-login").addEventListener("click", tampilkanMenuAwal);
-
-function tampilkanFormBuatUsaha(user) {
-  dashboard.innerHTML = `<section class="${cardClass} space-y-3 mt-2"><h2 class="text-lg font-bold">Daftarkan Usaha / Layanan</h2><input id="usaha-nama" placeholder="Nama Usaha / Layanan" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm"><input id="usaha-alamat" placeholder="Alamat Usaha / Layanan" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm"><div class="grid grid-cols-[1.2fr_1.2fr_0.9fr] gap-2"><div><label class="block text-[11px] font-bold text-slate-600 mb-1">Buka</label><input id="usaha-buka" type="time" value="08:00" class="w-full px-2 py-2 rounded-xl border border-slate-200 text-xs tabular-nums"></div><div><label class="block text-[11px] font-bold text-slate-600 mb-1">Tutup</label><input id="usaha-tutup" type="time" value="20:00" class="w-full px-2 py-2 rounded-xl border border-slate-200 text-xs tabular-nums"></div><div><label class="block text-[11px] font-bold text-slate-600 mb-1">Zona</label><select id="usaha-zona" class="w-full px-1.5 py-2 rounded-xl border border-slate-200 text-xs bg-white"><option value="WIB">WIB</option><option value="WITA">WITA</option><option value="WIT">WIT</option></select></div></div><button id="btn-simpan-usaha" class="${btnPrimaryClass}">Simpan &amp; Buka Dashboard</button><button id="btn-logout-setup" class="${btnRedClass}">Logout</button></section>`;
-  document.getElementById("btn-simpan-usaha").addEventListener("click", async () => {
-    const nama = document.getElementById("usaha-nama").value.trim(); if (!nama) return;
-    const jam = `${document.getElementById("usaha-buka").value} - ${document.getElementById("usaha-tutup").value} ${document.getElementById("usaha-zona").value}`;
-    const { data } = await supabase.from("businesses").insert([{ owner_id: user.id, name: nama, address: document.getElementById("usaha-alamat").value.trim(), description: `Jam operasional: ${jam}`, is_active: true }]).select("id, name, address, description").single();
-    if (data) await bukaDashboard(data, user);
-  });
-  document.getElementById("btn-logout-setup").addEventListener("click", async () => { await supabase.auth.signOut(); dashboard.innerHTML = ""; tampilkanMenuAwal(); });
-}
-
-function updateJamTv() {
-  const el = document.getElementById("tv-jam"); if (!el) return;
-  const now = new Date();
-  el.textContent = `${now.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "short", year: "numeric" })} | ${now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })} WIB`;
-}
-function perbaruiTampilanTv(usaha, antrean) {
-  document.getElementById("tv-nama-usaha").textContent = usaha.name.toUpperCase();
-  const aktif = antrean.find(i => i.status === "called" || i.status === "serving");
-  document.getElementById("tv-nomor-aktif").textContent = aktif ? formatNomor(aktif.queue_number) : "--";
-  document.getElementById("tv-nama-aktif").textContent = aktif ? aktif.customer_name.toUpperCase() : "BELUM ADA PANGGILAN";
-  const menunggu = antrean.filter(i => i.status === "waiting");
-  document.getElementById("tv-total-menunggu").textContent = `Total Menunggu: ${menunggu.length} Antrean`;
-  document.getElementById("tv-daftar-berikutnya").innerHTML = menunggu.length === 0 ? `<p class="text-sm text-slate-400 text-center pt-8">Belum ada antrean menunggu.</p>` : menunggu.slice(0, 6).map((i, idx) => `<div class="p-3.5 rounded-2xl border ${idx === 0 ? 'border-blue-600 bg-blue-50/40' : 'border-slate-200 bg-white'} flex items-center justify-between"><p class="font-extrabold text-slate-900 text-sm">Nomor ${formatNomor(i.queue_number)} • ${i.customer_name}</p><span class="text-[10px] font-bold px-2.5 py-1 rounded-full ${idx === 0 ? 'bg-blue-700 text-white' : 'bg-slate-100 text-slate-600'}">${idx === 0 ? 'BERIKUTNYA' : 'Menunggu'}</span></div>`).join("");
-}
-document.getElementById("btn-tutup-tv").addEventListener("click", () => { layarTv.classList.add("hidden"); clearInterval(timerJamTv); });
-
-async function muatLayananOwner(businessId) {
-  const wadah = document.getElementById("daftar-layanan-owner"); if (!wadah) return;
-  wadah.innerHTML = `<p class="text-xs text-slate-400">Memuat layanan...</p>`;
-  const { data, error } = await supabase.from("services").select("id, name, duration_minutes, is_active").eq("business_id", businessId).order("name", { ascending: true });
-  if (error) { wadah.innerHTML = `<p class="text-xs text-rose-600">${error.message}</p>`; return; }
-  const aktif = (data || []).filter(item => item.is_active !== false); layananAktifOwner = aktif;
-  if (!aktif.length) { wadah.innerHTML = `<p class="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-xl p-3">Belum ada layanan aktif. Tambahkan minimal 1 layanan agar pelanggan bisa mengambil antrean.</p>`; return; }
-  wadah.innerHTML = aktif.map(item => `<div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5"><div><p class="text-sm font-bold text-slate-800">${item.name}</p><p class="text-[11px] text-slate-500">Durasi: ${item.duration_minutes ?? 15} menit</p></div><button type="button" data-service-id="${item.id}" class="btn-hapus-layanan text-xs font-bold text-rose-600 hover:bg-rose-50 px-2.5 py-1.5 rounded-lg cursor-pointer">Hapus</button></div>`).join("");
-  wadah.querySelectorAll(".btn-hapus-layanan").forEach(btn => btn.addEventListener("click", async () => {
-    if (!confirm("Nonaktifkan/hapus layanan ini?")) return;
-    const { error: errHapus } = await supabase.from("services").update({ is_active: false }).eq("id", btn.getAttribute("data-service-id"));
-    if (errHapus) alert(errHapus.message); await muatLayananOwner(businessId);
-  }));
-}
-
-async function bukaDashboard(usaha, user) {
-  usahaAktifOwner = usaha; sembunyikanSemuaArea();
-  if (activeOwnerChannel) { supabase.removeChannel(activeOwnerChannel); activeOwnerChannel = null; }
-  dashboard.innerHTML = `<section class="${cardClass} space-y-4 mt-2"><div class="flex items-start justify-between border-b border-slate-100 pb-3"><div><h2 class="text-lg font-bold">Dashboard Usaha / Layanan</h2><p class="text-sm font-semibold text-blue-900">${usaha.name}</p><p class="text-xs text-slate-400">${user.email}</p></div><span class="text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full">Live</span></div><div class="grid grid-cols-2 gap-2"><button id="btn-buka-manual" type="button" class="bg-blue-950 hover:bg-blue-900 text-white font-semibold py-2.5 px-3 rounded-xl text-xs cursor-pointer">+ Tambah Manual</button><button id="btn-buka-qr" type="button" class="bg-sky-600 hover:bg-sky-700 text-white font-semibold py-2.5 px-3 rounded-xl text-xs cursor-pointer">QR Code Loket</button></div><button id="btn-panggil" class="${btnGreenClass}">PANGGIL BERIKUTNYA</button><button id="btn-buka-tv" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3 px-4 rounded-xl cursor-pointer">BUKA LAYAR TV / PROYEKSI</button><p id="hasil-panggil" class="text-sm font-medium text-emerald-700"></p><div class="border-t border-slate-100 pt-4 space-y-2.5"><h3 class="text-sm font-extrabold text-slate-900">Kelola Layanan</h3><input id="layanan-nama" type="text" placeholder="Nama layanan (mis. Servis Ringan / Ganti Oli)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"><input id="layanan-durasi" type="number" min="1" value="30" placeholder="Durasi (menit)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"><button id="btn-tambah-layanan" type="button" class="w-full bg-blue-950 hover:bg-blue-900 text-white font-semibold py-2.5 px-4 rounded-xl text-sm cursor-pointer">+ Tambah Layanan</button><p id="hasil-layanan" class="text-xs text-slate-600"></p><div id="daftar-layanan-owner" class="space-y-2 pt-1"></div></div><div class="border-t border-slate-100 pt-4"><h3 class="text-sm font-extrabold text-slate-900">Daftar Antrean Masuk</h3><p id="status-antrean" class="text-xs text-slate-500 mt-0.5">Memuat antrean...</p><div id="daftar-antrean" class="divide-y divide-slate-100 mt-1"></div></div><button id="btn-logout" class="${btnRedClass}">Logout Usaha / Layanan</button></section>`;
-  document.getElementById("btn-buka-manual").addEventListener("click", () => { document.getElementById("manual-nama").value = ""; document.getElementById("manual-hp").value = ""; document.getElementById("modal-manual").classList.remove("hidden"); });
-  document.getElementById("btn-buka-qr").addEventListener("click", () => {
-    const url = `${window.location.origin}${window.location.pathname}?biz=${encodeURIComponent(usaha.id)}`;
-    document.getElementById("qr-judul").textContent = usaha.name; const box = document.getElementById("qr-box"); box.innerHTML = "";
-    new QRCode(box, { text: url, width: 180, height: 180 }); document.getElementById("modal-qr").classList.remove("hidden");
-  });
-  document.getElementById("btn-tambah-layanan").addEventListener("click", async () => {
-    const nama = document.getElementById("layanan-nama").value.trim(), durasi = parseInt(document.getElementById("layanan-durasi").value, 10) || 15, hasil = document.getElementById("hasil-layanan");
-    if (!nama) { hasil.textContent = "Nama layanan wajib diisi."; return; }
-    const { error } = await supabase.from("services").insert([{ business_id: usaha.id, name: nama, duration_minutes: durasi, is_active: true }]);
-    if (error) { hasil.textContent = error.message; return; }
-    document.getElementById("layanan-nama").value = ""; hasil.textContent = "Layanan berhasil ditambahkan."; await muatLayananOwner(usaha.id);
-  });
-  document.getElementById("btn-buka-tv").addEventListener("click", () => { layarTv.classList.remove("hidden"); updateJamTv(); clearInterval(timerJamTv); timerJamTv = setInterval(updateJamTv, 10000); muatAntrean(usaha); });
-  document.getElementById("btn-panggil").addEventListener("click", async () => {
-    const { data, error } = await supabase.rpc("call_next_queue", { p_business_id: usaha.id });
-    const tiket = Array.isArray(data) ? data[0] : data;
-    document.getElementById("hasil-panggil").textContent = error ? error.message : (tiket ? `Nomor ${formatNomor(tiket.queue_number)} sedang dipanggil!` : "Tidak ada antrean."); await muatAntrean(usaha);
-  });
-  document.getElementById("btn-logout").addEventListener("click", async () => { await supabase.auth.signOut(); dashboard.innerHTML = ""; tampilkanMenuAwal(); });
-  await Promise.all([muatLayananOwner(usaha.id), muatAntrean(usaha)]);
-  activeOwnerChannel = supabase.channel("dashboard-antrean-" + usaha.id).on("postgres_changes", { event: "*", schema: "public", table: "queues", filter: "business_id=eq." + usaha.id }, () => muatAntrean(usaha)).subscribe();
-}
-
-document.getElementById("btn-batal-manual").addEventListener("click", () => document.getElementById("modal-manual").classList.add("hidden"));
-document.getElementById("btn-simpan-manual").addEventListener("click", async () => {
-  if (!usahaAktifOwner) return; const layanan = layananAktifOwner[0];
-  if (!layanan) { alert("Tambahkan minimal 1 layanan aktif dulu."); return; }
-  const { error } = await supabase.rpc("take_queue", { p_business_id: usahaAktifOwner.id, p_service_id: layanan.id, p_customer_name: document.getElementById("manual-nama").value.trim() || "Tamu Langsung", p_customer_phone: document.getElementById("manual-hp").value.trim() || "-" });
-  if (error) { alert(error.message); return; }
-  document.getElementById("modal-manual").classList.add("hidden"); await muatAntrean(usahaAktifOwner);
-});
-document.getElementById("btn-tutup-qr").addEventListener("click", () => document.getElementById("modal-qr").classList.add("hidden"));
-document.getElementById("btn-unduh-qr").addEventListener("click", () => {
-  const c = document.querySelector("#qr-box canvas"); if (!c || !usahaAktifOwner) return;
-  const a = document.createElement("a"); a.href = c.toDataURL("image/png"); a.download = `QR-${usahaAktifOwner.name.replace(/\s+/g, "-")}.png`; a.click();
-});
-document.getElementById("btn-print-qr").addEventListener("click", () => {
-  const c = document.querySelector("#qr-box canvas"); if (!c || !usahaAktifOwner) return;
-  const w = window.open("", "_blank"); w.document.write(`<div style="text-align:center;font-family:sans-serif;padding:40px"><h2>${usahaAktifOwner.name}</h2><p>Scan untuk Ambil Antrean</p><img src="${c.toDataURL()}" style="width:260px"/></div>`); w.document.close(); w.print();
-});
-
-async function muatAntrean(usaha) {
-  const seq = ++muatAntreanSeq, status = document.getElementById("status-antrean"), daftar = document.getElementById("daftar-antrean");
-  if (!status || !daftar) return;
-  const { data: tgl } = await supabase.from("queues").select("queue_date").eq("business_id", usaha.id).order("queue_date", { ascending: false }).limit(1).maybeSingle();
-  if (seq !== muatAntreanSeq) return;
-  if (!tgl) { status.textContent = "Belum ada antrean."; daftar.innerHTML = ""; perbaruiTampilanTv(usaha, []); return; }
-  const { data: antrean } = await supabase.from("queues").select("id, queue_number, customer_name, status, queue_date").eq("business_id", usaha.id).eq("queue_date", tgl.queue_date).order("queue_number", { ascending: true });
-  if (seq !== muatAntreanSeq) return;
-  const unik = Array.from(new Map((antrean || []).map(i => [i.id, i])).values());
-  perbaruiTampilanTv(usaha, unik); status.textContent = "Tanggal antrean: " + tgl.queue_date; daftar.innerHTML = "";
-  unik.forEach(item => {
-    const baris = document.createElement("div"); baris.className = "py-3"; const badge = formatBadgeStatus(item.status);
-    baris.innerHTML = `<div class="flex items-center justify-between gap-2"><p class="text-sm font-bold">Nomor ${formatNomor(item.queue_number)} • ${item.customer_name}</p><span class="text-[10px] font-bold px-2.5 py-1 rounded-full border ${badge.cls}">${badge.label}</span></div>`;
-    const row = document.createElement("div"); row.className = "flex gap-2 mt-2";
-    const addBtn = (label, cls, rpc) => { const b = document.createElement("button"); b.className = `flex-1 ${cls} text-white text-xs font-bold py-2 rounded-lg cursor-pointer`; b.textContent = label; b.onclick = async () => { await supabase.rpc(rpc, { p_queue_id: item.id }); await muatAntrean(usaha); }; row.appendChild(b); };
-    if (["called", "serving"].includes(item.status)) addBtn("SELESAIKAN", "bg-emerald-600", "complete_queue");
-    if (["waiting", "called", "serving"].includes(item.status)) addBtn("BATALKAN", "bg-rose-600", "cancel_queue");
-    if (item.status === "called") addBtn("LEWATI", "bg-amber-500", "skip_queue");
-    if (["skipped", "called", "serving"].includes(item.status)) addBtn("PANGGIL KEMBALI", "bg-blue-950", "recall_queue");
-    if (row.children.length) baris.appendChild(row); daftar.appendChild(baris);
-  });
-}
-
-async function pulihkanTiket() {
-  try {
-    const raw = localStorage.getItem("antriin_tiket"); if (!raw) return;
-    const tiket = JSON.parse(raw); if (!tiket?.queue_id) return;
-    const latest = await muatStatusTiketTerbaru(tiket.queue_id);
-    if (!latest) { renderKartuTiket({ queueId: tiket.queue_id, queueNumber: tiket.queue_number, queueDate: tiket.queue_date, businessName: tiket.business_name, serviceName: tiket.service_name, customerName: tiket.customer_name, status: "waiting" }); return; }
-    if (["completed", "cancelled"].includes(latest.status)) localStorage.removeItem("antriin_tiket");
-    renderKartuTiket({ queueId: latest.id, queueNumber: latest.queue_number, queueDate: latest.queue_date, businessName: tiket.business_name, serviceName: tiket.service_name, customerName: tiket.customer_name, status: latest.status });
-  } catch (e) { console.error(e); }
-}
-
-document.getElementById("btn-pengguna-antrean").addEventListener("click", bukaMenuPenggunaAntrean);
-document.getElementById("btn-menu-owner").addEventListener("click", bukaJalurLoginOwner);
-
-cekKoneksi();
-const bizParamAwal = new URLSearchParams(window.location.search).get("biz");
-const { data: { session } } = await supabase.auth.getSession();
-if (session?.user?.user_metadata?.role === "owner") await ambilUsahaOwner(session.user);
-else if (bizParamAwal && session?.user) await lihatUsaha(bizParamAwal);
-else if (bizParamAwal) { sessionStorage.setItem("pending_qr_biz", bizParamAwal); await bukaMenuPenggunaAntrean(); }
-else await pulihkanTiket();
-
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").then(() => console.log("ANTRIAN.COM PWA aktif")).catch(e => console.error("PWA error:", e)));
-}
+document.getElementById("btn-logout-app").onclick = async () => { await supabase.auth.signOut(); showScreen("landing"); };
 </script>
 </body>
 </html>
