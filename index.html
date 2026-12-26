@@ -62,16 +62,16 @@
   <!-- 1. LANDING / SPLASH -->
   <section id="screen-landing" class="bg-gradient-to-b from-blue-600 via-sky-500 to-cyan-400 text-white p-6 safe-top safe-bottom flex-1 flex flex-col justify-between">
     <div class="flex items-center justify-between">
-      <div class="flex items-center gap-2 bg-white/15 px-3 py-1.5 rounded-xl backdrop-blur-sm">
-        <img src="1000790245_2.png" alt="Logo" class="w-7 h-7 rounded-lg object-cover bg-white" onerror="this.style.display='none'">
+      <div class="flex items-center gap-2 bg-white/15 px-2.5 py-1.5 rounded-xl backdrop-blur-sm">
+        <img src="1000790250.png" alt="Logo ANTRIAN.COM" class="w-7 h-7 rounded-lg object-cover bg-blue-700" onerror="this.onerror=null;this.src='logo-antrian.png';">
         <span class="font-extrabold text-sm tracking-tight">ANTRIAN<span class="text-cyan-200">.COM</span></span>
       </div>
       <button id="btn-top-login" type="button" class="bg-slate-900/90 hover:bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-xl cursor-pointer">Masuk</button>
     </div>
 
     <div class="text-center space-y-3 my-4">
-      <div class="w-32 h-32 mx-auto rounded-3xl bg-gradient-to-br from-blue-700 to-cyan-400 p-2 shadow-xl border-2 border-white/50 flex items-center justify-center">
-        <img src="1000790245_2.png" alt="ANTRIAN.COM" class="w-full h-full object-cover rounded-2xl" onerror="this.onerror=null;this.parentElement.innerHTML='<span class=\'text-3xl font-extrabold text-white\'>A001</span>'">
+      <div class="w-36 h-36 mx-auto rounded-[2rem] bg-gradient-to-br from-blue-700 to-cyan-400 p-1 shadow-2xl border-2 border-white/60 flex items-center justify-center overflow-hidden">
+        <img src="1000790250.png" alt="ANTRIAN.COM" class="w-full h-full object-cover rounded-[1.75rem]" onerror="this.onerror=null;this.outerHTML='<svg viewBox=\'0 0 120 120\' class=\'w-full h-full\'><defs><linearGradient id=\'lg\' x1=\'0\' y1=\'0\' x2=\'1\' y2=\'1\'><stop offset=\'0%\' stop-color=\'#0052ff\'/><stop offset=\'100%\' stop-color=\'#00d4ff\'/></linearGradient></defs><rect width=\'120\' height=\'120\' rx=\'26\' fill=\'url(#lg)\'/><circle cx=\'25\' cy=\'58\' r=\'6\' fill=\'#fff\'/><path d=\'M17 77c0-6 4-11 8-11s8 5 8 11v6H17z\' fill=\'#fff\'/><circle cx=\'39\' cy=\'52\' r=\'7\' fill=\'#fff\'/><path d=\'M30 82c0-7 4-13 9-13s9 6 9 13v3H30z\' fill=\'#fff\'/><circle cx=\'56\' cy=\'45\' r=\'9\' fill=\'#fff\'/><path d=\'M44 84c0-9 5-16 12-16s12 7 12 16v3H44z\' fill=\'#fff\'/><rect x=\'71\' y=\'36\' width=\'34\' height=\'48\' rx=\'7\' transform=\'rotate(10 88 60)\' fill=\'#fff\'/><text x=\'88\' y=\'64\' transform=\'rotate(10 88 60)\' text-anchor=\'middle\' font-size=\'11\' font-weight=\'900\' fill=\'#0033cc\'>A001</text><path d=\'M16 88c22 10 56 12 88 3\' stroke=\'#67e8f9\' stroke-width=\'4\' fill=\'none\' stroke-linecap=\'round\'/></svg>';">
       </div>
       <h1 class="text-3xl font-extrabold tracking-tight">ANTRIAN<span class="text-cyan-200">.COM</span></h1>
       <p class="text-sm font-semibold text-white/95">Budayakan Antri Jadi Lebih Asik!</p>
@@ -210,7 +210,7 @@
     <header class="bg-white px-4 sm:px-5 safe-top pb-3 border-b border-slate-100 shrink-0">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-          <div id="header-brand-icon" class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-extrabold text-sm">A</div>
+          <img src="1000790250.png" alt="Logo" class="w-9 h-9 rounded-xl object-cover bg-blue-600 shadow-sm" onerror="this.onerror=null;this.src='logo-antrian.png';">
           <div>
             <p class="font-extrabold text-sm tracking-tight text-slate-900">ANTRIAN.COM</p>
             <p id="header-brand-sub" class="text-[10px] font-semibold text-blue-600">Sistem Antrean Digital</p>
@@ -499,9 +499,6 @@ async function enterApp(user, role) {
   const isOwner = role === "owner";
   document.getElementById("nav-visitor").classList.toggle("hidden", isOwner);
   document.getElementById("nav-owner").classList.toggle("hidden", !isOwner);
-  document.getElementById("header-brand-icon").className = isOwner
-    ? "w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-extrabold text-sm"
-    : "w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-extrabold text-sm";
   document.getElementById("header-brand-sub").className = isOwner
     ? "text-[10px] font-semibold text-emerald-600"
     : "text-[10px] font-semibold text-blue-600";
