@@ -12,31 +12,33 @@
   <style>
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: linear-gradient(180deg, #1d4ed8 0%, #2563eb 45%, #38bdf8 100%);
+      background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
       min-height: 100vh;
     }
     .role-card.active-visitor { border-color: #2563eb; background: #eff6ff; }
-    .role-card.active-owner { border-color: #16a34a; background: #f0fdf4; }
+    .role-card.active-owner { border-color: #10b981; background: #ecfdf5; }
     .tabular-nums { font-variant-numeric: tabular-nums; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="text-slate-800 min-h-screen flex flex-col items-center justify-center p-3 sm:p-6">
+<body class="text-slate-800 min-h-screen flex flex-col items-center justify-center p-2 sm:p-5">
 
-<div id="app-shell" class="w-full max-w-md bg-white/95 rounded-[2rem] shadow-2xl overflow-hidden border border-white/40">
+<div id="app-shell" class="w-full max-w-md bg-slate-50 rounded-[2rem] shadow-2xl overflow-hidden border border-white/20 flex flex-col min-h-[720px] max-h-[92vh] relative">
 
   <!-- 1. LANDING / SPLASH -->
-  <section id="screen-landing" class="bg-gradient-to-b from-blue-600 via-sky-500 to-cyan-400 text-white p-6 min-h-[640px] flex flex-col justify-between">
+  <section id="screen-landing" class="bg-gradient-to-b from-blue-600 via-sky-500 to-cyan-400 text-white p-6 flex-1 flex flex-col justify-between">
     <div class="flex items-center justify-between">
-      <div class="flex items-center gap-2 bg-white/15 px-3 py-1.5 rounded-xl">
-        <img src="1000790245_2.png" alt="Logo" class="w-7 h-7 rounded-lg object-cover bg-white" onerror="this.onerror=null;this.src='logo-antrian.png';">
+      <div class="flex items-center gap-2 bg-white/15 px-3 py-1.5 rounded-xl backdrop-blur-sm">
+        <img src="1000790245_2.png" alt="Logo" class="w-7 h-7 rounded-lg object-cover bg-white" onerror="this.style.display='none'">
         <span class="font-extrabold text-sm tracking-tight">ANTRIAN<span class="text-cyan-200">.COM</span></span>
       </div>
       <button id="btn-top-login" type="button" class="bg-slate-900/90 hover:bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-xl cursor-pointer">Masuk</button>
     </div>
 
     <div class="text-center space-y-3 my-4">
-      <div class="w-36 h-36 mx-auto rounded-3xl bg-gradient-to-br from-blue-700 to-cyan-400 p-2 shadow-xl border-2 border-white/50 flex items-center justify-center">
-        <img src="1000790245_2.png" alt="ANTRIAN.COM" class="w-full h-full object-cover rounded-2xl" onerror="this.onerror=null;this.src='logo-antrian.png';">
+      <div class="w-32 h-32 mx-auto rounded-3xl bg-gradient-to-br from-blue-700 to-cyan-400 p-2 shadow-xl border-2 border-white/50 flex items-center justify-center">
+        <img src="1000790245_2.png" alt="ANTRIAN.COM" class="w-full h-full object-cover rounded-2xl" onerror="this.onerror=null;this.parentElement.innerHTML='<span class=\'text-3xl font-extrabold text-white\'>A001</span>'">
       </div>
       <h1 class="text-3xl font-extrabold tracking-tight">ANTRIAN<span class="text-cyan-200">.COM</span></h1>
       <p class="text-sm font-semibold text-white/95">Budayakan Antri Jadi Lebih Asik!</p>
@@ -46,20 +48,16 @@
     </div>
 
     <div class="space-y-3">
-      <button id="btn-go-reg-visitor" type="button" class="w-full bg-white text-slate-900 font-extrabold py-3.5 rounded-2xl shadow-lg text-sm cursor-pointer">
-        Daftar Pengunjung
-      </button>
-      <button id="btn-go-reg-owner" type="button" class="w-full bg-slate-900 text-white font-extrabold py-3.5 rounded-2xl shadow-lg text-sm cursor-pointer">
-        Daftarkan Usaha / Layanan
-      </button>
+      <button id="btn-go-reg-visitor" type="button" class="w-full bg-white text-slate-900 font-extrabold py-3.5 rounded-2xl shadow-lg text-sm cursor-pointer">Daftar Pengunjung</button>
+      <button id="btn-go-reg-owner" type="button" class="w-full bg-slate-900 text-white font-extrabold py-3.5 rounded-2xl shadow-lg text-sm cursor-pointer">Daftarkan Usaha / Layanan</button>
       <p class="text-center text-xs text-white/90 pt-1">
         Sudah punya akun? <button id="btn-link-login" type="button" class="underline font-bold cursor-pointer">Masuk di sini</button>
       </p>
     </div>
   </section>
 
-<!-- 2. LOGIN -->
-  <section id="screen-login" class="hidden p-6 space-y-4 bg-white">
+  <!-- 2. LOGIN -->
+  <section id="screen-login" class="hidden p-6 space-y-4 bg-white flex-1 overflow-y-auto no-scrollbar">
     <div class="flex items-center justify-between border-b border-slate-100 pb-3">
       <button id="btn-back-login" type="button" class="text-xs font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg cursor-pointer">← Kembali</button>
       <span class="text-xs font-extrabold text-blue-700">ANTRIAN.COM</span>
@@ -68,7 +66,6 @@
       <h2 class="text-2xl font-extrabold text-slate-900">Selamat Datang Kembali</h2>
       <p class="text-xs text-slate-500 mt-0.5">Masuk menggunakan Email terdaftar.</p>
     </div>
-
     <div class="space-y-1.5">
       <p class="text-xs font-bold text-slate-700">Masuk Sebagai</p>
       <div class="grid grid-cols-2 gap-2.5">
@@ -82,15 +79,17 @@
         </button>
       </div>
     </div>
-
     <div class="space-y-3">
       <div>
         <label class="block text-xs font-bold text-slate-700 mb-1">Email</label>
-        <input id="login-email" type="email" placeholder="nama@email.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+        <input id="login-email" type="email" placeholder="Email" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
       </div>
       <div>
         <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
-        <input id="login-password" type="password" placeholder="Masukkan password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+        <div class="relative">
+          <input id="login-password" type="password" placeholder="Password" class="w-full px-3.5 py-2.5 pr-11 rounded-xl border border-slate-200 text-sm">
+          <button type="button" data-toggle-pw="login-password" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-sm cursor-pointer">👁</button>
+        </div>
       </div>
       <button id="btn-submit-login" type="button" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-2xl text-sm cursor-pointer">Masuk ke Akun</button>
       <button id="btn-login-otp" type="button" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-3 rounded-2xl text-xs cursor-pointer">Masuk Pakai Kode OTP Email</button>
@@ -100,7 +99,7 @@
   </section>
 
   <!-- 3. REGISTER -->
-  <section id="screen-register" class="hidden p-6 space-y-3.5 bg-white max-h-[85vh] overflow-y-auto">
+  <section id="screen-register" class="hidden p-6 space-y-3.5 bg-white flex-1 overflow-y-auto no-scrollbar">
     <div class="flex items-center justify-between border-b border-slate-100 pb-3">
       <button id="btn-back-reg" type="button" class="text-xs font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg cursor-pointer">← Kembali</button>
       <span class="text-xs font-extrabold text-blue-700">ANTRIAN.COM</span>
@@ -113,31 +112,52 @@
       <span id="badge-free-trial" class="hidden text-[11px] font-bold bg-emerald-100 text-emerald-700 px-2.5 py-1 rounded-full shrink-0">Gratis 1 Bulan</span>
     </div>
 
-    <div id="owner-extra-fields" class="hidden space-y-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+    <div id="owner-extra-fields" class="hidden space-y-2.5 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
       <p class="text-xs font-extrabold text-slate-800">Data Tempat Usaha / Layanan</p>
       <input id="biz-name" type="text" placeholder="Nama Usaha / Layanan" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm">
-      <input id="biz-category" type="text" placeholder="Kategori (Kesehatan / Klinik / Barbershop)" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm">
-      <input id="biz-address" type="text" placeholder="Lokasi / Alamat Usaha / Layanan" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm">
+      <div class="grid grid-cols-2 gap-2">
+        <select id="biz-category-select" class="px-2.5 py-2 rounded-xl border border-slate-200 bg-white text-xs">
+          <option value="Bank">Bank</option>
+          <option value="Bengkel">Bengkel</option>
+          <option value="Barbershop">Barbershop</option>
+          <option value="Resto / Kuliner">Resto / Kuliner</option>
+          <option value="Klinik / Kesehatan">Klinik / Kesehatan</option>
+          <option value="custom">Lainnya (Isi sendiri)</option>
+        </select>
+        <select id="biz-unit-select" class="px-2.5 py-2 rounded-xl border border-slate-200 bg-white text-xs">
+          <option value="Loket">Loket</option>
+          <option value="Meja">Meja</option>
+          <option value="Mekanik">Mekanik</option>
+          <option value="Kursi">Kursi</option>
+          <option value="Pelayan">Pelayan</option>
+          <option value="custom">Lainnya (Isi sendiri)</option>
+        </select>
+      </div>
+      <input id="biz-category-custom" type="text" placeholder="Kategori kustom" class="hidden w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">
+      <input id="biz-unit-custom" type="text" placeholder="Jenis pelayanan kustom" class="hidden w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">
+      <input id="biz-address" type="text" placeholder="Lokasi / Alamat Usaha" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm">
       <div class="grid grid-cols-[1fr_1fr_0.8fr] gap-2">
         <input id="biz-open" type="time" value="08:00" class="px-2 py-2 rounded-xl border border-slate-200 bg-white text-xs tabular-nums">
         <input id="biz-close" type="time" value="20:00" class="px-2 py-2 rounded-xl border border-slate-200 bg-white text-xs tabular-nums">
-        <select id="biz-tz" class="px-1.5 py-2 rounded-xl border border-slate-200 bg-white text-xs">
-          <option>WIB</option><option>WITA</option><option>WIT</option>
-        </select>
+        <select id="biz-tz" class="px-1.5 py-2 rounded-xl border border-slate-200 bg-white text-xs"><option>WIB</option><option>WITA</option><option>WIT</option></select>
       </div>
-      <input id="biz-quota" type="number" value="50" min="1" placeholder="Maks. Order / Antrean per Hari" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm">
-      <input id="biz-maps" type="url" placeholder="Link Google Maps (Optional)" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm">
+      <input id="biz-quota" type="number" value="50" min="1" placeholder="Maks. Antrean per Hari" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm">
+      <input id="biz-maps" type="url" placeholder="Link Google Maps (Opsional)" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm">
     </div>
 
-    <input id="reg-name" type="text" placeholder="Nama Lengkap" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
-    <input id="reg-email" type="email" placeholder="Email aktif (contoh: nama@email.com)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
-    <input id="reg-password" type="password" placeholder="Password (min. 6 karakter, opsional untuk OTP)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+    <input id="reg-name" type="text" placeholder="Nama" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+    <input id="reg-phone" type="tel" placeholder="No. HP / WhatsApp" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+    <input id="reg-email" type="email" placeholder="Email" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+    <div class="relative">
+      <input id="reg-password" type="password" placeholder="Password (min. 6 karakter)" class="w-full px-3.5 py-2.5 pr-11 rounded-xl border border-slate-200 text-sm">
+      <button type="button" data-toggle-pw="reg-password" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-sm cursor-pointer">👁</button>
+    </div>
     <button id="btn-submit-reg" type="button" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-2xl text-sm cursor-pointer">Kirim Kode OTP Email</button>
     <p id="reg-feedback" class="text-xs text-rose-600 min-h-[1rem]"></p>
   </section>
 
   <!-- 4. VERIFIKASI OTP -->
-  <section id="screen-otp" class="hidden p-6 space-y-4 bg-white">
+  <section id="screen-otp" class="hidden p-6 space-y-4 bg-white flex-1 overflow-y-auto">
     <div class="flex items-center justify-between border-b border-slate-100 pb-3">
       <button id="btn-back-otp" type="button" class="text-xs font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg cursor-pointer">← Ubah Email</button>
       <span class="text-xs font-extrabold text-blue-700">VERIFIKASI OTP</span>
@@ -151,21 +171,112 @@
     <button id="btn-resend-otp" type="button" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-xs cursor-pointer">Kirim Ulang OTP</button>
     <p id="otp-feedback" class="text-xs text-rose-600 min-h-[1rem]"></p>
   </section>
-
-  <!-- 5. DASHBOARD APP -->
-  <section id="screen-app" class="hidden p-5 space-y-4 bg-white max-h-[85vh] overflow-y-auto">
-    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-      <div>
-        <h2 id="app-title" class="text-base font-extrabold text-slate-900">Dashboard</h2>
-        <p id="app-subtitle" class="text-xs text-slate-500">-</p>
+  <!-- 5. MAIN APP SHELL (HEADER + CONTENT + BOTTOM NAV) -->
+  <section id="screen-app" class="hidden flex-1 flex flex-col bg-slate-50 overflow-hidden">
+    <!-- HEADER -->
+    <header class="bg-white px-5 pt-4 pb-3 border-b border-slate-100 shrink-0">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div id="header-brand-icon" class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-extrabold text-sm">
+            A
+          </div>
+          <div>
+            <p class="font-extrabold text-sm tracking-tight text-slate-900">ANTRIAN.COM</p>
+            <p class="text-[10px] font-semibold text-blue-600">Sistem Antrean Digital</p>
+          </div>
+        </div>
+        <button id="btn-open-profile" type="button" class="w-9 h-9 rounded-full bg-blue-50 text-blue-700 font-extrabold text-sm flex items-center justify-center border border-blue-100 cursor-pointer">A</button>
       </div>
-      <button id="btn-logout-app" type="button" class="text-xs font-bold text-rose-600 bg-rose-50 px-3 py-1.5 rounded-lg cursor-pointer">Keluar</button>
-    </div>
-    <div id="app-body" class="space-y-3"></div>
+      <div class="mt-3">
+        <h2 id="app-greeting" class="text-xl font-extrabold text-slate-900 leading-tight">Halo! 👋</h2>
+        <p id="app-subgreeting" class="text-xs text-slate-500 mt-0.5">Selamat datang di ANTRIAN.COM</p>
+      </div>
+    </header>
+
+    <!-- CONTENT AREA -->
+    <main id="app-body" class="flex-1 overflow-y-auto p-4 space-y-4 no-scrollbar"></main>
+
+    <!-- BOTTOM NAV: PENGUNJUNG (4 TAB) -->
+    <nav id="nav-visitor" class="hidden bg-white border-t border-slate-200 px-3 py-2 grid grid-cols-4 gap-1 shrink-0">
+      <button type="button" data-tab="v-home" class="nav-btn flex flex-col items-center gap-0.5 py-1 text-blue-600 cursor-pointer">
+        <span class="text-lg">🏠</span><span class="text-[10px] font-bold">Beranda</span>
+      </button>
+      <button type="button" data-tab="v-search" class="nav-btn flex flex-col items-center gap-0.5 py-1 text-slate-400 cursor-pointer">
+        <span class="text-lg">🔍</span><span class="text-[10px] font-bold">Cari</span>
+      </button>
+      <button type="button" data-tab="v-queue" class="nav-btn flex flex-col items-center gap-0.5 py-1 text-slate-400 cursor-pointer">
+        <span class="text-lg">🎫</span><span class="text-[10px] font-bold">Antrean</span>
+      </button>
+      <button type="button" data-tab="v-notif" class="nav-btn relative flex flex-col items-center gap-0.5 py-1 text-slate-400 cursor-pointer">
+        <span class="text-lg">🔔</span><span class="text-[10px] font-bold">Notifikasi</span>
+        <span class="w-2 h-2 bg-rose-500 rounded-full absolute top-1 right-4"></span>
+      </button>
+    </nav>
+
+    <!-- BOTTOM NAV: PEMILIK USAHA (3 TAB) -->
+    <nav id="nav-owner" class="hidden bg-white border-t border-slate-200 px-3 py-2 grid grid-cols-3 gap-1 shrink-0">
+      <button type="button" data-tab="o-dash" class="nav-btn flex flex-col items-center gap-0.5 py-1 text-blue-600 cursor-pointer">
+        <span class="text-lg">🏢</span><span class="text-[10px] font-bold">Usaha</span>
+      </button>
+      <button type="button" data-tab="o-tv" class="nav-btn flex flex-col items-center gap-0.5 py-1 text-slate-400 cursor-pointer">
+        <span class="text-lg">📺</span><span class="text-[10px] font-bold">Layar TV</span>
+      </button>
+      <button type="button" data-tab="o-notif" class="nav-btn relative flex flex-col items-center gap-0.5 py-1 text-slate-400 cursor-pointer">
+        <span class="text-lg">🔔</span><span class="text-[10px] font-bold">Notifikasi</span>
+        <span class="w-2 h-2 bg-rose-500 rounded-full absolute top-1 right-6"></span>
+      </button>
+    </nav>
   </section>
 
-</div>
+  <!-- 6. MODAL AKUN & PROFIL -->
+  <div id="modal-profile" class="hidden absolute inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-end sm:items-center justify-center p-2">
+    <div class="bg-white w-full rounded-3xl p-5 space-y-4 max-h-[88vh] overflow-y-auto no-scrollbar shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-slate-900">Akun &amp; Profil</h3>
+        <button id="btn-close-profile" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold cursor-pointer">✕</button>
+      </div>
 
+      <div class="p-4 rounded-2xl border border-slate-200 flex items-center gap-3.5">
+        <div id="profile-avatar" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 text-white font-extrabold text-xl flex items-center justify-center shrink-0">A</div>
+        <div class="min-w-0 flex-1">
+          <p id="profile-name" class="font-extrabold text-slate-900 truncate">Pengguna</p>
+          <p id="profile-phone" class="text-xs text-slate-500">-</p>
+          <p id="profile-email" class="text-xs text-slate-500 truncate">-</p>
+        </div>
+      </div>
+
+      <div class="p-3.5 rounded-2xl bg-gradient-to-r from-amber-200 via-emerald-100 to-cyan-100 flex items-center justify-between cursor-pointer">
+        <span class="text-xs font-extrabold text-slate-900">👑 Kelola Langganan PRO</span>
+        <span class="text-xs font-bold text-slate-700">→</span>
+      </div>
+
+      <div class="space-y-1.5">
+        <p class="text-[11px] font-extrabold text-slate-400 uppercase tracking-wider">Preferensi</p>
+        <div class="p-3.5 rounded-2xl border border-slate-200 flex items-center justify-between">
+          <div>
+            <p class="text-sm font-bold text-slate-900">Tema</p>
+            <p class="text-[11px] text-slate-500">Mode Terang aktif</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-slate-100 text-xs font-bold text-slate-700">☀️ Terang</span>
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <p class="text-[11px] font-extrabold text-slate-400 uppercase tracking-wider">General</p>
+        <div class="rounded-2xl border border-slate-200 divide-y divide-slate-100 overflow-hidden text-sm">
+          <div class="p-3.5 flex justify-between items-center"><div><p class="font-bold text-slate-900">Syarat dan Ketentuan</p><p class="text-[11px] text-slate-500">Ketentuan penggunaan ANTRIAN.COM</p></div><span class="text-slate-400">›</span></div>
+          <div class="p-3.5 flex justify-between items-center"><div><p class="font-bold text-slate-900">Kebijakan Privasi</p><p class="text-[11px] text-slate-500">Kebijakan privasi aplikasi</p></div><span class="text-slate-400">›</span></div>
+          <div class="p-3.5 flex justify-between items-center"><div><p class="font-bold text-slate-900">Pusat Bantuan</p><p class="text-[11px] text-slate-500">FAQ dan customer service</p></div><span class="text-slate-400">›</span></div>
+          <div class="p-3.5 flex justify-between items-center"><div><p class="font-bold text-slate-900">Tentang ANTRIAN.COM</p><p class="text-[11px] text-slate-500">Informasi tentang aplikasi</p></div><span class="text-slate-400">›</span></div>
+          <div class="p-3.5 flex justify-between items-center"><div><p class="font-bold text-slate-900">Beri Ulasan Aplikasi</p><p class="text-[11px] text-slate-500">Versi 1.3.4</p></div><span class="text-slate-400">›</span></div>
+        </div>
+      </div>
+
+      <button id="btn-logout-app" type="button" class="w-full py-3 rounded-2xl border border-rose-200 text-rose-600 font-bold text-sm hover:bg-rose-50 cursor-pointer">🚪 Keluar</button>
+    </div>
+  </div>
+
+</div>
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
@@ -183,12 +294,40 @@ const screens = {
 
 let loginRole = "visitor";
 let regRole = "visitor";
+let activeRole = "visitor";
+let currentUser = null;
+let currentTab = "v-home";
 let pendingOtpState = null;
+
+// Data demo usaha untuk fallback jika tabel Supabase masih kosong
+let ownerUnits = [
+  { id: "u1", code: "A", label: "Kursi 1", staff: "Rizky Hidayat", status: "ISTIRAHAT", waiting: 2 },
+  { id: "u2", code: "B", label: "Kursi 2", staff: "Fajar Nugroho", status: "ISTIRAHAT", waiting: 1 },
+  { id: "u3", code: "C", label: "Kursi 3", staff: "Dimas Saputra", status: "BUKA", waiting: 0 }
+];
+let ownerBizStatus = "ISTIRAHAT";
+let activeBusiness = null;
+
+// Toggle password mata
+document.querySelectorAll("[data-toggle-pw]").forEach(btn => {
+  btn.onclick = () => {
+    const input = document.getElementById(btn.getAttribute("data-toggle-pw"));
+    if (!input) return;
+    input.type = input.type === "password" ? "text" : "password";
+  };
+});
+
+// Toggle input kustom kategori / jenis unit
+document.getElementById("biz-category-select").onchange = (e) => {
+  document.getElementById("biz-category-custom").classList.toggle("hidden", e.target.value !== "custom");
+};
+document.getElementById("biz-unit-select").onchange = (e) => {
+  document.getElementById("biz-unit-custom").classList.toggle("hidden", e.target.value !== "custom");
+};
 
 function showScreen(name) {
   Object.values(screens).forEach(el => el.classList.add("hidden"));
   screens[name].classList.remove("hidden");
-  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function setLoginRole(role) {
@@ -213,10 +352,7 @@ function openRegister(role) {
 }
 
 async function sendEmailOtp(email, metadata = {}) {
-  const { error } = await supabase.auth.signInWithOtp({
-    email,
-    options: { shouldCreateUser: true, data: metadata }
-  });
+  const { error } = await supabase.auth.signInWithOtp({ email, options: { shouldCreateUser: true, data: metadata } });
   if (error) throw error;
 }
 
@@ -228,7 +364,7 @@ function openOtpScreen(state) {
   showScreen("otp");
 }
 
-// Navigasi tombol
+// Event navigasi auth
 document.getElementById("btn-top-login").onclick = () => showScreen("login");
 document.getElementById("btn-link-login").onclick = () => showScreen("login");
 document.getElementById("btn-login-to-reg").onclick = () => openRegister(loginRole);
@@ -240,7 +376,6 @@ document.getElementById("btn-back-otp").onclick = () => showScreen("register");
 document.getElementById("role-card-visitor").onclick = () => setLoginRole("visitor");
 document.getElementById("role-card-owner").onclick = () => setLoginRole("owner");
 
-// Login Password
 document.getElementById("btn-submit-login").onclick = async () => {
   const email = document.getElementById("login-email").value.trim();
   const pw = document.getElementById("login-password").value;
@@ -249,10 +384,9 @@ document.getElementById("btn-submit-login").onclick = async () => {
   const { data, error } = await supabase.auth.signInWithPassword({ email, password: pw });
   if (error) { fb.textContent = error.message; return; }
   fb.textContent = "";
-  await renderApp(data.user, loginRole);
+  await enterApp(data.user, loginRole);
 };
 
-// Login OTP
 document.getElementById("btn-login-otp").onclick = async () => {
   const email = document.getElementById("login-email").value.trim();
   const fb = document.getElementById("login-feedback");
@@ -261,23 +395,24 @@ document.getElementById("btn-login-otp").onclick = async () => {
     await sendEmailOtp(email, { role: loginRole });
     fb.textContent = "";
     openOtpScreen({ email, role: loginRole, isRegister: false });
-  } catch (err) {
-    fb.textContent = err.message;
-  }
+  } catch (err) { fb.textContent = err.message; }
 };
 
-// Daftar
 document.getElementById("btn-submit-reg").onclick = async () => {
   const name = document.getElementById("reg-name").value.trim();
+  const phone = document.getElementById("reg-phone").value.trim();
   const email = document.getElementById("reg-email").value.trim();
   const pw = document.getElementById("reg-password").value;
   const fb = document.getElementById("reg-feedback");
-  if (!name || !email) { fb.textContent = "Nama lengkap dan Email wajib diisi."; return; }
+  if (!name || !email) { fb.textContent = "Nama dan Email wajib diisi."; return; }
   if (pw && pw.length < 6) { fb.textContent = "Password minimal 6 karakter."; return; }
 
+  const catSel = document.getElementById("biz-category-select").value;
+  const unitSel = document.getElementById("biz-unit-select").value;
   const bizData = regRole === "owner" ? {
     name: document.getElementById("biz-name").value.trim() || `${name} Layanan`,
-    category: document.getElementById("biz-category").value.trim() || "Layanan",
+    category: catSel === "custom" ? (document.getElementById("biz-category-custom").value.trim() || "Layanan") : catSel,
+    unit_label: unitSel === "custom" ? (document.getElementById("biz-unit-custom").value.trim() || "Loket") : unitSel,
     address: document.getElementById("biz-address").value.trim(),
     open_time: document.getElementById("biz-open").value || "08:00",
     close_time: document.getElementById("biz-close").value || "20:00",
@@ -287,125 +422,257 @@ document.getElementById("btn-submit-reg").onclick = async () => {
   } : null;
 
   try {
-    await sendEmailOtp(email, { role: regRole, full_name: name });
+    await sendEmailOtp(email, { role: regRole, full_name: name, phone });
     fb.textContent = "";
-    openOtpScreen({ email, role: regRole, name, password: pw, bizData, isRegister: true });
-  } catch (err) {
-    fb.textContent = err.message;
-  }
+    openOtpScreen({ email, role: regRole, name, phone, password: pw, bizData, isRegister: true });
+  } catch (err) { fb.textContent = err.message; }
 };
 
-// Verifikasi OTP & simpan usaha baru jika owner
 document.getElementById("btn-verify-otp").onclick = async () => {
   const token = document.getElementById("otp-code").value.trim();
   const fb = document.getElementById("otp-feedback");
-  if (!pendingOtpState?.email || token.length < 6) {
-    fb.textContent = "Masukkan kode OTP 6 digit.";
-    return;
-  }
-
-  const { data, error } = await supabase.auth.verifyOtp({
-    email: pendingOtpState.email,
-    token,
-    type: "email"
-  });
+  if (!pendingOtpState?.email || token.length < 6) { fb.textContent = "Masukkan kode OTP 6 digit."; return; }
+  const { data, error } = await supabase.auth.verifyOtp({ email: pendingOtpState.email, token, type: "email" });
   if (error) { fb.textContent = error.message; return; }
-
   const user = data.user;
-  if (user && pendingOtpState.password) {
-    await supabase.auth.updateUser({ password: pendingOtpState.password });
-  }
-
+  if (user && pendingOtpState.password) await supabase.auth.updateUser({ password: pendingOtpState.password });
   if (user && pendingOtpState.isRegister && pendingOtpState.role === "owner" && pendingOtpState.bizData) {
     const b = pendingOtpState.bizData;
     await supabase.from("businesses").insert([{
-      owner_id: user.id,
-      name: b.name,
-      category: b.category,
-      address: b.address,
-      open_time: b.open_time,
-      close_time: b.close_time,
-      timezone: b.timezone,
-      max_daily_quota: b.max_daily_quota,
-      maps_url: b.maps_url,
-      description: `Jam operasional: ${b.open_time} - ${b.close_time} ${b.timezone}`,
-      is_active: true
+      owner_id: user.id, name: b.name, category: `${b.category} • ${b.unit_label}`,
+      address: b.address, open_time: b.open_time, close_time: b.close_time,
+      timezone: b.timezone, max_daily_quota: b.max_daily_quota, maps_url: b.maps_url, is_active: true
     }]);
   }
-
-  fb.textContent = "";
-  const activeRole = pendingOtpState.role;
+  const role = pendingOtpState.role;
   pendingOtpState = null;
-  await renderApp(user, activeRole);
+  await enterApp(user, role);
 };
 
-// Kirim ulang OTP
 document.getElementById("btn-resend-otp").onclick = async () => {
   if (!pendingOtpState?.email) return;
-  const fb = document.getElementById("otp-feedback");
   try {
-    await sendEmailOtp(pendingOtpState.email, {
-      role: pendingOtpState.role,
-      full_name: pendingOtpState.name || ""
-    });
-    fb.textContent = "Kode OTP baru sudah dikirim ke email.";
-  } catch (err) {
-    fb.textContent = err.message;
-  }
+    await sendEmailOtp(pendingOtpState.email, { role: pendingOtpState.role, full_name: pendingOtpState.name || "" });
+    document.getElementById("otp-feedback").textContent = "Kode OTP baru sudah dikirim.";
+  } catch (err) { document.getElementById("otp-feedback").textContent = err.message; }
 };
-
-// Render Dashboard Owner vs Visitor
-async function renderApp(user, role) {
+async function enterApp(user, role) {
+  currentUser = user;
+  activeRole = role;
   showScreen("app");
-  document.getElementById("app-subtitle").textContent = user.email;
-  const body = document.getElementById("app-body");
+
+  const fullName = user?.user_metadata?.full_name || (user?.email?.split("@")[0] || "Pengguna");
+  const initial = fullName.charAt(0).toUpperCase();
+  document.getElementById("btn-open-profile").textContent = initial;
+  document.getElementById("profile-avatar").textContent = initial;
+  document.getElementById("profile-name").textContent = fullName;
+  document.getElementById("profile-phone").textContent = user?.user_metadata?.phone || "-";
+  document.getElementById("profile-email").textContent = user?.email || "-";
+
+  document.getElementById("nav-visitor").classList.toggle("hidden", role !== "visitor");
+  document.getElementById("nav-owner").classList.toggle("hidden", role !== "owner");
 
   if (role === "owner") {
-    document.getElementById("app-title").textContent = "Dashboard Usaha / Layanan";
-    const { data: biz } = await supabase
-      .from("businesses")
-      .select("id,name")
-      .eq("owner_id", user.id)
-      .limit(1)
-      .maybeSingle();
-
-    body.innerHTML = `
-      <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-        <p class="font-bold text-slate-900">${biz?.name || "Usaha / Layanan"}</p>
-        <button id="btn-call-next" class="mt-3 w-full bg-emerald-600 text-white font-bold py-2.5 rounded-xl text-xs cursor-pointer">Panggil Berikutnya</button>
-        <p id="owner-status" class="text-xs text-slate-600 mt-2"></p>
-      </div>
-    `;
-
-    document.getElementById("btn-call-next").onclick = async () => {
-      if (!biz?.id) return;
-      const { data, error } = await supabase.rpc("call_next_queue", { p_business_id: biz.id });
-      const t = Array.isArray(data) ? data[0] : data;
-      document.getElementById("owner-status").textContent = error
-        ? error.message
-        : (t ? `Memanggil nomor ${t.queue_number}` : "Antrean kosong");
-    };
+    const { data: biz } = await supabase.from("businesses").select("*").eq("owner_id", user.id).limit(1).maybeSingle();
+    activeBusiness = biz || { id: null, name: "Ganteng Barbershop", category: "BARBERSHOP • KURSI", address: "Ruko Modernland" };
+    document.getElementById("app-greeting").textContent = `Selamat datang di ${activeBusiness.name}`;
+    document.getElementById("app-subgreeting").textContent = "Mudah, Aman, dan Terpercaya.";
+    switchTab("o-dash");
   } else {
-    document.getElementById("app-title").textContent = "Pilih Usaha / Layanan";
-    const { data: list } = await supabase
-      .from("businesses")
-      .select("id,name,address")
-      .eq("is_active", true);
-
-    body.innerHTML = (list || []).map(b => `
-      <div class="p-4 rounded-2xl border border-slate-200 flex items-center justify-between gap-2">
-        <div>
-          <p class="font-bold text-sm">${b.name}</p>
-          <p class="text-xs text-slate-500">${b.address || "-"}</p>
-        </div>
-        <span class="text-xs font-bold text-blue-600">Siap Antre</span>
-      </div>
-    `).join("") || `<p class="text-xs text-slate-500">Belum ada usaha / layanan aktif.</p>`;
+    document.getElementById("app-greeting").textContent = `Halo, ${fullName}! 👋`;
+    document.getElementById("app-subgreeting").textContent = "Selamat datang di ANTRIAN.COM";
+    switchTab("v-home");
   }
 }
 
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    const active = btn.getAttribute("data-tab") === tab;
+    btn.classList.toggle("text-blue-600", active);
+    btn.classList.toggle("text-slate-400", !active);
+  });
+  renderTabContent();
+}
+
+document.querySelectorAll(".nav-btn").forEach(btn => {
+  btn.onclick = () => switchTab(btn.getAttribute("data-tab"));
+});
+
+async function renderTabContent() {
+  const body = document.getElementById("app-body");
+
+  // --- TAB PENGUNJUNG: BERANDA ---
+  if (currentTab === "v-home") {
+    body.innerHTML = `
+      <div class="rounded-3xl bg-gradient-to-br from-blue-600 to-cyan-500 text-white p-5 shadow-lg space-y-3">
+        <h3 class="text-xl font-extrabold">Waktu Anda berharga!</h3>
+        <p class="text-xs text-white/90">Ambil antrean dari mana saja. Tidak perlu menunggu lama di lokasi.</p>
+        <button id="cta-cari" type="button" class="w-full bg-slate-900/30 hover:bg-slate-900/40 text-white font-bold text-xs py-3 rounded-2xl cursor-pointer">Cari Layanan Sekarang →</button>
+      </div>
+      <div>
+        <h4 class="text-sm font-extrabold text-slate-900 mb-2.5">Menu Utama</h4>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button data-goto="v-search" class="menu-card bg-white p-4 rounded-2xl border border-slate-100 shadow-sm text-left cursor-pointer"><span class="text-blue-600 text-xl">🔍</span><p class="text-sm font-bold text-slate-900 mt-1">Cari Layanan</p></button>
+          <button data-goto="v-queue" class="menu-card bg-white p-4 rounded-2xl border border-blue-200 shadow-sm text-left cursor-pointer"><span class="text-blue-600 text-xl">🎫</span><p class="text-sm font-bold text-slate-900 mt-1">Antrean Saya</p></button>
+          <button data-goto="v-queue" class="menu-card bg-white p-4 rounded-2xl border border-slate-100 shadow-sm text-left cursor-pointer"><span class="text-blue-600 text-xl">🕒</span><p class="text-sm font-bold text-slate-900 mt-1">Riwayat</p></button>
+          <button id="menu-open-profile" class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm text-left cursor-pointer"><span class="text-blue-600 text-xl">👤</span><p class="text-sm font-bold text-slate-900 mt-1">Profil Saya</p></button>
+        </div>
+      </div>
+      <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">
+        <p class="text-sm font-extrabold text-slate-900">Belum ada antrean</p>
+        <p class="text-xs text-slate-500 mt-0.5">Antrean yang Anda ambil akan tampil di sini.</p>
+      </div>
+    `;
+    document.getElementById("cta-cari").onclick = () => switchTab("v-search");
+    document.getElementById("menu-open-profile").onclick = () => document.getElementById("modal-profile").classList.remove("hidden");
+    body.querySelectorAll(".menu-card").forEach(b => b.onclick = () => switchTab(b.getAttribute("data-goto")));
+    return;
+  }
+
+  // --- TAB PENGUNJUNG: CARI LAYANAN ---
+  if (currentTab === "v-search") {
+    const { data: list } = await supabase.from("businesses").select("*").eq("is_active", true);
+    const items = (list && list.length) ? list : [
+      { id: "d1", category: "BANK • LOKET", name: "Bank Nusantara", address: "Cabang Tangerang", status: "Buka", open: "2/3 Loket buka", wait: "7 menunggu • ~6 mnt" },
+      { id: "d2", category: "BENGKEL • MEKANIK", name: "Bengkel Maju Jaya", address: "Jl. Merdeka No. 12", status: "Buka", open: "2/3 Mekanik buka", wait: "6 menunggu • ~15 mnt" },
+      { id: "d3", category: "BARBERSHOP • KURSI", name: "Ganteng Barbershop", address: "Ruko Modernland", status: "Istirahat", open: "1/3 Kursi buka", wait: "3 menunggu • ~12 mnt" }
+    ];
+    body.innerHTML = `
+      <div>
+        <h3 class="text-lg font-extrabold text-slate-900">Cari Layanan</h3>
+        <p class="text-xs text-slate-500">Pilih layanan di bawah ini untuk langsung mengambil nomor antrean.</p>
+      </div>
+      <div class="space-y-3">
+        ${items.map(b => `
+          <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="text-[10px] font-extrabold text-blue-600 uppercase">${b.category || "LAYANAN"}</p>
+                <p class="font-extrabold text-slate-900">${b.name}</p>
+                <p class="text-xs text-slate-500">${b.address || "-"}</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${b.status === "Istirahat" ? "bg-amber-50 text-amber-600" : "bg-emerald-50 text-emerald-600"}">● ${b.status || "Buka"}</span>
+            </div>
+            <div class="flex items-center justify-between text-[11px] font-semibold text-slate-600 pt-1 border-t border-slate-50">
+              <span>🟢 ${b.open || "Aktif"}</span>
+              <span>⏳ ${b.wait || "Siap Antre"}</span>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+    return;
+  }
+
+  // --- TAB PENGUNJUNG: ANTREAN & NOTIFIKASI ---
+  if (currentTab === "v-queue" || currentTab === "v-notif") {
+    body.innerHTML = `<div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm text-center space-y-1"><p class="font-extrabold text-slate-900">${currentTab === "v-queue" ? "Belum ada antrean aktif" : "Belum ada notifikasi"}</p><p class="text-xs text-slate-500">Aktivitas dan panggilan nomor akan muncul di sini.</p></div>`;
+    return;
+  }
+
+  // --- TAB PEMILIK USAHA: DASHBOARD ---
+  if (currentTab === "o-dash") {
+    const totalWait = ownerUnits.reduce((s, u) => s + u.waiting, 0);
+    const openCount = ownerUnits.filter(u => u.status === "BUKA").length;
+    body.innerHTML = `
+      <div class="bg-slate-900 text-white p-5 rounded-3xl shadow-xl space-y-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <p class="text-[10px] font-extrabold text-cyan-300 uppercase tracking-wide">${activeBusiness?.category || "USAHA • LOKET"}</p>
+            <h3 class="text-xl font-extrabold leading-tight mt-0.5">${activeBusiness?.name || "Usaha / Layanan"}</h3>
+            <p class="text-xs text-slate-400 mt-0.5">${activeBusiness?.address || "-"}</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0 ${ownerBizStatus === "BUKA" ? "bg-emerald-500/20 text-emerald-300" : ownerBizStatus === "ISTIRAHAT" ? "bg-amber-200 text-amber-800" : "bg-rose-500/20 text-rose-300"}">● ${ownerBizStatus === "BUKA" ? "Buka" : ownerBizStatus === "ISTIRAHAT" ? "Istirahat" : "Tutup"}</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="bg-white/10 rounded-2xl p-3"><p class="text-[11px] text-slate-300">Total Menunggu</p><p class="text-2xl font-extrabold tabular-nums mt-0.5">${totalWait}</p></div>
+          <div class="bg-white/10 rounded-2xl p-3"><p class="text-[11px] text-slate-300">Unit Buka</p><p class="text-2xl font-extrabold tabular-nums mt-0.5">${openCount}/${ownerUnits.length}</p></div>
+        </div>
+        <div>
+          <p class="text-[11px] text-slate-300 mb-2">Kontrol Status 1 Usaha:</p>
+          <div class="grid grid-cols-3 gap-2">
+            ${["BUKA", "ISTIRAHAT", "TUTUP"].map(st => `
+              <button type="button" data-biz-status="${st}" class="py-2 rounded-xl text-xs font-bold cursor-pointer ${ownerBizStatus === st ? (st === "BUKA" ? "bg-emerald-500 text-white" : st === "ISTIRAHAT" ? "bg-amber-500 text-white" : "bg-rose-500 text-white") : "bg-white/10 text-slate-200"}">${st === "BUKA" ? "Buka" : st === "ISTIRAHAT" ? "Istirahat" : "Tutup"}</button>
+            `).join("")}
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between pt-1">
+        <h4 class="text-sm font-extrabold text-slate-900">Kelola Unit (${ownerUnits.length})</h4>
+        <span class="text-xs font-bold text-blue-600">Aktif →</span>
+      </div>
+
+      <div class="space-y-3">
+        ${ownerUnits.map((u, idx) => `
+          <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl flex items-center justify-center font-extrabold text-base ${u.status === "BUKA" ? "bg-blue-600 text-white" : "bg-amber-100 text-amber-800"}">${u.code}</div>
+                <div>
+                  <div class="flex items-center gap-1.5">
+                    <p class="font-extrabold text-sm text-slate-900">${u.label}</p>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${u.status === "BUKA" ? "bg-emerald-50 text-emerald-700" : u.status === "ISTIRAHAT" ? "bg-amber-50 text-amber-700" : "bg-slate-100 text-slate-600"}">● ${u.status === "BUKA" ? "Buka" : u.status === "ISTIRAHAT" ? "Istirahat" : "Tutup"}</span>
+                  </div>
+                  <p class="text-xs text-slate-500">Pelayan: <b class="text-slate-700">${u.staff}</b></p>
+                </div>
+              </div>
+              <div class="text-right">
+                <p class="text-xl font-extrabold text-slate-900 tabular-nums leading-none">${u.waiting}</p>
+                <p class="text-[10px] text-slate-500">menunggu</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-1.5">
+              <div class="flex gap-1.5">
+                ${["BUKA", "ISTIRAHAT", "TUTUP"].map(st => `
+                  <button type="button" data-unit-idx="${idx}" data-unit-status="${st}" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold cursor-pointer ${u.status === st ? (st === "BUKA" ? "bg-emerald-500 text-white" : st === "ISTIRAHAT" ? "bg-amber-500 text-white" : "bg-slate-700 text-white") : "bg-slate-100 text-slate-600"}">${st === "BUKA" ? "Buka" : st === "ISTIRAHAT" ? "Istirahat" : "Tutup"}</button>
+                `).join("")}
+              </div>
+              <button type="button" data-call-idx="${idx}" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-4 py-1.5 rounded-full cursor-pointer">Panggil</button>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+
+    body.querySelectorAll("[data-biz-status]").forEach(btn => {
+      btn.onclick = () => { ownerBizStatus = btn.getAttribute("data-biz-status"); renderTabContent(); };
+    });
+    body.querySelectorAll("[data-unit-status]").forEach(btn => {
+      btn.onclick = () => {
+        const i = Number(btn.getAttribute("data-unit-idx"));
+        ownerUnits[i].status = btn.getAttribute("data-unit-status");
+        renderTabContent();
+      };
+    });
+    body.querySelectorAll("[data-call-idx]").forEach(btn => {
+      btn.onclick = async () => {
+        const i = Number(btn.getAttribute("data-call-idx"));
+        if (activeBusiness?.id) {
+          await supabase.rpc("call_next_queue", { p_business_id: activeBusiness.id });
+        }
+        if (ownerUnits[i].waiting > 0) ownerUnits[i].waiting -= 1;
+        renderTabContent();
+      };
+    });
+    return;
+  }
+
+  // --- TAB PEMILIK USAHA: LAYAR TV & NOTIFIKASI ---
+  if (currentTab === "o-tv") {
+    body.innerHTML = `<div class="bg-slate-900 text-white p-6 rounded-3xl text-center space-y-2"><p class="text-xs font-bold text-cyan-300 uppercase">Layar TV Antrean</p><p class="text-4xl font-extrabold tabular-nums">A001</p><p class="text-xs text-slate-300">Silakan menuju ${ownerUnits[0].label}</p></div>`;
+    return;
+  }
+  body.innerHTML = `<div class="bg-white p-5 rounded-2xl border border-slate-100 text-center"><p class="font-extrabold text-slate-900">Belum ada notifikasi usaha</p></div>`;
+}
+
+// Modal Profil & Logout
+document.getElementById("btn-open-profile").onclick = () => document.getElementById("modal-profile").classList.remove("hidden");
+document.getElementById("btn-close-profile").onclick = () => document.getElementById("modal-profile").classList.add("hidden");
 document.getElementById("btn-logout-app").onclick = async () => {
   await supabase.auth.signOut();
+  document.getElementById("modal-profile").classList.add("hidden");
   showScreen("landing");
 };
 </script>
